@@ -263,6 +263,46 @@
           "#CACBC9",
           "#EEEEED"
         ]
+      },
+      "sky-tint": {
+        "role": "neutral",
+        "displayName": "Sky Tint",
+        "canonical": "#E8F2F5"
+      },
+      "error": {
+        "role": "status",
+        "displayName": "Error",
+        "canonical": "#9A3F27"
+      },
+      "band-subtitle": {
+        "role": "neutral",
+        "displayName": "Band Subtitle",
+        "canonical": "#D9D9D6"
+      },
+      "band-rule": {
+        "role": "neutral",
+        "displayName": "Band Rule",
+        "canonical": "#8E8E8B"
+      },
+      "ochre-ink": {
+        "role": "neutral",
+        "displayName": "Ochre Ink",
+        "canonical": "#3A2A06"
+      },
+      "river-mist": {
+        "role": "neutral",
+        "displayName": "River Mist",
+        "canonical": "#CFE7E4"
+      },
+      "soil-mist": {
+        "role": "neutral",
+        "displayName": "Soil Mist",
+        "canonical": "#EBD9C8"
+      },
+      "meadow-ink": {
+        "role": "neutral",
+        "displayName": "Meadow Ink",
+        "canonical": "#1E3312"
       }
     },
     "typographyMeta": {
@@ -438,7 +478,7 @@
       "refersTo": "question-row",
       "description": "Questions to ask about a proposal: hairline rows led by the dashed open-question square.",
       "html": "<ul class=\"ds-q\"><li>Where will the facility's electricity come from?</li><li>Will the developer publicly report its water use?</li></ul>",
-      "css": ".ds-q{list-style:none;margin:0;padding:0;max-width:72ch;border-top:1.5px solid #111;font-family:'Public Sans',Arial,sans-serif;color:#111;}.ds-q li{position:relative;padding:16px 0 16px 32px;border-bottom:1px solid rgba(17,17,17,.35);font-size:1.125rem;line-height:1.5;}.ds-q li::before{content:'';position:absolute;left:0;top:calc(16px + .75em - 7px);width:12px;height:12px;border:1.5px dashed #111;}"
+      "css": ".ds-q{list-style:none;margin:0;padding:0;max-width:68ch;border-top:1.5px solid #111;font-family:'Public Sans',Arial,sans-serif;color:#111;}.ds-q li{position:relative;padding:16px 0 16px 32px;border-bottom:1px solid rgba(17,17,17,.35);font-size:1.125rem;line-height:1.5;}.ds-q li::before{content:'';position:absolute;left:0;top:calc(16px + .75em - 7px);width:12px;height:12px;border:1.5px dashed #111;}"
     },
     {
       "name": "Next-Stop Band",

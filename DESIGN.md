@@ -17,6 +17,14 @@ colors:
   slate-blue: "#2F5D8A"
   brick: "#B4553A"
   concrete: "#E2E3DF"
+  sky-tint: "#E8F2F5"
+  error: "#9A3F27"
+  band-subtitle: "#D9D9D6"
+  band-rule: "#8E8E8B"
+  ochre-ink: "#3A2A06"
+  river-mist: "#CFE7E4"
+  soil-mist: "#EBD9C8"
+  meadow-ink: "#1E3312"
 typography:
   display:
     fontFamily: "Archivo, Archivo Narrow, Helvetica Neue, Arial, sans-serif"
@@ -67,6 +75,71 @@ typography:
     fontWeight: 600
     lineHeight: 1.5
     letterSpacing: "0.01em"
+  display-hero:
+    fontFamily: "Archivo, Archivo Narrow, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(2.75rem, 5.6vw, 5.5rem)"
+    fontWeight: 850
+    lineHeight: 0.93
+  display-page:
+    fontFamily: "Archivo, Archivo Narrow, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(2.75rem, 5vw, 4.25rem)"
+    fontWeight: 850
+    lineHeight: 0.95
+  stop-headline:
+    fontFamily: "Archivo, Archivo Narrow, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(2.25rem, 4.2vw, 3.75rem)"
+    fontWeight: 830
+    lineHeight: 0.95
+  label-title:
+    fontFamily: "Archivo, Archivo Narrow, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(2rem, 3.3vw, 3rem)"
+    fontWeight: 900
+    lineHeight: 0.94
+  label-title-sm:
+    fontFamily: "Archivo, Archivo Narrow, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(1.5rem, 2.2vw, 2rem)"
+    fontWeight: 900
+    lineHeight: 0.94
+  wordmark:
+    fontFamily: "Archivo, Archivo Narrow, Helvetica Neue, Arial, sans-serif"
+    fontSize: "1.375rem"
+    fontWeight: 820
+    lineHeight: 1.1
+  stop-text:
+    fontFamily: "Public Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "1.1875rem"
+    fontWeight: 400
+    lineHeight: 1.55
+  body-sm:
+    fontFamily: "Public Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.45
+  caption:
+    fontFamily: "Public Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: 1.45
+  chip:
+    fontFamily: "Public Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 700
+    lineHeight: 1
+  scene-label:
+    fontFamily: "Public Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(11px, 0.95cqw, 14px)"
+    fontWeight: 600
+    lineHeight: 1.2
+  scene-label-svg:
+    fontFamily: "Public Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "13px"
+    fontWeight: 600
+    lineHeight: 1.2
+  stat-fixed:
+    fontFamily: "Archivo, Archivo Narrow, Helvetica Neue, Arial, sans-serif"
+    fontSize: "2rem"
+    fontWeight: 900
+    lineHeight: 0.95
 rounded:
   none: "0px"
   node: "50%"
@@ -124,7 +197,7 @@ components:
     textColor: "{colors.ink}"
     typography: "{typography.body-reading}"
     padding: "16px 0 16px 32px"
-    width: "72ch"
+    width: "68ch"
   disclosure-label:
     backgroundColor: "{colors.white}"
     textColor: "{colors.ink}"
@@ -178,6 +251,12 @@ These seven appear inside the SVG valley and its figures; they do not become pag
 ### Neutral
 - **Paper** (#FBFBF9): the reading surface, the paper field, illustration fills for white buildings, pin outlines.
 - **Soft Ink** (#3D3D3B): captions, hints, secondary text on paper.
+- **Field secondary text** (Ochre Ink #3A2A06, River Mist #CFE7E4, Soil Mist #EBD9C8, Meadow Ink #1E3312): secondary text on each topic field, tinted from that field rather than grey.
+- **Band greys** (Band Subtitle #D9D9D6, Band Rule #8E8E8B): the title band subtitle and the nav/footer hover underline.
+- **Sky Tint** (#E8F2F5): the privacy note panel on Take Action. A pale wash of Pale Sky; never a page field.
+
+### Status
+- **Error** (#9A3F27): the invalid-field border and ring on the message form. Used only for form errors.
 - **Label White** (#FFFFFF): the disclosure label, the letter preview, form inputs and the dashed limit box: the "printed card" surfaces that sit on paper.
 
 Each field also sets its own secondary text colour (`--fg2`): #3A2A06 on ochre, #CFE7E4 on river, #EBD9C8 on soil, #1E3312 on meadow, #1F3A43 on sky.
@@ -258,7 +337,7 @@ Two small square chips on form labels: **required** (ink fill, paper text) and *
 - **Style:** white fill, 1.5px ink border, square corners, 11px 14px padding, 50px min height. Selects use a custom ink chevron.
 - **Hover:** inset 1px ink ring (the border reads 2.5px).
 - **Focus:** 3px river-teal outline at 2px offset plus the inset ring.
-- **Invalid:** after interaction, a brick-red border and ring (#9A3F27).
+- **Invalid:** after interaction, a brick-red border and ring (Error, #9A3F27).
 
 ### Navigation (title band)
 Black band, 16px vertical padding. Site title in Archivo 820 at 82% width (1.75rem) over a 500-weight subtitle in #D9D9D6. Links are white Public Sans 500 at 0.9375rem with a 2px transparent bottom border; hover shows a grey (#8E8E8B) underline, the current page a white underline at 650 weight. On mobile the nav wraps under the title.
@@ -276,7 +355,7 @@ Charts are horizontal: solid ink bars for documented or estimated values, hatche
 An ink stroke icon (20px) beside 0.9375rem text at 560 weight, max 44em. Where the caveat is about a projection or an unknown, the icon is the matching certainty swatch.
 
 ### Questions List
-"Questions to ask about a proposal": a search-glass icon and a headline, then rows under a 1.5px ink top rule, divided by 1px hairlines at 35% ink, max 72ch. Each row is led by the 14px dashed open-question square, 32px indent, 1.125rem text.
+"Questions to ask about a proposal": a search-glass icon and a headline, then rows under a 1.5px ink top rule, divided by 1px hairlines at 35% ink, max 68ch (`--measure`). Each row is led by the 14px dashed open-question square, 32px indent, 1.125rem text.
 
 ### Next-Stop Band
 The closer of every stop page: a full-bleed band in the next stop's field colour with its own wave edge, holding that stop's pin and "Next stop: …" in Archivo 820 at 86% width, underlined 1.5px (3px on hover), with a 30px arrow that slides 4px on hover (hidden on mobile).
@@ -291,7 +370,7 @@ A nutrition-label quotation: white card, 3px ink border, the Paper Lift shadow, 
 
 ### Do:
 - **Do** mark every quantity solid, hatched or dashed, and put a key under every chart naming the marks it uses.
-- **Do** give each inner stop page its field-colour opener with the cropped valley strip and its pin, then one paper reading column of about 65–75ch.
+- **Do** give each inner stop page its field-colour opener with the cropped valley strip and its pin, then one paper reading column held to `--measure` (68ch).
 - **Do** end each stop page with the questions list and the next-stop band in the next topic's field.
 - **Do** draw illustration, rules and outlines with the one 1.5px ink line, and keep it from scaling in SVG.
 - **Do** use the single pin component (ink teardrop, HTML number) for every pin, and the dot variant for the destination.
