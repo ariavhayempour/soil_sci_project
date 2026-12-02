@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home — AI's Hidden Footprint</title>
+<meta name="description" content="The environmental costs of AI data centers — electricity, water, equipment, and communities — and how to ask for transparency.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;1,500;1,600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F1F3F2; --paper-2:#E6EAE9; --paper-3:#DADFDD;
+  --ink:#2B2D2F; --ink-2:#464A4E; --ink-3:#5E6368;
+  --hair:rgba(43,45,47,.5); --hair-2:rgba(43,45,47,.16);
+  --gold:#E0A526; --gold-pale:#F6E5B8;
+  --water:#4F7CA8; --water-ink:#2F5C86; --water-pale:#CBD9E7;
+  --sage:#9BB08A; --sage-ink:#55704A; --earth:#E2E8DC;
+  --brick:#C98A74; --brick-ink:#7A4636;
+  --f-label:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-head:"Barlow Semi Condensed","Arial Narrow",sans-serif;
+  --f-body:"Source Serif 4",Georgia,serif;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-color:rgba(43,45,47,.35) var(--paper)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:18px;line-height:1.6;font-optical-sizing:auto;caret-color:var(--gold);text-rendering:optimizeLegibility}
+::selection{background:var(--gold);color:var(--ink)}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration-line:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:.22em}
+a:hover{text-decoration-color:var(--water)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px rgba(224,165,38,.45);border-radius:2px}
+.num,.tnum{font-variant-numeric:tabular-nums lining-nums}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip-link{position:absolute;left:16px;top:-60px;background:var(--ink);color:var(--paper);padding:10px 16px;font-family:var(--f-head);font-weight:600;z-index:10;text-decoration:none}
+.skip-link:focus{top:12px}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:clamp(20px,2.8vw,40px)}
+.icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+/* Header */
+.site-header{border-bottom:1px solid var(--hair)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--f-head);font-weight:700;font-size:1.125rem;line-height:1.3;letter-spacing:.005em}
+.brand svg{width:34px;height:26px}
+.brand-sub{font-family:var(--f-label);font-style:italic;font-weight:500;color:var(--ink-2);font-size:1.0625rem;letter-spacing:.01em}
+.site-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 22px}
+.site-nav a{font-family:var(--f-head);font-weight:500;font-size:1rem;text-decoration:none;padding:6px 0;display:inline-block;border-bottom:2px solid transparent}
+.site-nav a:hover{border-bottom-color:var(--hair)}
+.site-nav a[aria-current="page"]{border-bottom:3px solid var(--gold);font-weight:600}
+
+/* Hero */
+.hero{position:relative;padding-top:clamp(28px,3vw,40px)}
+.hero-copy{position:relative;z-index:1;max-width:40rem}
+.hero h1{font-family:var(--f-head);font-weight:700;font-size:clamp(2.6rem,4.3vw,3.9rem);line-height:.98;letter-spacing:-.012em;margin:0 0 20px;text-wrap:balance}
+.lede{font-size:clamp(1.15rem,1.4vw,1.3rem);line-height:1.45;margin:0 0 14px;max-width:34em}
+.argument{margin:0 0 26px;max-width:36em;color:var(--ink-2)}
+.argument strong{color:var(--ink);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-head);font-weight:600;font-size:1.0625rem;line-height:1;padding:14px 20px;border:1.5px solid var(--ink);border-radius:2px;text-decoration:none;transition:transform .25s var(--ease-out),box-shadow .25s var(--ease-out),background-color .2s}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{box-shadow:0 8px 18px -10px rgba(43,45,47,.7);transform:translateY(-1px);color:var(--paper)}
+.btn-secondary{background:transparent;color:var(--ink)}
+.btn-secondary:hover{background:rgba(224,165,38,.2)}
+.drawing-fig{margin:0}
+.drawing-scroll{overflow:hidden}
+.drawing{width:100%;height:auto;margin-top:-12.82%}
+.drawing-meta{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 32px;border-top:1px solid var(--hair);padding-top:14px;position:relative}
+.drawing-meta::before{content:"";position:absolute;left:0;right:0;top:-9px;height:8px;background:repeating-linear-gradient(90deg,var(--hair) 0 1px,transparent 1px 26px);opacity:.6}
+.drawing-key{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 26px}
+.drawing-key a{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-label);font-style:italic;font-weight:600;font-size:1.125rem;text-decoration:none}
+.drawing-key a:hover .k-label{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:.2em}
+.bub{display:inline-grid;place-items:center;width:26px;height:26px;border:1.5px solid var(--ink);border-radius:50%;font-family:var(--f-label);font-style:italic;font-weight:600;font-size:.95rem;font-variant-numeric:tabular-nums}
+.drawing-key a:hover .bub{background:var(--gold)}
+.drawing-key .icon{color:var(--ink-2)}
+.drawing-cap{font-family:var(--f-label);font-style:italic;font-weight:500;font-size:1rem;color:var(--ink-3);margin:0;letter-spacing:.02em}
+.drag-hint{display:none}
+
+/* Drawing text */
+.t-cap{font-family:var(--f-label);font-style:italic;font-weight:600;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;fill:var(--ink-2)}
+.t-title{font-family:var(--f-label);font-style:italic;font-weight:600;font-size:23px;fill:var(--ink)}
+.t-sub{font-family:var(--f-label);font-style:italic;font-weight:500;font-size:16.5px;fill:var(--ink-2)}
+.t-num{font-family:var(--f-label);font-style:italic;font-weight:600;font-size:18px;fill:var(--ink);text-anchor:middle;font-variant-numeric:tabular-nums}
+.halo{paint-order:stroke fill;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+.halo-e{paint-order:stroke fill;stroke:var(--earth);stroke-width:5px;stroke-linejoin:round}
+.callout{cursor:pointer;text-decoration:none}
+.callout text{text-decoration:none}
+.callout .bub-c{fill:var(--paper);stroke:var(--ink);stroke-width:1.6;transition:fill .2s}
+.callout:hover .bub-c,.callout:focus-visible .bub-c{fill:var(--gold)}
+.callout:hover .t-title,.callout:focus-visible .t-title{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px}
+.callout:focus-visible{outline:none;box-shadow:none}
+.callout:focus-visible .bub-c{stroke-width:3}
+
+/* Sections */
+.section{padding-top:clamp(72px,8vw,112px)}
+.dim{position:relative;height:22px;margin-bottom:28px}
+.dim::before{content:"";position:absolute;left:0;right:0;top:11px;border-top:1px solid var(--hair)}
+.dim i{position:absolute;top:0;width:1px;height:22px;background:var(--hair)}
+.dim i:first-child{left:0}.dim i:last-child{right:0}
+.dim i::after{content:"";position:absolute;top:10px;left:-7px;width:15px;height:1.5px;background:var(--ink);transform:rotate(-45deg)}
+.intro{display:grid;grid-template-columns:minmax(0,34rem) minmax(0,1fr);gap:24px 72px;align-items:end}
+h2{font-family:var(--f-head);font-weight:700;font-size:clamp(2rem,3vw,2.75rem);line-height:1.05;letter-spacing:-.008em;margin:0 0 16px;text-wrap:balance}
+.intro p{margin:0;color:var(--ink-2);max-width:36em}
+.detail{padding-top:clamp(64px,7vw,96px)}
+.detail-head{display:flex;align-items:center;gap:18px;margin-bottom:28px}
+.detail-tag{width:60px;height:60px;flex:none;text-decoration:none;border-radius:50%}
+.detail-tag:hover circle{fill:var(--gold)}
+h3{font-family:var(--f-head);font-weight:700;font-size:clamp(1.75rem,2.6vw,2.35rem);line-height:1.08;margin:0;text-wrap:balance}
+.dnum{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.detail-grid{display:grid;grid-template-columns:minmax(0,34rem) minmax(0,1fr);gap:40px 72px;align-items:start}
+.prose p{margin:0 0 1.05em}
+.prose .note{font-style:italic;color:var(--ink-2)}
+.cite{font-family:var(--f-label);font-style:italic;font-weight:500;font-size:1.02em;white-space:nowrap}
+.ask{margin:1.6em 0 0;padding-top:16px;border-top:1px dashed var(--hair);font-family:var(--f-label);font-style:italic;font-weight:500;font-size:1.25rem;line-height:1.35;color:var(--ink)}
+.ask b{font-weight:600}
+.more{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-family:var(--f-head);font-weight:600;font-size:1.0625rem;text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:3px}
+.more:hover{border-bottom-color:var(--water)}
+.more .icon{color:var(--ink-2)}
+.figs{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;min-width:0}
+.detail-grid>*,.intro>*,.why>*{min-width:0}
+.fig{margin:0;padding:22px 22px 18px;border:1px solid var(--hair-2);background-color:#F5F7F6;background-image:linear-gradient(rgba(43,45,47,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(43,45,47,.045) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
+.fig h4{font-family:var(--f-head);font-weight:600;font-size:1.125rem;line-height:1.25;margin:0 0 4px}
+.fig .attr{margin:0 0 10px;font-family:var(--f-label);font-style:italic;font-weight:500;font-size:1rem;color:var(--ink-3)}
+.fig svg{width:100%;height:auto}
+.fig figcaption{margin-top:10px;font-size:.9rem;line-height:1.5;color:var(--ink-2);max-width:60ch;background:#F5F7F6}
+.fig-row{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:28px}
+
+/* Chart text */
+.c-lab{font-family:var(--f-label);font-style:italic;font-weight:600;font-size:22px;fill:var(--ink);font-variant-numeric:tabular-nums}
+.c-sm{font-family:var(--f-label);font-style:italic;font-weight:500;font-size:15.5px;fill:var(--ink-2);font-variant-numeric:tabular-nums}
+.c-cap{font-family:var(--f-label);font-style:italic;font-weight:600;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;fill:var(--ink-3);font-variant-numeric:tabular-nums}
+.c-val{font-family:var(--f-label);font-style:italic;font-weight:600;font-size:19px;fill:var(--ink);font-variant-numeric:tabular-nums}
+.c-ev{font-family:var(--f-label);font-style:italic;font-weight:600;font-size:17px;fill:var(--ink);font-variant-numeric:tabular-nums}
+.c-ev2{font-family:var(--f-label);font-style:italic;font-weight:500;font-size:15.5px;fill:var(--ink-2)}
+.halo-f{paint-order:stroke fill;stroke:#F5F7F6;stroke-width:5px;stroke-linejoin:round}
+
+/* Take action notes */
+.notes{border:1.5px solid var(--ink);background:var(--paper);position:relative}
+.notes-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1.5px solid var(--ink);padding:14px 22px}
+.notes-head h4{margin:0;font-family:var(--f-head);font-weight:700;font-size:1.25rem}
+.notes-head span{font-family:var(--f-label);font-style:italic;font-weight:500;color:var(--ink-3);font-size:1rem}
+.notes ol{list-style:none;margin:0;padding:8px 22px 10px;counter-reset:ask}
+.notes li{counter-increment:ask;display:grid;grid-template-columns:30px 44px 1fr;gap:14px;align-items:start;padding:16px 0;border-bottom:1px solid var(--hair-2)}
+.notes li:last-child{border-bottom:0}
+.notes li::before{content:counter(ask);display:grid;place-items:center;width:28px;height:28px;border:1.5px solid var(--ink);border-radius:50%;font-family:var(--f-label);font-style:italic;font-weight:600;font-size:1rem;margin-top:2px}
+.notes .ask-icons{display:flex;gap:2px;color:var(--ink-2);padding-top:4px}
+.notes .ask-icons .icon{width:22px;height:22px}
+.notes li strong{display:block;font-family:var(--f-head);font-weight:600;font-size:1.125rem;line-height:1.3}
+.notes li p{margin:2px 0 0;font-size:1rem;color:var(--ink-2);line-height:1.5}
+.notes-foot{border-top:1.5px solid var(--ink);padding:16px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.notes-foot p{margin:0;font-size:.95rem;color:var(--ink-2);max-width:32ch}
+
+/* Evidence legend */
+.legend{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--ink)}
+.legend li{padding:22px 28px 6px 0;margin-right:28px}
+.legend li+li{border-left:1px solid var(--hair-2);padding-left:28px;margin-right:0}
+.legend svg{width:120px;height:14px;margin-bottom:14px}
+.legend h3{font-family:var(--f-label);font-style:italic;font-weight:600;font-size:1.5rem;margin:0 0 6px}
+.legend p{margin:0 0 .6em;font-size:1rem;line-height:1.55}
+.legend .eg{color:var(--ink-2);font-size:.95rem}
+.legend .eg b{font-family:var(--f-label);font-style:italic;font-weight:600;font-size:1.05rem;color:var(--ink)}
+.dispute{margin:26px 0 0;max-width:62ch;color:var(--ink-2);font-size:1rem}
+
+/* Audiences */
+.audiences{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1.5px solid var(--ink)}
+.audiences div{padding:20px 28px 4px 0}
+.audiences div+div{border-left:1px solid var(--hair-2);padding-left:28px}
+.audiences dt{font-family:var(--f-head);font-weight:700;font-size:1.375rem;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.audiences dd{margin:0;font-size:1rem;line-height:1.55;color:var(--ink-2);max-width:34ch}
+
+/* Why it matters */
+.vignette{width:100%;height:auto;margin-bottom:36px}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,34rem);gap:32px 72px;align-items:start}
+.why .big{font-size:clamp(1.3rem,1.8vw,1.55rem);line-height:1.45;margin:0;max-width:30em}
+.why .prose p{color:var(--ink-2)}
+
+/* Footer */
+.site-footer{margin-top:clamp(80px,9vw,128px);background:var(--ink);color:var(--paper)}
+.site-footer .ground{height:14px;background:repeating-linear-gradient(-45deg,var(--paper) 0 1px,transparent 1px 7px),var(--ink);opacity:.9;border-top:3px solid var(--ink)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-block:36px 44px;font-family:var(--f-head);font-size:1.0625rem}
+.foot p{margin:0}
+.foot a{display:inline-flex;align-items:center;gap:8px;color:var(--paper);text-decoration-color:var(--gold)}
+.foot a:hover{text-decoration-color:var(--paper)}
+.foot :focus-visible{outline-color:var(--paper)}
+
+/* Motion: one moment — the hero flows draw in */
+@media (prefers-reduced-motion:no-preference){
+  .draw-e,.draw-w,.draw-w2{stroke-dasharray:1 1;animation:draw 1.9s var(--ease-out) both}
+  .draw-e{animation-delay:.25s}
+  .draw-w{animation-delay:1.05s;animation-duration:1.5s}
+  .draw-w2{animation-delay:1.55s;animation-duration:2s}
+  @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+
+/* Overlay hero: copy sits in the drawing's sky */
+@media (min-width:1360px){
+  .hero{display:grid}
+  .hero>.hero-copy,.hero>.drawing-fig{grid-area:1/1}
+  .hero-copy{max-width:41vw;align-self:start}
+  .drawing{margin-top:0}
+}
+@media (max-width:1100px){
+  .intro,.detail-grid,.why{grid-template-columns:minmax(0,1fr)}
+  .legend,.audiences{grid-template-columns:minmax(0,1fr)}
+  .legend li,.legend li+li,.audiences div,.audiences div+div{border-left:0;padding-left:0;margin-right:0;border-bottom:1px solid var(--hair-2);padding-bottom:18px}
+}
+@media (max-width:860px){
+  .bar{flex-direction:column;align-items:flex-start;padding-block:14px;gap:10px}
+  .site-nav ul{gap:2px 16px}
+  .fig-row{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  body{font-size:17px}
+  .drawing-scroll{overflow-x:auto;overflow-y:hidden;margin-inline:calc(-1*clamp(20px,2.8vw,40px));padding-inline:clamp(20px,2.8vw,40px);scrollbar-width:thin}
+  .drawing{width:1100px;max-width:none;margin-top:-275px}
+  .drag-hint{display:block;font-family:var(--f-label);font-style:italic;font-weight:500;font-size:.95rem;color:var(--ink-3);margin:8px 0 4px}
+  .drawing-key{flex-direction:column;gap:8px}
+  .fig{padding:14px 12px 12px;overflow-x:auto;scrollbar-width:thin}
+  .fig svg{min-width:540px}
+  .fig figcaption,.fig h4,.fig .attr{position:sticky;left:0;max-width:calc(100vw - 66px)}
+  .notes li{grid-template-columns:30px 1fr}
+  .notes .ask-icons{display:none}
+  .detail-head{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Shared drawing parts -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="earth" width="36" height="28" patternUnits="userSpaceOnUse">
+      <rect width="36" height="28" fill="#E2E8DC"/>
+      <path d="M4 6h5M20 15h4M9 22h6M28 4h3" stroke="#9BB08A" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="31" cy="20" r="1" fill="#9BB08A"/><circle cx="15" cy="9" r=".9" fill="#9BB08A"/>
+    </pattern>
+    <pattern id="hatch-ink" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="#E6EAE9"/><line x1="0" y1="0" x2="0" y2="6" stroke="#2B2D2F" stroke-opacity=".35" stroke-width="1"/>
+    </pattern>
+    <pattern id="hatch-gold" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#F6E5B8"/><line x1="0" y1="0" x2="0" y2="7" stroke="#E0A526" stroke-width="3"/>
+    </pattern>
+    <radialGradient id="plume" cx=".5" cy=".6" r=".5">
+      <stop offset="0" stop-color="#C98A74" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#C98A74" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="ah-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" fill="#2B2D2F"/></marker>
+    <marker id="ah-water" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" fill="#4F7CA8"/></marker>
+    <symbol id="rack" viewBox="0 0 30 144" preserveAspectRatio="none">
+      <rect x=".75" y=".75" width="28.5" height="142.5" fill="#35383B" stroke="#2B2D2F" stroke-width="1.5"/>
+      <path d="M4 12H26M4 24H26M4 36H26M4 48H26M4 60H26M4 72H26M4 84H26M4 96H26M4 108H26M4 120H26M4 132H26" stroke="#5A5E62" stroke-width="1"/>
+      <path d="M21 6.5h4M21 18.5h4M21 30.5h4M21 54.5h4M21 66.5h4M21 90.5h4M21 102.5h4M21 126.5h4" stroke="#E0A526" stroke-width="2"/>
+    </symbol>
+    <g id="tower" fill="none" stroke="#2B2D2F" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-22 740 -5 620M22 740 5 620M-5 620H5M-24 632H24M-16 648H16M-22 740 16.3 700M22 740-16.3 700M-16.3 700 11.8 668M16.3 700-11.8 668M-11.8 668 9 648M11.8 668-9 648M-9 648 6.7 632M9 648-6.7 632M-24 632v6M24 632v6M-16 648v5M16 648v5"/>
+    </g>
+    <g id="house">
+      <rect x="0" y="702" width="50" height="38" fill="#C98A74" stroke="#7A4636" stroke-width="1.2"/>
+      <path d="M-4 704 25 680 54 704Z" fill="#8E4E3E" stroke="#7A4636" stroke-width="1.2" stroke-linejoin="round"/>
+      <rect x="7" y="710" width="10" height="9" fill="#F6DF97" stroke="#7A4636" stroke-width=".9"/>
+      <rect x="33" y="710" width="10" height="9" fill="#F6DF97" stroke="#7A4636" stroke-width=".9"/>
+      <path d="M12 710v9M38 710v9" stroke="#7A4636" stroke-width=".7"/>
+      <rect x="20.5" y="723" width="9" height="17" fill="#6E3B2E"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- Icon set: 24px grid, 1.75 stroke, round joins -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2.5 5.5 13.5h5.8l-1 8 8-11.2h-5.8z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c3.4 4.4 6.2 7.7 6.2 11.1a6.2 6.2 0 0 1-12.4 0C5.8 10.7 8.6 7.4 12 3z"/><path d="M9.3 14.6a2.8 2.8 0 0 0 2.4 2.6"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/><rect x="10" y="10" width="4" height="4" rx=".5"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/></symbol>
+  <symbol id="i-community" viewBox="0 0 24 24"><path d="M2.5 20.5h19M4 20.5v-7.2L8.5 9.5l4.5 3.8v7.2M13 20.5v-5.6l4-3.4 4 3.4v5.6M7.3 20.5v-3.4h2.4v3.4"/></symbol>
+  <symbol id="i-action" viewBox="0 0 24 24"><path d="M3.5 10v4.2h3.2l7.8 4.6V5.4L6.7 10z"/><path d="M18 9.2a4 4 0 0 1 0 5.8M6.9 14.4l1.3 5.1h2.7l-1.1-4.2"/></symbol>
+  <symbol id="i-sources" viewBox="0 0 24 24"><path d="M12 6.6C9.8 5 6.8 4.5 3.5 5v13.4c3.3-.5 6.3 0 8.5 1.6 2.2-1.6 5.2-2.1 8.5-1.6V5c-3.3-.5-6.3 0-8.5 1.6zM12 6.6V20"/></symbol>
+  <symbol id="i-smoke" viewBox="0 0 24 24"><path d="M3 20.5h18M6 20.5v-9h3.6v9M9.6 15h5.6v5.5M15.2 17h3.3v3.5"/><path d="M7.4 8.2a2.2 2.2 0 0 1 2.9-3 2.6 2.6 0 0 1 4.6.9 2 2 0 0 1 .5 3.7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 34 26" aria-hidden="true"><path d="M1 21.5h32" stroke="#2B2D2F" stroke-width="2.5"/><rect x="7" y="8" width="15" height="13.5" fill="none" stroke="#2B2D2F" stroke-width="2.5"/><path d="M10.5 12v6M14.5 12v6M18.5 12v6" stroke="#E0A526" stroke-width="2"/><path d="M25 21.5v-6l3.5-3 3.5 3v6" fill="none" stroke="#2B2D2F" stroke-width="1.6"/><path d="M1 24.5h32" stroke="#4F7CA8" stroke-width="1.5"/></svg>
+      <span>AI's Hidden Footprint<span class="brand-sub">: Data Centers &amp; the Environment</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="electricity.html">Electricity &amp; Emissions</a></li>
+        <li><a href="water-lifecycle.html">Water &amp; Lifecycle</a></li>
+        <li><a href="communities.html">Communities</a></li>
+        <li><a href="take-action.html">Take Action</a></li>
+        <li><a href="sources.html">Sources</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">AI runs on more than code</h1>
+      <p class="lede">AI feels digital, but it depends on physical buildings full of computers that need electricity, cooling, and equipment.</p>
+      <p class="argument">We think data center development should include <strong>transparent resource reporting, environmental oversight, and meaningful community participation.</strong></p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#evidence">Explore the evidence <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-secondary" href="take-action.html"><svg class="icon" aria-hidden="true"><use href="#i-action"/></svg> Write to an official</a>
+      </div>
+    </div>
+
+    <figure class="drawing-fig" id="drawing">
+      <div class="drawing-scroll">
+      <svg class="drawing" viewBox="0 0 1560 960" aria-labelledby="dwg-title dwg-desc">
+        <title id="dwg-title">Section drawing: a data center and its neighbours</title>
+        <desc id="dwg-desc">A cutaway of a data center. Electricity arrives on transmission lines from a distant gas plant, solar panels, and wind turbines. Water comes from the municipal water main under the street and is pumped through a cooling loop to units on the roof, where heat rises as warm air. New servers arrive at a loading dock and old hardware leaves as e-waste. Homes and a town hall stand next door on the same ground line, connected to the same water main. Five numbered callouts link to each part of the evidence.</desc>
+
+        <g aria-hidden="true">
+          <!-- heat plume -->
+          <ellipse cx="960" cy="300" rx="170" ry="200" fill="url(#plume)"/>
+          <g fill="none" stroke="#C98A74" stroke-width="2.2" stroke-linecap="round" opacity=".7">
+            <path d="M830 462C820 420 860 390 845 340S870 260 900 220 960 150 1000 120"/>
+            <path d="M910 462C900 410 940 380 925 330S960 250 990 210 1050 150 1090 130"/>
+            <path d="M990 462C985 420 1010 390 1000 350S1030 280 1060 250 1110 205 1140 190"/>
+          </g>
+          <g fill="none" stroke="#C98A74" stroke-width="1.2" stroke-linecap="round" opacity=".45">
+            <path d="M870 440C866 405 890 380 880 330S905 270 930 240"/>
+            <path d="M950 440C948 400 975 370 965 320S995 260 1020 230"/>
+          </g>
+
+          <!-- ground -->
+          <rect x="0" y="740" width="1560" height="220" fill="url(#earth)"/>
+          <path d="M0 922C130 910 260 934 390 922S650 910 780 922 1040 934 1170 922 1430 910 1560 922V960H0Z" fill="#4F7CA8" fill-opacity=".13"/>
+          <path d="M0 922C130 910 260 934 390 922S650 910 780 922 1040 934 1170 922 1430 910 1560 922" fill="none" stroke="#4F7CA8" stroke-opacity=".6" stroke-width="1.2"/>
+
+          <!-- water main and service lines -->
+          <path d="M1290 878V740M1350 878V740M1410 878V740M1500 878V740" stroke="#4F7CA8" stroke-width="1.6"/>
+          <rect x="300" y="878" width="1260" height="14" fill="#CBD9E7" stroke="#4F7CA8" stroke-width="1.4"/>
+          <ellipse cx="300" cy="885" rx="4" ry="7" fill="#2B2D2F"/>
+
+          <!-- distant generation -->
+          <g opacity=".82">
+            <g fill="#BFC4C3" fill-opacity=".6">
+              <circle cx="64" cy="604" r="8"/><circle cx="71" cy="589" r="10"/><circle cx="82" cy="572" r="12"/><circle cx="97" cy="557" r="13"/>
+              <circle cx="93" cy="622" r="6"/><circle cx="100" cy="609" r="8"/>
+            </g>
+            <rect x="58" y="618" width="12" height="76" fill="#DADEDD" stroke="#2B2D2F" stroke-width="1.2"/>
+            <rect x="88" y="636" width="10" height="58" fill="#DADEDD" stroke="#2B2D2F" stroke-width="1.2"/>
+            <path d="M58 630h12M88 646h10" stroke="#2B2D2F" stroke-width="1"/>
+            <rect x="40" y="694" width="100" height="46" fill="#DADEDD" stroke="#2B2D2F" stroke-width="1.2"/>
+            <path d="M40 704h100" stroke="#2B2D2F" stroke-width=".8"/>
+            <path d="M50 714h10v10H50zM68 714h10v10H68zM86 714h10v10H86zM104 714h10v10h-10z" fill="#F1F3F2" stroke="#2B2D2F" stroke-width=".8"/>
+            <g fill="#3E4C59" stroke="#2B2D2F" stroke-width=".8">
+              <path d="M186 726 212 712 216 716 190 730Z"/><path d="M214 726 240 712 244 716 218 730Z"/>
+            </g>
+            <path d="M190 730v10M212 715v25M218 730v10M240 715v25" stroke="#2B2D2F" stroke-width="1"/>
+            <g stroke="#2B2D2F" stroke-width="1.4" stroke-linecap="round" fill="none">
+              <path d="M272 740V642M318 740V657"/>
+              <path d="M272 640V604M272 640 303 658M272 640 241 658M318 655 336 624M318 655 336 686M318 655H282" stroke-width="1.8"/>
+            </g>
+            <circle cx="272" cy="640" r="3" fill="#2B2D2F"/><circle cx="318" cy="655" r="3" fill="#2B2D2F"/>
+          </g>
+          <use href="#tower" x="420"/>
+          <use href="#tower" x="560"/>
+
+          <!-- substation -->
+          <path d="M602 740V712M622 740V712M642 740V712M662 740V712M682 740V712M700 740V712M602 714H700" stroke="#2B2D2F" stroke-width="1" opacity=".7"/>
+          <rect x="614" y="702" width="26" height="38" fill="#CFD3D2" stroke="#2B2D2F" stroke-width="1.3"/>
+          <rect x="652" y="708" width="22" height="32" fill="#CFD3D2" stroke="#2B2D2F" stroke-width="1.3"/>
+          <path d="M618 710h18M618 716h18M618 722h18M656 716h14M656 722h14M627 702v-8M663 708v-14" stroke="#2B2D2F" stroke-width=".9"/>
+
+          <!-- building interior -->
+          <rect x="756" y="526" width="308" height="214" fill="#E8ECEB"/>
+          <rect x="756" y="754" width="308" height="78" fill="#E8ECEB"/>
+          <rect x="756" y="724" width="308" height="16" fill="url(#hatch-ink)"/>
+          <path d="M756 724H1064" stroke="#2B2D2F" stroke-width="1.5"/>
+          <use href="#rack" x="790" y="580" width="30" height="144"/>
+          <use href="#rack" x="834" y="580" width="30" height="144"/>
+          <use href="#rack" x="878" y="580" width="30" height="144"/>
+          <use href="#rack" x="922" y="580" width="30" height="144"/>
+          <use href="#rack" x="966" y="580" width="30" height="144"/>
+          <use href="#rack" x="1010" y="580" width="30" height="144"/>
+
+          <!-- poche: cut walls and slabs -->
+          <g fill="#2B2D2F">
+            <rect x="732" y="510" width="356" height="16"/>
+            <rect x="732" y="496" width="10" height="14"/><rect x="1078" y="496" width="10" height="14"/>
+            <rect x="740" y="526" width="16" height="322"/>
+            <rect x="1064" y="526" width="16" height="134"/>
+            <rect x="1064" y="724" width="16" height="124"/>
+            <rect x="756" y="740" width="308" height="14"/>
+            <rect x="728" y="832" width="360" height="16"/>
+            <rect x="720" y="848" width="54" height="10"/><rect x="1046" y="848" width="54" height="10"/>
+          </g>
+          <rect x="1064" y="660" width="16" height="9" fill="url(#hatch-ink)" stroke="#2B2D2F" stroke-width=".8"/>
+          <text x="910" y="522" text-anchor="middle" font-family="Barlow Condensed" font-style="italic" font-weight="600" font-size="11" letter-spacing="3" fill="#F1F3F2">DATA CENTER</text>
+
+          <!-- electricity -->
+          <path d="M232 714V694" stroke="#E0A526" stroke-width="1.4"/>
+          <path d="M805 534V580M849 534V580M893 534V580M937 534V580M981 534V580M1025 534V580" stroke="#E0A526" stroke-width="1.2"/>
+          <path class="draw-e" pathLength="1" d="M140 700Q290 702 396 632L444 632Q490 660 536 632L584 632Q604 668 622 694L700 694Q722 694 740 664L764 664V534H1040" fill="none" stroke="#E0A526" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="272" cy="686" r="3" fill="#E0A526"/><circle cx="318" cy="672" r="3" fill="#E0A526"/><circle cx="232" cy="694" r="3" fill="#E0A526"/>
+
+          <!-- water and cooling loop -->
+          <path d="M772 548H1048" stroke="#4F7CA8" stroke-width="2"/>
+          <path d="M827 554v16" stroke="#4F7CA8" stroke-width="1.3" marker-end="url(#ah-water)"/><path d="M871 554v16" stroke="#4F7CA8" stroke-width="1.3" marker-end="url(#ah-water)"/><path d="M915 554v16" stroke="#4F7CA8" stroke-width="1.3" marker-end="url(#ah-water)"/><path d="M959 554v16" stroke="#4F7CA8" stroke-width="1.3" marker-end="url(#ah-water)"/><path d="M1003 554v16" stroke="#4F7CA8" stroke-width="1.3" marker-end="url(#ah-water)"/>
+          <rect x="784" y="770" width="40" height="62" fill="#CBD9E7" stroke="#4F7CA8" stroke-width="1.5"/>
+          <path d="M786 786h36" stroke="#4F7CA8" stroke-width="1"/>
+          <path d="M824 806H889" stroke="#4F7CA8" stroke-width="2.4"/>
+          <path class="draw-w2" pathLength="1" d="M911 806H1048V548H772V500H1058V780H826" fill="none" stroke="#4F7CA8" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#ah-water)"/>
+          <path class="draw-w" pathLength="1" d="M300 885H804V834" fill="none" stroke="#4F7CA8" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#ah-water)"/>
+          <circle cx="900" cy="806" r="11" fill="#F1F3F2" stroke="#2B2D2F" stroke-width="1.5"/>
+          <path d="M895 800 906 806 895 812Z" fill="#2B2D2F"/>
+
+          <!-- roof cooling units -->
+          <g stroke="#2B2D2F" stroke-width="1.3">
+            <rect x="800" y="470" width="60" height="40" fill="#D9DDDC"/>
+            <rect x="880" y="470" width="60" height="40" fill="#D9DDDC"/>
+            <rect x="960" y="470" width="60" height="40" fill="#D9DDDC"/>
+            <path d="M808 480v22M816 480v22M824 480v22M832 480v22M840 480v22M848 480v22M888 480v22M896 480v22M904 480v22M912 480v22M920 480v22M928 480v22M968 480v22M976 480v22M984 480v22M992 480v22M1000 480v22M1008 480v22" stroke-width=".7"/>
+            <ellipse cx="818" cy="470" rx="11" ry="3" fill="#F1F3F2"/><ellipse cx="843" cy="470" rx="11" ry="3" fill="#F1F3F2"/>
+            <ellipse cx="898" cy="470" rx="11" ry="3" fill="#F1F3F2"/><ellipse cx="923" cy="470" rx="11" ry="3" fill="#F1F3F2"/>
+            <ellipse cx="978" cy="470" rx="11" ry="3" fill="#F1F3F2"/><ellipse cx="1003" cy="470" rx="11" ry="3" fill="#F1F3F2"/>
+          </g>
+
+          <!-- loading dock and truck -->
+          <path d="M1080 652 1150 660" stroke="#2B2D2F" stroke-width="2.2"/>
+          <path d="M1146 660v8" stroke="#2B2D2F" stroke-width="1"/>
+          <rect x="1080" y="724" width="50" height="16" fill="#D9DDDC" stroke="#2B2D2F" stroke-width="1.2"/>
+          <rect x="1130" y="668" width="70" height="56" fill="#ECEFEE" stroke="#2B2D2F" stroke-width="1.5"/>
+          <g fill="none" stroke="#2B2D2F" stroke-width="1.2"><rect x="1157" y="688" width="16" height="16" rx="1.5"/><path d="M1161 684v4M1165 684v4M1169 684v4M1161 704v4M1165 704v4M1169 704v4M1153 692h4M1153 696h4M1153 700h4M1173 692h4M1173 696h4M1173 700h4"/></g>
+          <path d="M1200 724V692H1220L1232 706V724Z" fill="#D9DDDC" stroke="#2B2D2F" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M1205 696H1218L1226 706H1205Z" fill="#F1F3F2" stroke="#2B2D2F" stroke-width="1"/>
+          <path d="M1128 724H1234" stroke="#2B2D2F" stroke-width="2"/>
+          <g fill="#2B2D2F"><circle cx="1146" cy="731" r="9"/><circle cx="1186" cy="731" r="9"/><circle cx="1220" cy="731" r="9"/></g>
+          <g fill="#D9DDDC"><circle cx="1146" cy="731" r="3"/><circle cx="1186" cy="731" r="3"/><circle cx="1220" cy="731" r="3"/></g>
+          <path d="M1222 624H1100" stroke="#2B2D2F" stroke-width="1.6" marker-end="url(#ah-ink)"/><path d="M1098 642H1220" stroke="#2B2D2F" stroke-width="1.6" marker-end="url(#ah-ink)"/>
+          <text class="t-cap halo" x="1230" y="628">In</text>
+          <text class="t-cap halo" x="1230" y="647">Out</text>
+
+          <!-- neighbourhood -->
+          <path d="M1255 740V712" stroke="#6E5A45" stroke-width="3"/>
+          <circle cx="1255" cy="700" r="14" fill="#9BB08A" stroke="#55704A" stroke-width="1.2"/>
+          <circle cx="1247" cy="694" r="7" fill="#A9BC99"/>
+          <rect x="1312" y="682" width="6" height="14" fill="#8E4E3E" stroke="#7A4636"/>
+          <use href="#house" x="1276"/>
+          <use href="#house" x="1336"/>
+          <use href="#house" x="1396"/>
+          <path d="M1346 740v-8M1351 740v-10M1442 740v-7" stroke="#55704A" stroke-width="1.6" stroke-linecap="round"/>
+          <g fill="none" stroke="#2B2D2F" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="1454" cy="734" r="5.5"/><circle cx="1468" cy="734" r="5.5"/>
+            <path d="M1454 734 1459 725H1466L1468 734M1459 725 1461 734 1466 725M1466 725 1465 721H1469M1457 723h4"/>
+          </g>
+          <rect x="1476" y="734" width="80" height="6" fill="#DADEDD" stroke="#2B2D2F" stroke-width="1"/>
+          <rect x="1482" y="702" width="68" height="32" fill="#E4E7E5" stroke="#2B2D2F" stroke-width="1.3"/>
+          <path d="M1490 706v28M1500 706v28M1532 706v28M1542 706v28" stroke="#2B2D2F" stroke-width="1.4"/>
+          <rect x="1509" y="714" width="14" height="20" fill="#F6DF97" stroke="#2B2D2F" stroke-width="1"/>
+          <path d="M1478 702 1516 682 1554 702Z" fill="#D6DAD8" stroke="#2B2D2F" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M1516 682V650" stroke="#2B2D2F" stroke-width="1.2"/>
+          <path d="M1516 650 1534 655 1516 660Z" fill="#9BB08A" stroke="#55704A" stroke-width=".8"/>
+
+          <!-- grade line -->
+          <path d="M0 740H1560" stroke="#2B2D2F" stroke-width="3"/>
+
+          <!-- small labels -->
+          <g class="t-cap halo-e">
+            <text x="90" y="768" text-anchor="middle">Gas</text>
+            <text x="215" y="768" text-anchor="middle">Solar</text>
+            <text x="295" y="768" text-anchor="middle">Wind</text>
+            <text x="651" y="768" text-anchor="middle">Substation</text>
+            <text x="1092" y="768">Loading dock</text>
+            <text x="1361" y="768" text-anchor="middle">Homes</text>
+            <text x="1516" y="768" text-anchor="middle">Town hall</text>
+            <text x="452" y="913">Municipal water main</text>
+            <text x="40" y="950">Groundwater</text>
+          </g>
+          <text class="t-cap" x="932" y="827">Pump &amp; tank</text>
+          <text class="t-cap halo" x="1150" y="252">Heat leaves as warm air</text>
+
+          <!-- key -->
+          <g class="t-cap halo">
+            <path d="M1300 336h30" stroke="#E0A526" stroke-width="3"/><text x="1338" y="340">Electricity</text>
+            <path d="M1440 336h30" stroke="#4F7CA8" stroke-width="3"/><text x="1478" y="340">Water</text>
+            <path d="M1300 364h28" stroke="#2B2D2F" stroke-width="1.6" marker-end="url(#ah-ink)"/><text x="1338" y="368">Equipment</text>
+            <path d="M1440 366c5-6 10 6 15 0s10 6 15 0" fill="none" stroke="#C98A74" stroke-width="2.2"/><text x="1478" y="368">Heat</text>
+          </g>
+        </g>
+
+        <!-- callouts: the drawing is the wayfinding -->
+        <a class="callout" href="electricity.html" aria-label="1: Electricity and emissions">
+          <path d="M336 581 351 653" stroke="#2B2D2F" stroke-width="1"/><circle cx="352" cy="657" r="3.2" fill="#2B2D2F"/>
+          <circle class="bub-c" cx="330" cy="566" r="15"/><text class="t-num" x="330" y="572">1</text>
+          <text class="t-title halo" x="352" y="563">Electricity &amp; emissions</text>
+          <text class="t-sub halo" x="352" y="584">Power comes from gas and renewables</text>
+        </a>
+        <a class="callout" href="water-lifecycle.html" aria-label="2: Water">
+          <path d="M338 826 357 876" stroke="#2B2D2F" stroke-width="1"/><circle cx="358" cy="879" r="3.2" fill="#2B2D2F"/>
+          <circle class="bub-c" cx="330" cy="812" r="15"/><text class="t-num" x="330" y="818">2</text>
+          <text class="t-title halo-e" x="352" y="809">Water</text>
+          <text class="t-sub halo-e" x="352" y="830">Water for cooling comes from the local supply</text>
+        </a>
+        <a class="callout" href="water-lifecycle.html" aria-label="3: Equipment lifecycle">
+          <path d="M1190 445V621" stroke="#2B2D2F" stroke-width="1"/><circle cx="1190" cy="624" r="3.2" fill="#2B2D2F"/>
+          <circle class="bub-c" cx="1190" cy="430" r="15"/><text class="t-num" x="1190" y="436">3</text>
+          <text class="t-title halo" x="1212" y="427">Equipment lifecycle</text>
+          <text class="t-sub halo" x="1212" y="448">Servers in, old hardware out as e-waste</text>
+        </a>
+        <a class="callout" href="communities.html" aria-label="4: Neighbours and communities">
+          <path d="M1361 535V677" stroke="#2B2D2F" stroke-width="1"/><circle cx="1361" cy="680" r="3.2" fill="#2B2D2F"/>
+          <circle class="bub-c" cx="1361" cy="520" r="15"/><text class="t-num" x="1361" y="526">4</text>
+          <text class="t-title halo" x="1383" y="517">Neighbours</text>
+          <text class="t-sub halo" x="1383" y="538">The people next door</text>
+        </a>
+        <a class="callout" href="take-action.html" aria-label="5: Town hall, take action">
+          <path d="M1516 627V648" stroke="#2B2D2F" stroke-width="1"/>
+          <circle class="bub-c" cx="1516" cy="612" r="15"/><text class="t-num" x="1516" y="618">5</text>
+          <text class="t-title halo" x="1516" y="572" text-anchor="middle">Town hall</text>
+          <text class="t-sub halo" x="1516" y="590" text-anchor="middle">Take action</text>
+        </a>
+      </svg>
+      </div>
+      <p class="drag-hint">Drag sideways to see the whole drawing.</p>
+      <figcaption class="drawing-meta">
+        <ol class="drawing-key">
+          <li><a href="electricity.html"><span class="bub">1</span><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg><span class="k-label">Electricity &amp; emissions</span></a></li>
+          <li><a href="water-lifecycle.html"><span class="bub">2</span><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg><span class="k-label">Water</span></a></li>
+          <li><a href="water-lifecycle.html"><span class="bub">3</span><svg class="icon" aria-hidden="true"><use href="#i-chip"/></svg><span class="k-label">Equipment lifecycle</span></a></li>
+          <li><a href="communities.html"><span class="bub">4</span><svg class="icon" aria-hidden="true"><use href="#i-community"/></svg><span class="k-label">Neighbours &amp; communities</span></a></li>
+          <li><a href="take-action.html"><span class="bub">5</span><svg class="icon" aria-hidden="true"><use href="#i-action"/></svg><span class="k-label">Town hall: take action</span></a></li>
+        </ol>
+        <p class="drawing-cap">Section A–A through a data center and its neighbours. Not to scale.</p>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap section" id="evidence" aria-labelledby="evidence-title">
+    <div class="dim" aria-hidden="true"><i></i><i></i></div>
+    <div class="intro">
+      <h2 id="evidence-title">Explore the evidence</h2>
+      <p>Each detail below zooms into one part of the drawing. Read the short version here, then follow the link for the full page and its sources.</p>
+    </div>
+
+    <!-- Detail 1 -->
+    <article class="detail" id="detail-1" aria-labelledby="d1">
+      <div class="detail-head">
+        <a class="detail-tag" href="#drawing" aria-label="Back to callout 1 on the drawing">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28.5" fill="#F1F3F2" stroke="#2B2D2F" stroke-width="1.5"/><path d="M1.5 30h57" stroke="#2B2D2F" stroke-width="1"/><text x="30" y="25" text-anchor="middle" class="t-num" style="font-size:21px">1</text><text x="30" y="47" text-anchor="middle" class="t-cap" style="font-size:10.5px;letter-spacing:.1em">A–A</text></svg>
+        </a>
+        <h3 id="d1"><span class="dnum">Detail 1: </span>Electricity &amp; emissions</h3>
+      </div>
+      <div class="detail-grid">
+        <div class="prose">
+          <p>Data centers run on electricity, and a lot of it. The International Energy Agency estimates that data centers worldwide used about <span class="num">415</span> terawatt-hours in <span class="num">2024</span>, roughly <span class="num">1.5%</span> of all electricity consumed globally. Its base case projects about <span class="num">945</span> terawatt-hours by <span class="num">2030</span>, with AI as the most important driver of growth (<a class="cite" href="sources.html#iea-2025">IEA, 2025</a>).</p>
+          <p class="note">Keep in mind: these figures cover all data centers, including ones that run other digital services, not only AI. And 2030 is a projection, not a measurement.</p>
+          <p>In the United States, Lawrence Berkeley National Laboratory projects that data centers would use <span class="num">11.8%</span> of the country’s electricity in <span class="num">2030</span> under its reference case, within a wider scenario range of <span class="num">9.5%</span> to <span class="num">15.3%</span> (<a class="cite" href="sources.html#smith-2026">Smith et al., 2026</a>). These are estimates, not guaranteed outcomes.</p>
+          <p>Where the power comes from matters too. The IEA projects that both renewables and natural gas will help meet the demand. More fossil-fuel generation can raise greenhouse gas emissions; cleaner electricity can lower them.</p>
+          <p class="ask"><b>Ask:</b> where will a proposed facility get its power, and how much will it add to demand on the local grid?</p>
+          <a class="more" href="electricity.html"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>Read: Electricity &amp; Emissions</a>
+        </div>
+        <div class="figs">
+          <figure class="fig">
+            <h4>Data center electricity use worldwide</h4>
+            <p class="attr">IEA, 2025 · all data centers, not only AI</p>
+            <svg viewBox="0 0 600 282" role="img" aria-label="Bar chart. Worldwide data center electricity use: about 415 terawatt-hours in 2024, an IEA estimate, and about 945 terawatt-hours projected for 2030 in the IEA base case.">
+              <!-- 2024 -->
+              <path d="M120 66V36M302.6 66V36" stroke="#2B2D2F" stroke-opacity=".5" stroke-width="1"/>
+              <path d="M120 46H302.6" stroke="#2B2D2F" stroke-opacity=".5" stroke-width="1"/>
+              <path d="M114 52 126 40M296.6 52 308.6 40" stroke="#2B2D2F" stroke-width="1.6"/>
+              <text class="c-val halo-f" x="211" y="40" text-anchor="middle">415 TWh</text>
+              <rect x="120" y="70" width="182.6" height="38" fill="#E0A526" stroke="#2B2D2F" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <text class="c-sm" x="314" y="95">about 1.5% of global electricity</text>
+              <text class="c-lab" x="106" y="92" text-anchor="end">2024</text>
+              <text class="c-cap" x="106" y="110" text-anchor="end">estimate</text>
+              <!-- 2030 -->
+              <path d="M120 164V134M535.8 164V134" stroke="#2B2D2F" stroke-opacity=".5" stroke-width="1"/>
+              <path d="M120 144H535.8" stroke="#2B2D2F" stroke-opacity=".5" stroke-width="1"/>
+              <path d="M114 150 126 138M529.8 150 541.8 138" stroke="#2B2D2F" stroke-width="1.6"/>
+              <text class="c-val halo-f" x="328" y="138" text-anchor="middle">about 945 TWh</text>
+              <rect x="120" y="168" width="415.8" height="38" fill="url(#hatch-gold)" stroke="#2B2D2F" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <text class="c-lab" x="106" y="190" text-anchor="end">2030</text>
+              <text class="c-cap" x="106" y="208" text-anchor="end">projection</text>
+              <!-- axis -->
+              <path d="M120 232H560M120 232v6M230 232v6M340 232v6M450 232v6M560 232v6" stroke="#2B2D2F" stroke-opacity=".6" stroke-width="1"/>
+              <g class="c-cap" text-anchor="middle"><text x="120" y="254">0</text><text x="230" y="254">250</text><text x="340" y="254">500</text><text x="450" y="254">750</text><text x="560" y="254">1,000</text></g>
+              <text class="c-sm" x="120" y="277">Terawatt-hours (TWh) per year</text>
+            </svg>
+            <figcaption>Solid gold: a recent year. Hatched: a future year. Both bars have dashed outlines because both numbers are estimates.</figcaption>
+          </figure>
+          <figure class="fig">
+            <h4>Share of US electricity used by data centers in 2030</h4>
+            <p class="attr">Lawrence Berkeley National Laboratory (Smith et al., 2026) · projection</p>
+            <svg viewBox="0 0 600 196" role="img" aria-label="Range chart. Projected share of US electricity used by data centers in 2030: 11.8 percent in the reference case, within a scenario range of 9.5 to 15.3 percent.">
+              <text class="c-val halo-f" x="379.6" y="40" text-anchor="middle">11.8% reference case</text>
+              <rect x="329" y="64" width="127.6" height="32" fill="url(#hatch-gold)" stroke="#2B2D2F" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <path d="M379.6 50V110" stroke="#2B2D2F" stroke-width="2.2" stroke-dasharray="6 4"/>
+              <path d="M379.6 46 385 52 379.6 58 374.2 52Z" fill="#2B2D2F"/>
+              <path d="M329 100V132M456.6 100V132" stroke="#2B2D2F" stroke-opacity=".5" stroke-width="1"/>
+              <path d="M329 124H456.6" stroke="#2B2D2F" stroke-opacity=".5" stroke-width="1"/>
+              <path d="M323 130 335 118M450.6 130 462.6 118" stroke="#2B2D2F" stroke-width="1.6"/>
+              <text class="c-val" x="318" y="130" text-anchor="end">9.5%</text>
+              <text class="c-val" x="467" y="130">15.3%</text>
+              <text class="c-cap" x="392.8" y="148" text-anchor="middle">scenario range</text>
+              <text class="c-lab" x="106" y="84" text-anchor="end">US, 2030</text>
+              <text class="c-cap" x="106" y="102" text-anchor="end">projection</text>
+              <path d="M120 166H560M120 166v6M230 166v6M340 166v6M450 166v6M560 166v6" stroke="#2B2D2F" stroke-opacity=".6" stroke-width="1"/>
+              <g class="c-cap" text-anchor="middle"><text x="120" y="190">0%</text><text x="230" y="190">5%</text><text x="340" y="190">10%</text><text x="450" y="190">15%</text><text x="560" y="190">20%</text></g>
+            </svg>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- Detail 2 -->
+    <article class="detail" id="detail-2" aria-labelledby="d2">
+      <div class="detail-head">
+        <a class="detail-tag" href="#drawing" aria-label="Back to callouts 2 and 3 on the drawing">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28.5" fill="#F1F3F2" stroke="#2B2D2F" stroke-width="1.5"/><path d="M1.5 30h57" stroke="#2B2D2F" stroke-width="1"/><text x="30" y="25" text-anchor="middle" class="t-num" style="font-size:21px">2·3</text><text x="30" y="47" text-anchor="middle" class="t-cap" style="font-size:10.5px;letter-spacing:.1em">A–A</text></svg>
+        </a>
+        <h3 id="d2"><span class="dnum">Details 2 and 3: </span>Water &amp; equipment lifecycle</h3>
+      </div>
+      <div class="detail-grid">
+        <div class="prose">
+          <p>Servers make heat, and cooling them can take water. Cooling the hardware used for generative AI can strain municipal water supplies and affect the surrounding environment (<a class="cite" href="sources.html#zewe-2025">Zewe, 2025</a>). How much pressure that creates depends on the facility’s cooling system and on how much water is available locally.</p>
+          <p>The footprint also starts before a data center opens and continues after. Making computing equipment takes raw materials and energy; replacing it produces electronic waste. The UN Environment Programme says mineral use, emissions, and e-waste all need to be assessed across AI’s full lifecycle, and it points to gaps in how these impacts are measured and reported (<a class="cite" href="sources.html#unep-2024">UNEP, 2024</a>).</p>
+          <p class="ask"><b>Ask:</b> what is the water source, how much will the facility use, and how will demand be managed during a shortage?</p>
+          <a class="more" href="water-lifecycle.html"><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg>Read: Water &amp; Lifecycle</a>
+        </div>
+        <div class="figs">
+          <figure class="fig">
+            <h4>Detail 2: the cooling loop</h4>
+            <p class="attr">Simplified cutaway · amounts vary by facility</p>
+            <svg viewBox="0 0 560 362" role="img" aria-label="Cutaway of a cooling loop. Water comes from the local water main into the building, is pumped up to cooling units on the roof, and coils carry heat away from the servers. A dotted circle marks the open question: how much water a facility uses depends on its cooling system and the local supply.">
+              <rect x="0" y="290" width="560" height="72" fill="url(#earth)"/>
+              <rect x="164" y="94" width="292" height="196" fill="#E8ECEB"/>
+              <use href="#rack" x="268" y="168" width="34" height="114"/>
+              <use href="#rack" x="318" y="168" width="34" height="114"/>
+              <use href="#rack" x="368" y="168" width="34" height="114"/>
+              <rect x="164" y="282" width="292" height="8" fill="url(#hatch-ink)"/>
+              <path d="M164 282H456" stroke="#2B2D2F" stroke-width="1.2"/>
+              <g fill="#2B2D2F">
+                <rect x="140" y="80" width="316" height="14"/>
+                <rect x="140" y="68" width="9" height="12"/>
+                <rect x="150" y="94" width="14" height="238"/>
+                <rect x="150" y="290" width="306" height="12"/>
+                <rect x="140" y="332" width="34" height="8"/>
+              </g>
+              <path d="M456 60V100l-8 6 16 8-8 6V270l-8 6 16 8-8 6V320" fill="none" stroke="#2B2D2F" stroke-width="1"/>
+              <!-- pipes -->
+              <path d="M73 330H193V292" fill="none" stroke="#4F7CA8" stroke-width="3" stroke-linejoin="round" marker-end="url(#ah-water)"/>
+              <rect x="178" y="232" width="30" height="50" fill="#CBD9E7" stroke="#4F7CA8" stroke-width="1.5"/>
+              <path d="M180 244h26" stroke="#4F7CA8" stroke-width="1"/>
+              <path d="M208 262H222V60H426V130H250V250H210" fill="none" stroke="#4F7CA8" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#ah-water)"/>
+              <path d="M216 186 222 176 228 186M420 90 426 100 432 90M346 124 336 130 346 136" fill="none" stroke="#4F7CA8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M310 138v18" stroke="#4F7CA8" stroke-width="1.3" marker-end="url(#ah-water)"/><path d="M360 138v18" stroke="#4F7CA8" stroke-width="1.3" marker-end="url(#ah-water)"/><path d="M410 138v18" stroke="#4F7CA8" stroke-width="1.3" marker-end="url(#ah-water)"/>
+              <circle cx="60" cy="330" r="13" fill="#2B2D2F"/><circle cx="60" cy="330" r="9" fill="#CBD9E7"/><circle cx="60" cy="330" r="2.5" fill="#4F7CA8"/>
+              <!-- roof unit and heat -->
+              <rect x="236" y="42" width="130" height="38" fill="#D9DDDC" stroke="#2B2D2F" stroke-width="1.3"/>
+              <path d="M246 52v20M256 52v20M266 52v20M276 52v20M286 52v20M296 52v20M306 52v20M316 52v20M326 52v20M336 52v20M346 52v20M356 52v20" stroke="#2B2D2F" stroke-width=".7"/>
+              <ellipse cx="270" cy="42" rx="16" ry="3.5" fill="#F1F3F2" stroke="#2B2D2F" stroke-width="1.2"/><ellipse cx="332" cy="42" rx="16" ry="3.5" fill="#F1F3F2" stroke="#2B2D2F" stroke-width="1.2"/>
+              <g fill="none" stroke="#C98A74" stroke-width="2" stroke-linecap="round" opacity=".75">
+                <path d="M262 34c-6-8 6-14 0-22s4-10 8-12"/><path d="M300 34c-6-8 6-14 0-22s4-10 8-12"/><path d="M338 34c-6-8 6-14 0-22s4-10 8-12"/>
+              </g>
+              <!-- open question -->
+              <circle cx="193" cy="258" r="38" fill="none" stroke="#2B2D2F" stroke-width="1.8" stroke-dasharray=".1 6" stroke-linecap="round"/>
+              <path d="M110 186 163 234" stroke="#2B2D2F" stroke-width="1"/>
+              <text class="c-ev" x="12" y="118">How much water?</text>
+              <text class="c-ev2" x="12" y="138">Depends on the</text>
+              <text class="c-ev2" x="12" y="156">cooling system and</text>
+              <text class="c-ev2" x="12" y="174">the local supply</text>
+              <!-- labels -->
+              <text class="c-ev2 halo-e" x="214" y="336" style="stroke:#E2E8DC">Water comes from the local supply</text>
+              <path d="M466 52H372" stroke="#2B2D2F" stroke-width="1"/>
+              <text class="c-ev" x="470" y="50">Cooling</text><text class="c-ev" x="470" y="68">units on</text><text class="c-ev" x="470" y="86">the roof</text>
+              <path d="M466 160 430 134" stroke="#2B2D2F" stroke-width="1"/>
+              <text class="c-ev2" x="470" y="160">Coils carry</text><text class="c-ev2" x="470" y="178">heat away</text><text class="c-ev2" x="470" y="196">from servers</text>
+              <text class="c-ev2" x="384" y="20">Warm air out</text>
+              <path d="M0 290H560" stroke="#2B2D2F" stroke-width="2.5"/>
+            </svg>
+          </figure>
+          <figure class="fig">
+            <h4>Detail 3: the equipment lifecycle</h4>
+            <p class="attr">UNEP, 2024</p>
+            <svg viewBox="0 0 600 236" role="img" aria-label="Lifecycle diagram. Manufacturing uses raw materials and energy; operation uses electricity and cooling water; disposal and replacement produce electronic waste. A dotted bracket over all three notes that UNEP identifies gaps in measurement and reporting.">
+              <path d="M30 50V38H570V50" fill="none" stroke="#2B2D2F" stroke-width="1.8" stroke-dasharray=".1 6" stroke-linecap="round"/>
+              <text class="c-ev2 halo-f" x="300" y="30" text-anchor="middle">UNEP: gaps in how these impacts are measured and reported</text>
+              <!-- manufacturing -->
+              <path d="M14 170Q26 150 38 170Z" fill="#BFC4C3" stroke="#2B2D2F" stroke-width="1"/>
+              <rect x="138" y="80" width="10" height="40" fill="#E6EAE9" stroke="#2B2D2F" stroke-width="1.3"/>
+              <g fill="#BFC4C3" fill-opacity=".7"><circle cx="144" cy="70" r="6"/><circle cx="150" cy="58" r="8"/></g>
+              <path d="M44 170V120L44 100 72 120V100L100 120V100L128 120V100L156 120V170Z" fill="#E6EAE9" stroke="#2B2D2F" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M56 136h16v12H56zM84 136h16v12H84zM112 136h16v12h-16z" fill="#F1F3F2" stroke="#2B2D2F" stroke-width="1"/>
+              <path d="M168 140H226" stroke="#2B2D2F" stroke-width="1.8" marker-end="url(#ah-ink)"/>
+              <!-- operation -->
+              <rect x="248" y="104" width="104" height="66" fill="#E8ECEB"/>
+              <use href="#rack" x="262" y="122" width="18" height="48"/>
+              <use href="#rack" x="291" y="122" width="18" height="48"/>
+              <use href="#rack" x="320" y="122" width="18" height="48"/>
+              <path d="M250 110H350" stroke="#E0A526" stroke-width="2"/>
+              <path d="M250 116H350" stroke="#4F7CA8" stroke-width="2"/>
+              <rect x="272" y="84" width="56" height="12" fill="#D9DDDC" stroke="#2B2D2F" stroke-width="1.2"/>
+              <g fill="#2B2D2F"><rect x="236" y="96" width="128" height="8"/><rect x="240" y="104" width="8" height="66"/><rect x="352" y="104" width="8" height="66"/></g>
+              <path d="M374 140H432" stroke="#2B2D2F" stroke-width="1.8" marker-end="url(#ah-ink)"/>
+              <!-- disposal -->
+              <path d="M466 128 476 102 490 107 482 130Z" fill="#9BB08A" stroke="#2B2D2F" stroke-width="1.2"/>
+              <path d="M500 130 512 96 524 100 514 130Z" fill="#35383B" stroke="#2B2D2F" stroke-width="1.2"/>
+              <path d="M526 130 540 110 552 118 540 132Z" fill="#9BB08A" stroke="#2B2D2F" stroke-width="1.2"/>
+              <path d="M472 112h10M478 120h6M538 118l6 4" stroke="#2B2D2F" stroke-width=".8"/>
+              <path d="M444 130H556L548 170H452Z" fill="#D9DDDC" stroke="#2B2D2F" stroke-width="1.4" stroke-linejoin="round"/>
+              <g fill="none" stroke="#2B2D2F" stroke-width="1.1"><rect x="492" y="142" width="16" height="16" rx="1.5"/><path d="M496 138v4M500 138v4M504 138v4M496 158v4M500 158v4M504 158v4M488 146h4M488 150h4M488 154h4M508 146h4M508 150h4M508 154h4"/></g>
+              <path d="M10 170H590" stroke="#2B2D2F" stroke-width="2.5"/>
+              <g text-anchor="middle">
+                <text class="c-ev" x="100" y="200">Manufacturing</text><text class="c-ev2" x="100" y="221">Raw materials and energy</text>
+                <text class="c-ev" x="300" y="200">Operation</text><text class="c-ev2" x="300" y="221">Electricity and cooling water</text>
+                <text class="c-ev" x="500" y="200">Disposal &amp; replacement</text><text class="c-ev2" x="500" y="221">Electronic waste</text>
+              </g>
+            </svg>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- Detail 4 -->
+    <article class="detail" id="detail-4" aria-labelledby="d4">
+      <div class="detail-head">
+        <a class="detail-tag" href="#drawing" aria-label="Back to callout 4 on the drawing">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28.5" fill="#F1F3F2" stroke="#2B2D2F" stroke-width="1.5"/><path d="M1.5 30h57" stroke="#2B2D2F" stroke-width="1"/><text x="30" y="25" text-anchor="middle" class="t-num" style="font-size:21px">4</text><text x="30" y="47" text-anchor="middle" class="t-cap" style="font-size:10.5px;letter-spacing:.1em">A–A</text></svg>
+        </a>
+        <h3 id="d4"><span class="dnum">Detail 4: </span>Neighbours &amp; communities</h3>
+      </div>
+      <div class="detail-grid">
+        <div class="prose">
+          <p>Who gets the benefits of AI, and who lives next to the infrastructure? Environmental racism describes policies and practices that expose communities of color to more environmental harm, through unequal outcomes as well as deliberate discrimination (<a class="cite" href="sources.html#ihejirika-2023">Ihejirika, 2023</a>). It is a useful lens for looking at data centers in places already affected by pollution.</p>
+          <p class="note">It has limits. Individual examples don’t show that most data centers are in low-income communities of color, or that siting decisions are intentionally discriminatory. Those claims would need broader research on demographics and siting.</p>
+          <p>Two cases show why scrutiny and timing matter. In South Memphis, community reporting and independent investigation brought questions about a facility’s power supply into public view. In Janesville, Wisconsin, residents weighed in while a proposal was still being considered.</p>
+          <p class="ask"><b>Ask:</b> how will residents hear about a proposal while they can still help shape it?</p>
+          <a class="more" href="communities.html"><svg class="icon" aria-hidden="true"><use href="#i-community"/></svg>Read: Communities</a>
+        </div>
+        <div class="figs">
+          <figure class="fig">
+            <h4>South Memphis, Tennessee: xAI’s Colossus facility</h4>
+            <p class="attr">As reported by the Southern Environmental Law Center (<a href="sources.html#hilt-baars-2026">Hilt &amp; Baars, 2026</a>), which represents groups challenging xAI</p>
+            <svg viewBox="0 0 600 226" role="img" aria-label="Timeline, per SELC, a party to the dispute. April 2025: thermal imagery showed more than 30 gas turbines operating without air permits. June 2025: notice of intent to sue, after which xAI removed the unpermitted turbines. July 2025: local regulators approved a permit for 15 turbines.">
+              <rect x="20" y="120" width="560" height="12" fill="url(#earth)"/>
+              <path d="M20 120H580" stroke="#2B2D2F" stroke-width="2.5"/>
+              <path d="M50 120v7M140 120v7M230 120v7M320 120v7M410 120v7M500 120v7" stroke="#2B2D2F" stroke-width="1"/>
+              <g class="c-cap" text-anchor="middle"><text x="50" y="146">Mar</text><text x="140" y="146">Apr</text><text x="230" y="146">May</text><text x="320" y="146">Jun</text><text x="410" y="146">Jul</text><text x="500" y="146">Aug</text></g>
+              <text class="c-cap" x="580" y="146" text-anchor="end">2025</text>
+              <!-- April -->
+              <path d="M140 120V30" stroke="#2B2D2F" stroke-width="1.4"/><circle cx="140" cy="120" r="5.5" fill="#2B2D2F"/>
+              <text class="c-ev" x="148" y="30">April 2025</text>
+              <text class="c-ev2" x="148" y="50">Thermal imagery shows 30+ gas</text>
+              <text class="c-ev2" x="148" y="68">turbines running without air permits</text>
+              <!-- June -->
+              <path d="M320 120V129M320 153V160" stroke="#2B2D2F" stroke-width="1.4"/><circle cx="320" cy="120" r="5.5" fill="#2B2D2F"/>
+              <text class="c-ev" x="328" y="176">June 2025</text>
+              <text class="c-ev2" x="328" y="196">Notice of intent to sue; afterwards,</text>
+              <text class="c-ev2" x="328" y="214">the unpermitted turbines are removed</text>
+              <!-- July -->
+              <path d="M410 120V84" stroke="#2B2D2F" stroke-width="1.4"/><circle cx="410" cy="120" r="5.5" fill="#2B2D2F"/>
+              <text class="c-ev" x="418" y="84">July 2025</text>
+              <text class="c-ev2" x="418" y="104">Permit approved for 15 turbines</text>
+            </svg>
+          </figure>
+          <figure class="fig">
+            <h4>Janesville, Wisconsin: a proposal paused</h4>
+            <p class="attr"><a href="sources.html#sopyla-2026">Sopyla, 2026</a></p>
+            <svg viewBox="0 0 600 226" role="img" aria-label="Timeline. June 2026: the Janesville City Council voted unanimously to let its letter of intent with Viridian Acquisitions expire, and directed the city to develop guidelines and examine community impacts. Residents gave feedback on alternative uses for the site. A dotted line continues: future data center development was not permanently ruled out.">
+              <rect x="20" y="120" width="560" height="12" fill="url(#earth)"/>
+              <path d="M20 120H400" stroke="#2B2D2F" stroke-width="2.5"/>
+              <path d="M400 120H580" stroke="#2B2D2F" stroke-width="2.5" stroke-dasharray=".1 7" stroke-linecap="round"/>
+              <text class="c-cap" x="102" y="146" text-anchor="end">Jun 2026</text>
+              <!-- vote -->
+              <path d="M110 120V30" stroke="#2B2D2F" stroke-width="1.4"/><circle cx="110" cy="120" r="5.5" fill="#2B2D2F"/>
+              <text class="c-ev" x="118" y="30">Council votes unanimously</text>
+              <text class="c-ev2" x="118" y="50">to let its letter of intent with</text>
+              <text class="c-ev2" x="118" y="68">Viridian Acquisitions expire</text>
+              <path d="M110 120V176" stroke="#2B2D2F" stroke-width="1.4"/>
+              <text class="c-ev2" x="118" y="176">City directed to develop guidelines</text>
+              <text class="c-ev2" x="118" y="194">and examine community impacts</text>
+              <!-- residents -->
+              <path d="M330 120V84" stroke="#2B2D2F" stroke-width="1.4"/><circle cx="330" cy="120" r="5" fill="#F5F7F6" stroke="#2B2D2F" stroke-width="1.6"/>
+              <text class="c-ev" x="338" y="84">Residents give feedback</text>
+              <text class="c-ev2" x="338" y="104">on other uses for the former site</text>
+              <!-- open question -->
+              <path d="M500 120V170" stroke="#2B2D2F" stroke-width="1.6" stroke-dasharray=".1 5" stroke-linecap="round"/>
+              <circle cx="500" cy="120" r="6" fill="#F5F7F6" stroke="#2B2D2F" stroke-width="1.6" stroke-dasharray=".1 3.2" stroke-linecap="round"/>
+              <text class="c-ev" x="580" y="186" text-anchor="end">Future data centers?</text>
+              <text class="c-ev2" x="580" y="206" text-anchor="end">Not permanently ruled out</text>
+            </svg>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- Detail 5 -->
+    <article class="detail" id="detail-5" aria-labelledby="d5">
+      <div class="detail-head">
+        <a class="detail-tag" href="#drawing" aria-label="Back to callout 5 on the drawing">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28.5" fill="#F1F3F2" stroke="#2B2D2F" stroke-width="1.5"/><path d="M1.5 30h57" stroke="#2B2D2F" stroke-width="1"/><text x="30" y="25" text-anchor="middle" class="t-num" style="font-size:21px">5</text><text x="30" y="47" text-anchor="middle" class="t-cap" style="font-size:10.5px;letter-spacing:.1em">A–A</text></svg>
+        </a>
+        <h3 id="d5"><span class="dnum">Detail 5: </span>Take action at the town hall</h3>
+      </div>
+      <div class="detail-grid">
+        <div class="prose">
+          <p>Decisions about data centers are made by people you can write to. Our template helps you draft a message to a legislator or local official. Name the proposal or concern in your community, say why it matters to you, and ask for three things.</p>
+          <p>The template builds your message on the page. You can copy it or open it in your email app. Nothing is sent or stored by this site.</p>
+          <a class="more" href="take-action.html"><svg class="icon" aria-hidden="true"><use href="#i-action"/></svg>Read: Take Action</a>
+        </div>
+        <div class="notes">
+          <div class="notes-head"><h4>What to ask for</h4><span>Before a decision is final</span></div>
+          <ol>
+            <li>
+              <span class="ask-icons" aria-hidden="true"><svg class="icon"><use href="#i-bolt"/></svg></span>
+              <div><strong>Public disclosure of expected electricity and water demand</strong><p>So residents can judge whether a facility fits the resources their community shares.</p></div>
+            </li>
+            <li>
+              <span class="ask-icons" aria-hidden="true"><svg class="icon"><use href="#i-smoke"/></svg></span>
+              <div><strong>A review of pollution impacts</strong><p>Including how the facility’s power will be supplied.</p></div>
+            </li>
+            <li>
+              <span class="ask-icons" aria-hidden="true"><svg class="icon"><use href="#i-community"/></svg></span>
+              <div><strong>Community input before decisions are finalized</strong><p>While residents can still help shape the outcome.</p></div>
+            </li>
+          </ol>
+          <div class="notes-foot">
+            <p>Nothing is sent or stored by this site.</p>
+            <a class="btn btn-primary" href="take-action.html"><svg class="icon" aria-hidden="true"><use href="#i-action"/></svg> Open the message template</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="wrap section" id="evidence-key" aria-labelledby="key-title">
+    <div class="dim" aria-hidden="true"><i></i><i></i></div>
+    <div class="intro" style="margin-bottom:36px">
+      <h2 id="key-title">How we handle evidence</h2>
+      <p>Every figure on this site uses the same three line styles, so you can tell at a glance what is known, what is estimated, and what is still open.</p>
+    </div>
+    <ul class="legend">
+      <li>
+        <svg viewBox="0 0 120 14" aria-hidden="true"><path d="M2 7H118" stroke="#2B2D2F" stroke-width="2.5"/></svg>
+        <h3>Documented</h3>
+        <p>Something a source reports as having happened.</p>
+        <p class="eg"><b>For example:</b> the Janesville council’s June 2026 vote.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 120 14" aria-hidden="true"><path d="M2 7H118" stroke="#2B2D2F" stroke-width="2.5" stroke-dasharray="8 5"/></svg>
+        <h3>Estimate or projection</h3>
+        <p>A number a source calculated or forecast. It could turn out differently.</p>
+        <p class="eg"><b>For example:</b> about <span class="num">945</span> TWh by <span class="num">2030</span> in the IEA base case.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 120 14" aria-hidden="true"><path d="M3 7H118" stroke="#2B2D2F" stroke-width="2.8" stroke-dasharray=".1 7" stroke-linecap="round"/></svg>
+        <h3>Open question</h3>
+        <p>Something not yet measured, reported, or decided.</p>
+        <p class="eg"><b>For example:</b> the gaps UNEP flags in how AI’s impacts are measured and reported.</p>
+      </li>
+    </ul>
+    <p class="dispute">When a source is part of a dispute, we say so, as with the Southern Environmental Law Center’s account of the Memphis case.</p>
+  </section>
+
+  <section class="wrap section" aria-labelledby="who-title">
+    <div class="dim" aria-hidden="true"><i></i><i></i></div>
+    <div class="intro" style="margin-bottom:36px">
+      <h2 id="who-title">Who this is for</h2>
+      <p>Anyone who wants to weigh a data center proposal, whether you vote, work, or write policy.</p>
+    </div>
+    <dl class="audiences">
+      <div><dt>College students</dt><dd>The incoming workforce and a powerful voting bloc whose choices will shape future technology policy.</dd></div>
+      <div><dt>Working professionals</dt><dd>The adults already experiencing the economic effects of developments like data centers.</dd></div>
+      <div><dt>Policymakers</dt><dd>The people who can write new legislation and push for regulation of data centers.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap section" aria-labelledby="why-title">
+    <svg class="vignette" viewBox="0 0 1360 96" aria-hidden="true">
+      <rect x="0" y="80" width="1360" height="16" fill="url(#earth)"/>
+      <path d="M572 36Q626 52 674 58" fill="none" stroke="#E0A526" stroke-width="2"/>
+      <g fill="none" stroke="#2B2D2F" stroke-width="1.2"><path d="M548 80 556 30M572 80 564 30M552 34h16M548 40h24"/></g>
+      <rect x="680" y="38" width="160" height="42" fill="#E8ECEB"/>
+      <use href="#rack" x="702" y="50" width="12" height="30"/><use href="#rack" x="722" y="50" width="12" height="30"/><use href="#rack" x="742" y="50" width="12" height="30"/><use href="#rack" x="762" y="50" width="12" height="30"/><use href="#rack" x="782" y="50" width="12" height="30"/><use href="#rack" x="802" y="50" width="12" height="30"/>
+      <g fill="#2B2D2F"><rect x="674" y="32" width="172" height="7"/><rect x="674" y="39" width="7" height="41"/><rect x="839" y="39" width="7" height="41"/></g>
+      <rect x="712" y="22" width="40" height="10" fill="#D9DDDC" stroke="#2B2D2F"/><rect x="770" y="22" width="40" height="10" fill="#D9DDDC" stroke="#2B2D2F"/>
+      <path d="M740 16c-4-5 4-8 0-13M790 16c-4-5 4-8 0-13" fill="none" stroke="#C98A74" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="878" cy="66" r="9" fill="#9BB08A"/><path d="M878 80V72" stroke="#6E5A45" stroke-width="2"/>
+      <g transform="translate(900 -660)"><use href="#house" x="0"/><use href="#house" x="58"/></g>
+      <g transform="translate(1022 0)">
+        <rect x="0" y="76" width="60" height="4" fill="#DADEDD" stroke="#2B2D2F" stroke-width=".8"/>
+        <rect x="4" y="54" width="52" height="22" fill="#E4E7E5" stroke="#2B2D2F"/>
+        <path d="M2 54 30 40 58 54Z" fill="#D6DAD8" stroke="#2B2D2F" stroke-linejoin="round"/>
+        <path d="M12 57v19M22 57v19M38 57v19M48 57v19" stroke="#2B2D2F"/>
+        <path d="M30 40V20" stroke="#2B2D2F"/><path d="M30 20 42 24 30 28Z" fill="#9BB08A"/>
+      </g>
+      <path d="M0 80H1360" stroke="#2B2D2F" stroke-width="2.5"/>
+      <path d="M0 90H1360" stroke="#4F7CA8" stroke-width="1.5"/>
+    </svg>
+    <div class="why">
+      <div>
+        <h2 id="why-title">Why it matters</h2>
+        <p class="big">The environmental effects of AI are tied to decisions about infrastructure that most people have little reason to think about while using technology every day.</p>
+      </div>
+      <div class="prose">
+        <p>Communities need enough information to weigh the potential benefits of development against its environmental costs, and to ask whether protections are adequate.</p>
+        <p>Our goal is to make that evaluation easier. Each section explains the evidence in plain language, links to its sources, and ends with questions you can ask about a real proposal.</p>
+        <div class="actions" style="margin-top:24px">
+          <a class="btn btn-primary" href="take-action.html"><svg class="icon" aria-hidden="true"><use href="#i-action"/></svg> Write to an official</a>
+          <a class="btn btn-secondary" href="sources.html"><svg class="icon" aria-hidden="true"><use href="#i-sources"/></svg> See all sources</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="ground" aria-hidden="true"></div>
+  <div class="wrap foot">
+    <p>A class project.</p>
+    <a href="sources.html"><svg class="icon" aria-hidden="true"><use href="#i-sources"/></svg>Full list of sources</a>
+  </div>
+</footer>
+</body>
+</html>

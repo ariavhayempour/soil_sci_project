@@ -5,103 +5,293 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Take Action — AI's Hidden Footprint</title>
   <meta name="description" content="A customizable message template for asking a legislator or local official for transparency on data center development.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Public+Sans:ital,wght@0,400..800;1,400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="template.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="inner">
-      <a class="site-title" href="index.html">AI's Hidden Footprint: Data Centers &amp; the Environment</a>
-      <nav class="site-nav" aria-label="Main">
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="electricity.html">Electricity &amp; Emissions</a></li>
-          <li><a href="water-lifecycle.html">Water &amp; Lifecycle</a></li>
-          <li><a href="communities.html">Communities</a></li>
-          <li><a href="take-action.html" aria-current="page">Take Action</a></li>
-          <li><a href="sources.html">Sources</a></li>
-        </ul>
-      </nav>
+<body class="p-action">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2.75 5.5 13.25h6l-1 8 8-10.5h-6z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c3.6 4.3 6 7.7 6 10.8a6 6 0 0 1-12 0C6 10.7 8.4 7.3 12 3z"/><path d="M9.2 14.2a2.9 2.9 0 0 0 2.4 2.6"/></symbol>
+  <symbol id="i-community" viewBox="0 0 24 24"><path d="M2.5 20.5h19"/><path d="M3.5 20.5v-8l4.5-4 4.5 4v8"/><path d="M12.5 20.5v-5.5l4-3.5 4 3.5v5.5"/><path d="M6.5 20.5v-4h3v4"/><path d="M15.3 20.5v-2.8h2.4v2.8"/></symbol>
+  <symbol id="i-review" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/><path d="M8 12.5c.6-1.6 1.4-1.6 2-.8s1.4.8 2-.8"/></symbol>
+  <symbol id="i-sources" viewBox="0 0 24 24"><path d="M12 6.6C10 5.1 7 4.6 3.5 5v13.3c3.5-.4 6.5.1 8.5 1.6 2-1.5 5-2 8.5-1.6V5C17 4.6 14 5.1 12 6.6z"/><path d="M12 6.6v13.3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15"/><path d="M13.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="12" rx=".8"/><path d="M15.5 8.5V4.3a.8.8 0 0 0-.8-.8H4.8a.8.8 0 0 0-.8.8v11.4a.8.8 0 0 0 .8.8h3.7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx=".8"/><path d="m3.5 6.5 8.5 7 8.5-7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx=".8"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></symbol>
+  <symbol id="i-capitol" viewBox="0 0 24 24"><path d="M2.5 20.5h19"/><path d="M4.5 20.5v-7h15v7"/><path d="M3.5 13.5h17"/><path d="M6.5 13.5a5.5 5.5 0 0 1 11 0"/><path d="M12 8V4.5"/><path d="M8 20.5V16.5M12 20.5V16.5M16 20.5V16.5"/></symbol>
+  <symbol id="i-form" viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="17" rx=".8"/><path d="M8 8h8M8 12h8M8 16h4.5"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="index.html"><span class="t1">AI's Hidden Footprint<span class="vh">:</span></span> <span class="t2">Data Centers &amp; the Environment</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="electricity.html">Electricity &amp; Emissions</a></li>
+        <li><a href="water-lifecycle.html">Water &amp; Lifecycle</a></li>
+        <li><a href="communities.html">Communities</a></li>
+        <li><a href="take-action.html" aria-current="page">Take Action</a></li>
+        <li><a href="sources.html">Sources</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="field f-sky opener" aria-labelledby="page-title">
+    <div class="wrap op-text">
+      <div class="stop-head">
+        <span class="pin-wrap pin-dest" aria-hidden="true"><svg class="pin-badge" viewBox="-18 -50 36 52" aria-hidden="true" focusable="false"><path d="M0 0C-4 -10-16 -17-16 -31A16 16 0 1 1 16 -31C16 -17 4 -10 0 0Z"/></svg><span class="pin-n"></span></span>
+        <h1 id="page-title">Write to an official</h1>
+      </div>
+      <p class="op-lede">Use this template to ask a legislator or local official for transparency before a data center is approved in your community.</p>
+      <a class="btn btn-primary" href="#write"><svg class="icon" aria-hidden="true"><use href="#i-form"/></svg> Start your message</a>
     </div>
-  </header>
+    <figure class="op-scene" style="--vx:288;--vy:400;--vw:1152;--vh:412;--keep:300;--m-w:749px;--m-x:-359px;--m-h:262px">
+      <div class="op-crop">
+        <div class="op-stage">
+<svg class="op-svg" viewBox="288 400 1152 412" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A section of the illustrated valley: the town beside the river, with a row of houses and the town hall flying a flag, marked with a pin.">
+  <defs>
+    <g id="rotor">
+      <path d="M0 0C3 -8 4 -30 1 -50L-1 -50C-3 -32 -3 -10 0 0Z"/>
+      <path d="M0 0C3 -8 4 -30 1 -50L-1 -50C-3 -32 -3 -10 0 0Z" transform="rotate(120)"/>
+      <path d="M0 0C3 -8 4 -30 1 -50L-1 -50C-3 -32 -3 -10 0 0Z" transform="rotate(240)"/>
+      <circle r="3.2"/>
+    </g>
+    <pattern id="louver" patternUnits="userSpaceOnUse" width="7" height="10">
+      <rect width="7" height="10" fill="#E2E3DF"/>
+      <rect width="1" height="10" fill="#111111" opacity=".55"/>
+    </pattern>
+    <g id="pylon" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M-15 0-3.5-118M15 0 3.5-118"/>
+      <path d="M-3.5-118 0-128 3.5-118"/>
+      <path d="M-24-108H24M-19-88H19"/>
+      <path d="M-12.6-18 9.5-40-8.2-60 6-80-4.5-100M12.6-18-9.5-40 8.2-60-6-80 4.5-100"/>
+      <path d="M-14.6-6H14.6"/>
+      <path d="M-24-108v7M24-108v7M-19-88v7M19-88v7"/>
+    </g>
+  </defs>
+  <!-- far hills -->
+  <g>
+    <path d="M-20 526C10 523 86.7 508.3 160 508C233.3 507.7 346.7 520.3 420 524C493.3 527.7 540 534 600 530C660 526 720 510 780 500C840 490 903.3 479.7 960 470C1016.7 460.3 1063.3 450.3 1120 442C1176.7 433.7 1243.3 424.7 1300 420C1356.7 415.3 1433.3 415 1460 414V900H-20Z" fill="#B9D3C2"/><path d="M-20 526C10 523 86.7 508.3 160 508C233.3 507.7 346.7 520.3 420 524C493.3 527.7 540 534 600 530C660 526 720 510 780 500C840 490 903.3 479.7 960 470C1016.7 460.3 1063.3 450.3 1120 442C1176.7 433.7 1243.3 424.7 1300 420C1356.7 415.3 1433.3 415 1460 414" fill="none" stroke="#111111" stroke-width="1.5"/>
+    <g fill="#93B79F"><path d="M520 518.3L524.8 534.3H515.2Z"/><path d="M533 512.8L539.6 534.8H526.4Z"/><path d="M546 507.2L554.4 535.2H537.6Z"/><path d="M559 516.6L564.7 535.6H553.3Z"/><path d="M572 511.1L579.5 536.1H564.5Z"/><path d="M585 520.5L589.8 536.5H580.2Z"/><path d="M598 514.9L604.6 536.9H591.4Z"/><path d="M611 507.2L619.4 535.2H602.6Z"/><path d="M624 514L629.7 533H618.3Z"/><path d="M637 505.8L644.5 530.8H629.5Z"/><path d="M650 512.7L654.8 528.7H645.2Z"/><path d="M663 504.5L669.6 526.5H656.4Z"/><path d="M676 496.3L684.4 524.3H667.6Z"/><path d="M689 503.2L694.7 522.2H683.3Z"/><path d="M702 495L709.5 520H694.5Z"/><path d="M715 501.8L719.8 517.8H710.2Z"/><path d="M728 493.7L734.6 515.7H721.4Z"/><path d="M741 485.5L749.4 513.5H732.6Z"/><path d="M754 492.3L759.7 511.3H748.3Z"/><path d="M767 484.2L774.5 509.2H759.5Z"/><path d="M780 491L784.8 507H775.2Z"/><path d="M793 482.8L799.6 504.8H786.4Z"/><path d="M806 474.7L814.4 502.7H797.6Z"/><path d="M819 481.5L824.7 500.5H813.3Z"/><path d="M832 473.3L839.5 498.3H824.5Z"/><path d="M845 480.2L849.8 496.2H840.2Z"/><path d="M858 472L864.6 494H851.4Z"/><path d="M871 463.8L879.4 491.8H862.6Z"/><path d="M884 470.7L889.7 489.7H878.3Z"/><path d="M897 462.5L904.5 487.5H889.5Z"/><path d="M910 469.3L914.8 485.3H905.2Z"/><path d="M923 461.2L929.6 483.2H916.4Z"/><path d="M936 453L944.4 481H927.6Z"/><path d="M949 459.8L954.7 478.8H943.3Z"/><path d="M962 451.6L969.5 476.6H954.5Z"/><path d="M975 458.4L979.8 474.4H970.2Z"/><path d="M988 450.1L994.6 472.1H981.4Z"/><path d="M1001 441.8L1009.4 469.8H992.6Z"/></g>
+    <path d="M-20 526C10 523 86.7 508.3 160 508C233.3 507.7 346.7 520.3 420 524C493.3 527.7 540 534 600 530C660 526 720 510 780 500C840 490 903.3 479.7 960 470C1016.7 460.3 1063.3 450.3 1120 442C1176.7 433.7 1243.3 424.7 1300 420C1356.7 415.3 1433.3 415 1460 414" fill="none" stroke="#111" stroke-width="1.5"/>
+  </g>
+  <!-- middle valley -->
+  <g>
+    <path d="M-20 598C3.3 595.3 56.7 584 120 582C183.3 580 286.7 582.7 360 586C433.3 589.3 503.3 599.7 560 602C616.7 604.3 650 601.7 700 600C750 598.3 803.3 597.7 860 592C916.7 586.3 983.3 573.7 1040 566C1096.7 558.3 1156.7 551.7 1200 546C1243.3 540.3 1256.7 533.7 1300 532C1343.3 530.3 1433.3 535.3 1460 536V900H-20Z" fill="#8AB673"/><path d="M-20 598C3.3 595.3 56.7 584 120 582C183.3 580 286.7 582.7 360 586C433.3 589.3 503.3 599.7 560 602C616.7 604.3 650 601.7 700 600C750 598.3 803.3 597.7 860 592C916.7 586.3 983.3 573.7 1040 566C1096.7 558.3 1156.7 551.7 1200 546C1243.3 540.3 1256.7 533.7 1300 532C1343.3 530.3 1433.3 535.3 1460 536" fill="none" stroke="#111111" stroke-width="1.5"/>
+    <g stroke="#111" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M640 676v-16.8" fill="none"/><circle cx="640" cy="654" r="13" fill="#5E8F55"/>
+      <path d="M1112 616v-18" fill="none"/><circle cx="1112" cy="592" r="15" fill="#5E8F55"/>
+      <path d="M1272 620v-16.8" fill="none"/><circle cx="1272" cy="598" r="13" fill="#4F8253"/>
+      <path d="M1418 624v-18.6" fill="none"/><circle cx="1418" cy="599" r="16" fill="#5E8F55"/>
+      <path d="M1036 664v-15.2" fill="none"/><circle cx="1036" cy="644" r="12" fill="#4F8253"/>
+    </g>
 
-  <main id="main">
-    <h1>Take action: write to an official</h1>
-    <p class="lede">Use this template to ask a legislator or local official for transparency before a data center is approved in your community.</p>
+    <!-- town -->
+    <g stroke="#111" stroke-width="1.5" stroke-linejoin="round">
+      <rect x="1124" y="590" width="38" height="30" fill="#FBFBF9"/>
+      <path d="M1120 590 1143 570 1166 590Z" fill="#B4553A"/>
+      <rect x="1137" y="604" width="10" height="16" fill="#2F5D8A"/>
+      <rect x="1151" y="598" width="7" height="7" fill="#FBFBF9"/>
+      <rect x="1174" y="584" width="40" height="36" fill="#FBFBF9"/>
+      <path d="M1170 584 1194 562 1218 584Z" fill="#B4553A"/>
+      <rect x="1180" y="592" width="8" height="8" fill="#FBFBF9"/>
+      <rect x="1199" y="592" width="8" height="8" fill="#FBFBF9"/>
+      <rect x="1188" y="604" width="10" height="16" fill="#2F5D8A"/>
+      <rect x="1226" y="598" width="36" height="24" fill="#FBFBF9"/>
+      <path d="M1222 598 1244 580 1266 598Z" fill="#B4553A"/>
+      <rect x="1248" y="608" width="8" height="14" fill="#2F5D8A"/>
+      <rect x="1290" y="578" width="96" height="44" fill="#FBFBF9"/>
+      <path d="M1284 578 1338 556 1392 578Z" fill="#B4553A"/>
+      <path d="M1284 578H1392M1304 582v36M1320 582v36M1356 582v36M1372 582v36" fill="none"/>
+      <rect x="1332" y="598" width="12" height="20" fill="#2F5D8A"/>
+      <path d="M1288 618H1388M1284 622H1392" fill="none"/>
+      <rect x="1330" y="540" width="16" height="16" fill="#FBFBF9"/>
+      <path d="M1328 540Q1338 526 1348 540Z" fill="#B4553A"/>
+      <path d="M1338 530V510" fill="none"/>
+      <path d="M1338 511H1354L1350 516.5 1354 522H1338Z" fill="#B4553A"/>
+    </g>
 
-    <p>The message asks for three things, each tied to the evidence on this site:</p>
-    <ol>
-      <li><strong>Public disclosure</strong> of expected electricity and water demand (<a href="electricity.html">Electricity</a>, <a href="water-lifecycle.html">Water</a>).</li>
-      <li><strong>Review of pollution impacts</strong> (<a href="communities.html">Communities</a>).</li>
-      <li><strong>Opportunities for community input</strong> before development decisions are finalized.</li>
-    </ol>
-    <p>Fill in the proposal or concern in your community and why it matters to you. Your message updates as you type. Edit it freely before you send it.</p>
+    <!-- river -->
+    <path d="M-20 717C6.7 718.3 81.7 728.2 140 725C198.3 721.8 266.7 706.5 330 698C393.3 689.5 458.3 676.7 520 674C581.7 671.3 640 676.7 700 682C760 687.3 816.7 703.8 880 706C943.3 708.2 1016.7 699.3 1080 695C1143.3 690.7 1196.7 681 1260 680C1323.3 679 1426.7 687.5 1460 689L1460 723C1426.7 721.8 1323.3 714.3 1260 716C1196.7 717.7 1143.3 728 1080 733C1016.7 738 943.3 748.5 880 746C816.7 743.5 760 724.7 700 718C640 711.3 581.7 704.7 520 706C458.3 707.3 393.3 719.2 330 726C266.7 732.8 198.3 745.5 140 747C81.7 748.5 6.7 737 -20 735Z" fill="#2A8C8C" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+    <path class="shimmer s1" d="M-20 723.8C6.7 725.3 81.7 735.8 140 733.2C198.3 730.7 266.7 716.4 330 708.5C393.3 700.6 458.3 688.2 520 686C581.7 683.8 640 689.7 700 695.5C760 701.3 816.7 718.7 880 721C943.3 723.3 1016.7 713.8 1080 709.2C1143.3 704.7 1196.7 694.8 1260 693.5C1323.3 692.2 1426.7 700.4 1460 701.8" fill="none" stroke="#DDF1EC" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="12 54"/>
+    <path class="shimmer s2" d="M-20 729.6C6.7 731.4 81.7 742.4 140 740.4C198.3 738.4 266.7 724.9 330 717.6C393.3 710.3 458.3 698.1 520 696.4C581.7 694.7 640 700.9 700 707.2C760 713.5 816.7 731.6 880 734C943.3 736.4 1016.7 726.4 1080 721.6C1143.3 716.8 1196.7 706.7 1260 705.2C1323.3 703.7 1426.7 711.5 1460 712.8" fill="none" stroke="#DDF1EC" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="22 70" stroke-dashoffset="30"/>
+  </g>
 
-    <div class="template-grid">
-      <form id="template-form" aria-label="Message details" onsubmit="return false;">
-        <div class="field">
-          <label for="f-proposal">The proposal or concern in your community <span class="hint">For example: "the data center proposed at the former industrial site on Main Street"</span></label>
-          <textarea id="f-proposal" rows="2" required></textarea>
+  <!-- near bank and the page's own field -->
+  <g>
+    <path d="M-20 755C6.7 756.3 81.7 763.8 140 763C198.3 762.2 266.7 753.8 330 750C393.3 746.2 458.3 741.3 520 740C581.7 738.7 640 738.3 700 742C760 745.7 816.7 760.2 880 762C943.3 763.8 1016.7 756 1080 753C1143.3 750 1196.7 745 1260 744C1323.3 743 1426.7 746.5 1460 747V900H-20Z" fill="#9CC47E"/><path d="M-20 755C6.7 756.3 81.7 763.8 140 763C198.3 762.2 266.7 753.8 330 750C393.3 746.2 458.3 741.3 520 740C581.7 738.7 640 738.3 700 742C760 745.7 816.7 760.2 880 762C943.3 763.8 1016.7 756 1080 753C1143.3 750 1196.7 745 1260 744C1323.3 743 1426.7 746.5 1460 747" fill="none" stroke="#111111" stroke-width="1.5"/>
+    <g stroke="#111" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M1404 772v-25.2" fill="none"/><circle cx="1404" cy="738" r="22" fill="#4F8253"/>
+      <path d="M584 760v-15.2" fill="none"/><circle cx="584" cy="740" r="12" fill="#5E8F55"/>
+    </g>
+    <path d="M-20 790C16.7 789 120 783 200 784C280 785 366.7 795.7 460 796C553.3 796.3 663.3 785.7 760 786C856.7 786.3 950 798.7 1040 798C1130 797.3 1230 783.3 1300 782C1370 780.7 1433.3 788.7 1460 790V900H-20Z" fill="#CFE6EE"/><path d="M-20 790C16.7 789 120 783 200 784C280 785 366.7 795.7 460 796C553.3 796.3 663.3 785.7 760 786C856.7 786.3 950 798.7 1040 798C1130 797.3 1230 783.3 1300 782C1370 780.7 1433.3 788.7 1460 790" fill="none" stroke="#111111" stroke-width="1.5"/>
+    <path d="M-20 803C16.7 802 120 796 200 797C280 798 366.7 808.7 460 809C553.3 809.3 663.3 798.7 760 799C856.7 799.3 950 811.7 1040 811C1130 810.3 1230 796.3 1300 795C1370 793.7 1433.3 801.7 1460 803" fill="none" stroke="#AFCFDA" stroke-width="1.5"/>
+    <path d="M-20 816C16.7 815 120 809 200 810C280 811 366.7 821.7 460 822C553.3 822.3 663.3 811.7 760 812C856.7 812.3 950 824.7 1040 824C1130 823.3 1230 809.3 1300 808C1370 806.7 1433.3 814.7 1460 816" fill="none" stroke="#AFCFDA" stroke-width="1.5"/>
+    <g stroke="#111" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M56 800v-29.6" fill="none"/><circle cx="56" cy="760" r="26" fill="#3E6F47"/>
+    </g>
+  </g>
+</svg>
+          <div class="op-lbls" aria-hidden="true">
+            <span class="op-lbl" style="--x:1338;--y:638">Town hall</span>
+            <span class="pin-wrap pin-dest" style="--x:1378;--y:572" aria-hidden="true"><svg class="pin-badge" viewBox="-18 -50 36 52" aria-hidden="true" focusable="false"><path d="M0 0C-4 -10-16 -17-16 -31A16 16 0 1 1 16 -31C16 -17 4 -10 0 0Z"/></svg><span class="pin-n"></span></span>
+          </div>
         </div>
-        <div class="field">
-          <label for="f-why">Why it matters to you <span class="hint">For example: "our town already has water restrictions in dry summers"</span></label>
-          <textarea id="f-why" rows="3" required></textarea>
-        </div>
-        <div class="field">
-          <label for="f-official">Official's name and title <span class="hint">Optional. For example: "Council Member Jordan" or "Senator Smith"</span></label>
-          <input type="text" id="f-official" autocomplete="off">
-        </div>
-        <div class="field">
-          <label for="f-role">I am a… <span class="hint">Optional</span></label>
-          <select id="f-role">
-            <option value="">Prefer not to say</option>
-            <option value="student">Student</option>
-            <option value="professional">Working professional</option>
-            <option value="other">Other</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="f-town">Your city or town <span class="hint">Optional</span></label>
-          <input type="text" id="f-town" autocomplete="address-level2">
-        </div>
-        <div class="field">
-          <label for="f-name">Your name <span class="hint">Optional</span></label>
-          <input type="text" id="f-name" autocomplete="name">
-        </div>
-      </form>
+      </div>
+    </figure>
+  </section>
 
-      <section aria-labelledby="preview-heading">
-        <h2 id="preview-heading" style="margin-top:0">Your message</h2>
-        <label for="message-preview" class="hint">Preview. You can also edit the text after copying it.</label>
-        <textarea id="message-preview" readonly></textarea>
-        <div class="actions">
-          <button type="button" id="copy-btn" class="button">Copy message</button>
-          <a id="email-link" class="button secondary" href="mailto:">Open in email</a>
-          <span id="copy-status" role="status" aria-live="polite"></span>
+  <div class="field f-paper ta-body">
+    <svg class="edge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 50C200 22 380 20 600 40S1020 66 1220 42 1380 30 1440 36V80H0Z" fill="#FBFBF9"/><path d="M0 50C200 22 380 20 600 40S1020 66 1220 42 1380 30 1440 36" fill="none" stroke="#111" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+
+    <section class="wrap ta-asks" aria-labelledby="asks-title">
+      <div class="ta-asks-text">
+        <h2 id="asks-title">Ask for these answers before a decision</h2>
+        <p>The message asks for three things, each tied to the evidence on this site. Follow a link to read the evidence behind an ask.</p>
+      </div>
+      <div class="label ta-label">
+        <div class="label-head">
+          <p class="label-title">Your message asks for</p>
+          <p class="label-note">Before development decisions are finalized.</p>
         </div>
-      </section>
-    </div>
+        <ol class="asks">
+          <li>
+            <span class="ask-n num" aria-hidden="true">1</span>
+            <span class="ask-ic" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-drop"/></svg></span>
+            <p class="ask-t"><strong>Public disclosure</strong> of expected electricity and water demand</p>
+            <p class="ask-ev">Evidence: <a href="electricity.html">Electricity</a>, <a href="water-lifecycle.html">Water</a></p>
+          </li>
+          <li>
+            <span class="ask-n num" aria-hidden="true">2</span>
+            <span class="ask-ic" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-review"/></svg></span>
+            <p class="ask-t"><strong>Review of pollution impacts</strong></p>
+            <p class="ask-ev">Evidence: <a href="communities.html">Communities</a></p>
+          </li>
+          <li>
+            <span class="ask-n num" aria-hidden="true">3</span>
+            <span class="ask-ic" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-community"/></svg></span>
+            <p class="ask-t"><strong>Opportunities for community input</strong> before development decisions are finalized</p>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-    <div class="callout">
-      <h2>Your privacy</h2>
-      <p>Nothing you type is sent or stored by this site. The message is built in your browser. Copy it, or open it in your own email app, and send it yourself.</p>
-    </div>
+    <section class="wrap ta-write" id="write" aria-labelledby="write-title">
+      <div class="ta-write-head">
+        <h2 id="write-title">Write your message</h2>
+        <p>Fill in the proposal or concern in your community and why it matters to you. Your message updates as you type. Edit it freely before you send it.</p>
+        <div class="ta-privacy">
+          <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+          <p><strong>Your privacy.</strong> Nothing you type is sent or stored by this site. The message is built in your browser. Copy it, or open it in your own email app, and send it yourself.</p>
+        </div>
+      </div>
 
-    <h2>Finding the right official</h2>
-    <ul>
-      <li><strong>A local proposal:</strong> look up your city council or county board members on your city or county government website.</li>
-      <li><strong>State laws and regulation:</strong> look up your state legislators on your state legislature's website.</li>
-      <li>Most officials list an email address or a contact form. If you use a contact form, paste your copied message into it.</li>
-    </ul>
-  </main>
+      <div class="template-grid">
+        <form id="template-form" aria-label="Message details" onsubmit="return false;">
+          <fieldset>
+            <legend>Your concern</legend>
+            <div class="ta-field">
+              <label for="f-proposal">The proposal or concern in your community <span class="req">Required</span></label>
+              <p class="hint" id="f-proposal-hint">For example: “the data center proposed at the former industrial site on Main Street”</p>
+              <textarea id="f-proposal" rows="2" required aria-describedby="f-proposal-hint"></textarea>
+            </div>
+            <div class="ta-field">
+              <label for="f-why">Why it matters to you <span class="req">Required</span></label>
+              <p class="hint" id="f-why-hint">For example: “our town already has water restrictions in dry summers”</p>
+              <textarea id="f-why" rows="3" required aria-describedby="f-why-hint"></textarea>
+            </div>
+          </fieldset>
+          <fieldset class="ta-optional">
+            <legend>Who it’s to and from <span class="opt">Optional</span></legend>
+            <div class="ta-field ta-wide">
+              <label for="f-official">Official’s name and title</label>
+              <p class="hint" id="f-official-hint">For example: “Council Member Jordan” or “Senator Smith”</p>
+              <input type="text" id="f-official" autocomplete="off" aria-describedby="f-official-hint">
+            </div>
+            <div class="ta-field">
+              <label for="f-role">I am a…</label>
+              <select id="f-role">
+                <option value="">Prefer not to say</option>
+                <option value="student">Student</option>
+                <option value="professional">Working professional</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="ta-field">
+              <label for="f-town">Your city or town</label>
+              <input type="text" id="f-town" autocomplete="address-level2">
+            </div>
+            <div class="ta-field ta-wide">
+              <label for="f-name">Your name</label>
+              <input type="text" id="f-name" autocomplete="name">
+            </div>
+          </fieldset>
+        </form>
 
-  <footer class="site-footer">
-    <div class="inner">
-      <p>A class project. See the <a href="sources.html">full list of sources</a>.</p>
-    </div>
-  </footer>
+        <section class="ta-letter" aria-labelledby="preview-heading">
+          <div class="letter">
+            <div class="letter-head">
+              <h3 id="preview-heading">Your message</h3>
+              <p class="letter-subject"><span>Subject</span> Request for transparency on data center development</p>
+            </div>
+            <label for="message-preview" class="hint">Preview. You can also edit the text after copying it.</label>
+            <textarea id="message-preview" readonly></textarea>
+          </div>
+          <div class="actions">
+            <button type="button" id="copy-btn" class="btn btn-primary"><svg class="icon i-idle" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg> Copy message</button>
+            <a id="email-link" class="btn btn-secondary" href="mailto:"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Open in email</a>
+            <span id="copy-status" role="status" aria-live="polite"></span>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="wrap ta-find" aria-labelledby="find-title">
+      <h2 id="find-title">Finding the right official</h2>
+      <ul class="find-list">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-community"/></svg><p><strong>A local proposal:</strong> look up your city council or county board members on your city or county government website.</p></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-capitol"/></svg><p><strong>State laws and regulation:</strong> look up your state legislators on your state legislature’s website.</p></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><p>Most officials list an email address or a contact form. If you use a contact form, paste your copied message into it.</p></li>
+      </ul>
+      <a class="more" href="sources.html">See the sources behind the evidence <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="ft">AI’s Hidden Footprint</span>
+    <p><svg class="icon" aria-hidden="true"><use href="#i-sources"/></svg><span>A class project. See the <a href="sources.html">full list of sources</a>.</span></p>
+  </div>
+</footer>
+
+<script>
+  // Visual "Copied" state. template.js owns the message, the buttons and the live status text;
+  // this only mirrors that status onto the button and the status chip.
+  (function () {
+    var status = document.getElementById('copy-status');
+    var button = document.getElementById('copy-btn');
+    if (!status || !button || !window.MutationObserver) return;
+    new MutationObserver(function () {
+      var text = status.textContent;
+      var copied = text.indexOf('Copied') === 0;
+      status.setAttribute('data-tone', copied ? 'ok' : (text ? 'info' : ''));
+      if (copied) button.setAttribute('data-state', 'copied');
+      else button.removeAttribute('data-state');
+    }).observe(status, { childList: true, characterData: true, subtree: true });
+  })();
+</script>
 </body>
 </html>

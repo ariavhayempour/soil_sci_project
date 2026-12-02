@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home — AI's Hidden Footprint: Data Centers &amp; the Environment</title>
+<meta name="description" content="AI depends on buildings full of computers that need electricity, water, and equipment. What a data center proposal should disclose, and how to ask for it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #111;
+  --paper: #fff;
+  --yellow: #FFD60A;
+  --blue: #1F4E79;
+  --blue-deep: #163A5B;
+  --muted: #474747;
+  --hair: 1px solid var(--ink);
+  --rule-m: 4px solid var(--ink);
+  --rule-t: 10px solid var(--ink);
+  --wrap: 1280px;
+  --gutter: clamp(20px, 4vw, 56px);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Libre Franklin", "Franklin Gothic Medium", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-feature-settings: "kern" 1;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--yellow); color: var(--ink); }
+a { color: var(--blue); text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+a:hover { color: var(--blue-deep); text-decoration-thickness: 2.5px; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
+.num, .tnum, figure, .label { font-variant-numeric: tabular-nums lining-nums; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.icon { width: 1.5rem; height: 1.5rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 20;
+  background: var(--ink); color: var(--paper); font-weight: 700;
+  padding: .6rem 1rem; text-decoration: none; border-radius: 4px;
+}
+.skip-link:focus, .skip-link:hover { top: 1rem; color: var(--paper); }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: var(--gutter); }
+
+/* Header */
+.masthead { border-bottom: var(--rule-t); }
+.masthead .wrap {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .75rem 2rem; padding-block: 1.1rem 1rem;
+}
+.site-title {
+  display: flex; align-items: center; gap: .7rem;
+  color: var(--ink); text-decoration: none;
+  font-weight: 800; font-size: 1.0625rem; line-height: 1.3; letter-spacing: -0.01em; max-width: 26rem;
+}
+.site-title:hover { color: var(--ink); }
+.site-title .mark { width: 2.4rem; height: 2.4rem; flex: none; }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; }
+.site-nav a {
+  display: inline-block; padding: .3rem 0; color: var(--ink); text-decoration: none;
+  font-weight: 600; font-size: .9375rem; border-bottom: 3px solid transparent;
+}
+.site-nav a:hover { border-bottom-color: var(--ink); color: var(--ink); }
+.site-nav a[aria-current="page"] { border-bottom: 6px solid var(--yellow); font-weight: 800; }
+
+/* Hero */
+.hero .wrap {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+  gap: clamp(2rem, 5vw, 5rem); align-items: start;
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(3.5rem, 7vw, 6.5rem);
+}
+.hero-copy { padding-top: clamp(0rem, 2vw, 2rem); }
+h1 {
+  font-weight: 900; font-size: clamp(2.9rem, 6.2vw, 5.5rem); line-height: .95;
+  letter-spacing: -0.035em; margin: 0 0 1.75rem; text-wrap: balance;
+}
+.lede { font-size: clamp(1.2rem, 1.6vw, 1.375rem); line-height: 1.5; margin: 0 0 1.25rem; max-width: 34ch; }
+.hero-copy p { max-width: 62ch; }
+.argument {
+  margin: 0 0 1.25rem; padding: 1rem 0 0; border-top: var(--rule-m);
+  font-size: 1.0625rem;
+}
+.argument strong { font-weight: 800; }
+.hero-note { color: var(--muted); margin: 0 0 2rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .85rem 1rem; }
+.btn {
+  display: inline-flex; align-items: center; gap: .6rem;
+  min-height: 3.1rem; padding: .7rem 1.25rem;
+  font-weight: 800; font-size: 1rem; line-height: 1.3; text-decoration: none;
+  border-radius: 6px; border: 2px solid var(--blue);
+  transition: background-color .2s ease, color .2s ease, transform .2s cubic-bezier(.16,1,.3,1);
+}
+.btn .icon { width: 1.25rem; height: 1.25rem; }
+.btn-primary { background: var(--blue); color: var(--paper); }
+.btn-primary:hover { background: var(--blue-deep); border-color: var(--blue-deep); color: var(--paper); }
+.btn-secondary { background: var(--paper); color: var(--blue); }
+.btn-secondary:hover { background: #EAF1F8; color: var(--blue-deep); }
+.btn:active { transform: translateY(1px); }
+
+/* The disclosure label */
+.label {
+  border: 3px solid var(--ink); background: var(--paper);
+  padding: 0 1.25rem 1rem; max-width: 40rem; margin-left: auto;
+  box-shadow: 0 18px 40px -22px rgba(17,17,17,.35);
+}
+.label-head {
+  margin: 0 -1.25rem; padding: 1rem 1.25rem .9rem; background: var(--yellow);
+  border-bottom: var(--rule-m);
+  display: grid; grid-template-columns: 1fr auto; gap: .5rem 1rem; align-items: end;
+}
+.label-title {
+  margin: 0; font-weight: 900; font-size: clamp(1.85rem, 3.1vw, 2.6rem);
+  line-height: .98; letter-spacing: -0.03em;
+}
+.label-art { width: 7.5rem; height: auto; align-self: center; }
+.label-note {
+  grid-column: 1 / -1; margin: 0; font-size: .875rem; line-height: 1.4; font-weight: 600;
+}
+.label-summary {
+  display: flex; justify-content: space-between; align-items: end; gap: 1rem;
+  padding: .55rem 0 .45rem; border-bottom: var(--rule-t);
+}
+.label-summary .k { font-weight: 800; font-size: 1rem; line-height: 1.3; }
+.label-summary .k span { display: block; font-weight: 400; font-size: .8125rem; }
+.label-summary .v { font-weight: 900; font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1; letter-spacing: -0.02em; }
+.label-summary .v small { font-size: max(.45em, .875rem); font-weight: 800; letter-spacing: 0; }
+.label-colhead {
+  display: flex; justify-content: flex-end; padding: .3rem 0; border-bottom: var(--hair);
+  font-size: .8125rem; font-weight: 800;
+}
+.label dl { margin: 0; }
+.group {
+  display: flex; align-items: center; gap: .5rem;
+  font-weight: 900; font-size: 1.0625rem; padding: .45rem 0 .25rem; border-bottom: var(--hair);
+}
+.group .icon { width: 1.3rem; height: 1.3rem; stroke-width: 2; }
+.group + .row, .row { border-bottom: var(--hair); }
+.label .group:not(:first-child) { border-top: var(--rule-m); }
+.row {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .6rem;
+  padding: .42rem 0 .42rem 1.9rem;
+}
+.row dt { flex: 0 1 auto; max-width: 62%; font-size: .96875rem; line-height: 1.35; }
+.row dd { flex: 1 1 9.5rem; display: flex; align-items: baseline; gap: .5rem; margin: 0; }
+.leader {
+  flex: 1 1 1.5rem; min-width: 1.5rem; height: 0; border-bottom: 2.5px dotted var(--ink);
+  transform-origin: left center; align-self: center; margin-top: .45em;
+}
+.val { font-style: italic; font-size: .875rem; color: var(--muted); white-space: nowrap; }
+.label-foot {
+  border-top: var(--rule-m); margin-top: -1px; padding-top: .6rem;
+  font-size: .8125rem; line-height: 1.45;
+}
+.label-foot p { margin: 0 0 .3rem; }
+.label-foot a { font-weight: 600; }
+
+/* Section shells */
+section { scroll-margin-top: 1rem; }
+.section-head {
+  border-top: var(--rule-t); padding-top: 1.25rem; margin-bottom: clamp(2rem, 4vw, 3rem);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 1rem 4rem; align-items: end;
+}
+h2 {
+  font-weight: 900; font-size: clamp(2.1rem, 4.2vw, 3.5rem); line-height: 1;
+  letter-spacing: -0.03em; margin: 0; text-wrap: balance;
+}
+.section-head p { margin: 0; max-width: 58ch; font-size: 1.125rem; }
+h3 { font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; margin: 0; }
+h4 { font-weight: 800; margin: 0; line-height: 1.25; }
+.prose p { margin: 0 0 1rem; max-width: 64ch; }
+.cite { font-size: .875rem; white-space: nowrap; }
+.evidence { padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem); }
+
+/* Panel header bars: shared grammar, varied finish */
+.panel { margin-bottom: clamp(3.5rem, 7vw, 6rem); }
+.bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  padding: .85rem 1.1rem; margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+.bar h3 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); display: flex; align-items: center; gap: .75rem; }
+.bar h3 a { color: inherit; text-decoration: none; }
+.bar h3 a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+.bar h3 .icon { width: 2rem; height: 2rem; stroke-width: 2; }
+.bar-meta { font-size: .875rem; font-weight: 700; display: flex; gap: .5rem; flex-wrap: wrap; }
+.bar--black { background: var(--ink); color: var(--paper); }
+.bar--black a:focus-visible { outline-color: var(--yellow); }
+.bar--yellow { background: var(--yellow); border-top: var(--rule-m); border-bottom: var(--hair); }
+.bar--rules { padding-inline: 0; border-top: var(--rule-t); border-bottom: var(--rule-m); padding-block: 1rem .9rem; }
+.chip {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-size: .8125rem; font-weight: 700; line-height: 1; padding: .3rem .55rem .3rem .4rem;
+  border: 1.5px solid currentColor; border-radius: 999px; white-space: nowrap;
+}
+.sw { width: .95rem; height: .7rem; display: inline-block; flex: none; }
+.sw-doc { background: var(--ink); }
+.bar--black .sw-doc { background: var(--paper); }
+.sw-est { background: var(--yellow); border: 1.5px dashed var(--ink); }
+.sw-proj { border: 1.5px dashed currentColor; background: repeating-linear-gradient(-45deg, currentColor 0 1.2px, transparent 1.2px 4px); }
+.sw-open { border: 1.5px dotted currentColor; background: transparent; }
+
+.ask {
+  display: flex; gap: .75rem; align-items: flex-start;
+  margin: 1.5rem 0 0; padding-top: 1rem; border-top: var(--rule-m); max-width: 64ch;
+}
+.ask .icon { width: 1.6rem; height: 1.6rem; margin-top: .1rem; color: var(--ink); }
+.ask strong { font-weight: 800; }
+.more { display: inline-flex; align-items: center; gap: .4rem; font-weight: 800; margin-top: 1rem; }
+.more .icon { width: 1.15rem; height: 1.15rem; stroke-width: 2.2; transition: transform .25s cubic-bezier(.16,1,.3,1); }
+.more:hover .icon { transform: translateX(3px); }
+
+/* Electricity */
+.elec-body { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.figs { display: grid; gap: 1.75rem; }
+.fig { margin: 0; border: 3px solid var(--ink); }
+.fig-head {
+  background: var(--yellow); border-bottom: var(--rule-m);
+  padding: .65rem 1rem .6rem; font-weight: 900; font-size: 1.125rem; line-height: 1.3;
+}
+.fig-head span { display: block; font-weight: 600; font-size: .8125rem; }
+.fig-body { padding: 1rem 1rem .5rem; }
+.fig figcaption { border-top: var(--hair); margin: 0 1rem; padding: .6rem 0 .8rem; font-size: .875rem; line-height: 1.45; }
+.fig figcaption strong { font-weight: 800; }
+
+.tw-row { margin-bottom: 1rem; }
+.tw-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: .35rem; }
+.tw-year { font-weight: 800; font-size: 1rem; }
+.tw-year span { font-weight: 400; font-size: .875rem; margin-left: .35rem; }
+.tw-val { white-space: nowrap; font-weight: 900; font-size: 1.6rem; line-height: 1; letter-spacing: -0.02em; }
+.tw-val small { font-size: .55em; font-weight: 800; }
+.track { position: relative; height: 1.9rem; }
+.tw-bar { position: absolute; inset: 0 auto 0 0; border: 2px dashed var(--ink); }
+.tw-bar--est { width: 41.5%; background: var(--yellow); }
+.tw-bar--proj { width: 94.5%; background: repeating-linear-gradient(-45deg, var(--ink) 0 1.3px, var(--paper) 1.3px 7px); }
+.axis { position: relative; height: 1.6rem; border-top: 2px solid var(--ink); margin-top: .25rem; font-size: .75rem; font-weight: 600; }
+.axis span { position: absolute; top: .3rem; transform: translateX(-50%); }
+.axis span::before { content: ""; position: absolute; left: 50%; top: -.55rem; height: .4rem; border-left: 1.5px solid var(--ink); }
+.axis span:first-child { transform: none; }
+.axis span:first-child::before { left: 0; }
+.axis span:last-child { transform: translateX(-100%); }
+.axis span:last-child::before { left: auto; right: 0; }
+.tw-share { font-size: .875rem; margin: -.1rem 0 .2rem; }
+
+.eg-top { display: flex; align-items: end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.eg-big { font-weight: 900; font-size: clamp(2.6rem, 4.6vw, 3.6rem); line-height: .9; letter-spacing: -0.03em; }
+.eg-big small { display: block; font-size: .875rem; font-weight: 700; letter-spacing: 0; margin-top: .4rem; }
+.eg-key { font-size: .8125rem; line-height: 1.35; max-width: 17rem; }
+.range { position: relative; padding-top: 2.4rem; padding-bottom: 3.6rem; margin-inline: .25rem; }
+.range-track {
+  position: relative; height: 2.1rem; border: 2.5px solid var(--ink); background: var(--paper);
+}
+.range-band {
+  position: absolute; top: -2.5px; bottom: -2.5px; left: 47.5%; width: 29%;
+  background: var(--yellow); border: 2.5px dashed var(--ink);
+  transform-origin: left center;
+}
+.marker { position: absolute; top: 0; left: 59%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+.marker b { font-weight: 900; font-size: .9375rem; line-height: 1; margin-bottom: .2rem; }
+.marker svg { width: 1.3rem; height: 1rem; }
+.r-lab { position: absolute; font-size: .8125rem; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.r-lab.lo { left: 47.5%; transform: translateX(-50%); top: calc(2.4rem + 2.1rem + .35rem); }
+.r-lab.hi { left: 76.5%; transform: translateX(-50%); top: calc(2.4rem + 2.1rem + .35rem); }
+.r-lab.s0 { left: 0; top: calc(2.4rem + 2.1rem + .35rem); font-weight: 600; }
+.r-lab.s20 { right: 0; top: calc(2.4rem + 2.1rem + .35rem); font-weight: 600; }
+.r-lab.cap { left: 62%; transform: translateX(-50%); top: calc(2.4rem + 2.1rem + 1.75rem); font-weight: 600; font-style: italic; }
+
+/* Water & lifecycle */
+.water-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.depends { border: 3px solid var(--ink); }
+.depends h4 { background: var(--ink); color: var(--paper); padding: .55rem .9rem; font-size: 1rem; }
+.depends ul { list-style: none; margin: 0; padding: 0 .9rem; }
+.depends li { display: flex; gap: .75rem; align-items: center; padding: .75rem 0; border-bottom: var(--hair); font-weight: 700; line-height: 1.3; }
+.depends li:last-child { border-bottom: 0; }
+.depends li span { display: block; font-weight: 400; font-size: .875rem; }
+.depends .icon { width: 2.1rem; height: 2.1rem; stroke-width: 1.7; }
+.depends p { margin: 0; padding: .6rem .9rem .8rem; border-top: var(--rule-m); font-size: .875rem; }
+
+.lifecycle { margin: clamp(2.25rem, 4vw, 3rem) 0 0; }
+.lifecycle h4 { font-size: 1.25rem; margin-bottom: .85rem; }
+.strip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; border-top: var(--rule-t); border-bottom: var(--rule-m); }
+.stage { padding: 1.25rem .5rem 1.25rem 0; display: grid; grid-template-columns: auto 1fr; gap: .2rem 1rem; align-items: start; }
+.stage svg.art { grid-row: span 3; width: 4.5rem; height: 4.5rem; }
+.stage .when { font-size: .8125rem; font-weight: 700; }
+.stage h5 { margin: 0; font-size: 1.25rem; font-weight: 900; letter-spacing: -0.01em; line-height: 1.15; }
+.stage p { margin: 0; font-size: .9375rem; line-height: 1.45; }
+.flow { display: flex; align-items: center; padding: 0 1rem; }
+.flow svg { width: 3rem; height: 1.5rem; }
+.gaps {
+  display: grid; grid-template-columns: auto 1fr; gap: .75rem 1rem; align-items: start;
+  margin-top: 1.25rem; padding: 1rem 1.1rem; border: 2.5px dotted var(--ink); max-width: 52rem;
+}
+.gaps .icon { width: 2rem; height: 2rem; }
+.gaps p { margin: 0; }
+.gaps strong { font-weight: 800; }
+
+/* Communities */
+.comm-intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.limit { border: 3px solid var(--ink); padding: 1rem 1.1rem; }
+.limit h4 { font-size: 1.0625rem; margin-bottom: .4rem; display: flex; gap: .5rem; align-items: center; }
+.limit p { margin: 0; font-size: .96875rem; }
+.cases { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); }
+.case-head { border-top: var(--rule-m); border-bottom: var(--hair); padding: .7rem 0 .6rem; margin-bottom: 1rem; display: flex; gap: .7rem; align-items: flex-start; }
+.case-head .icon { width: 1.8rem; height: 1.8rem; margin-top: .1rem; }
+.case-head h4 { font-size: 1.3rem; font-weight: 900; letter-spacing: -0.01em; }
+.case-head p { margin: .2rem 0 0; font-size: .875rem; line-height: 1.4; }
+.timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+.timeline::before { content: ""; position: absolute; left: calc(6.25rem - 1px); top: .5rem; bottom: .5rem; border-left: 2px solid var(--ink); }
+.timeline li { display: grid; grid-template-columns: 5rem 1.7rem 1fr; gap: 0 .4rem; align-items: start; padding-bottom: 1.15rem; position: relative; }
+.timeline .date { white-space: nowrap; font-weight: 800; font-size: .9375rem; line-height: 1.35; text-align: right; padding-right: .25rem; }
+.timeline .dot { width: .95rem; height: .95rem; margin-top: .25rem; justify-self: center; background: var(--ink); position: relative; z-index: 1; }
+.timeline .dot.open { background: var(--paper); border: 2.5px dotted var(--ink); border-radius: 50%; }
+.timeline .dot.plain { background: var(--paper); border: 2.5px solid var(--ink); }
+.timeline p { margin: 0; font-size: .96875rem; line-height: 1.45; }
+.case-src { font-size: .875rem; margin: .25rem 0 0; padding-top: .6rem; border-top: var(--hair); }
+
+/* Take action checklist */
+.act { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.checklist { border: 3px solid var(--ink); padding: 0 1.25rem 1.1rem; }
+.checklist .cl-head { margin: 0 -1.25rem; background: var(--yellow); border-bottom: var(--rule-t); padding: .8rem 1.25rem .7rem; }
+.checklist .cl-head h4 { font-size: clamp(1.4rem, 2.3vw, 1.8rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; }
+.checklist .cl-head p { margin: .3rem 0 0; font-size: .875rem; font-weight: 600; }
+.checklist ol { list-style: none; margin: 0; padding: 0; }
+.checklist li { display: grid; grid-template-columns: 2.2rem 1fr; gap: .9rem; align-items: start; padding: .9rem 0; border-bottom: var(--hair); }
+.checklist li:last-child { border-bottom: var(--rule-m); }
+.checklist .box { width: 2.2rem; height: 2.2rem; }
+.checklist li b { display: block; font-weight: 800; font-size: 1.0625rem; line-height: 1.3; }
+.checklist li span { font-size: .9375rem; color: var(--muted); }
+.checklist .cl-foot { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; justify-content: space-between; padding-top: 1rem; }
+.checklist .cl-foot p { margin: 0; font-size: .875rem; display: flex; gap: .5rem; align-items: center; max-width: 22rem; }
+.checklist .cl-foot p .icon { width: 1.25rem; height: 1.25rem; }
+
+/* How we handle evidence */
+.method { padding-block: clamp(1rem, 3vw, 2rem) clamp(3.5rem, 7vw, 6rem); }
+.legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: var(--rule-m); border-bottom: var(--rule-m); }
+.legend > div { padding: 1.4rem 1.5rem 1.5rem 0; }
+.legend > div + div { padding-left: 1.5rem; border-left: var(--hair); }
+.legend .key { display: flex; align-items: center; gap: .85rem; margin-bottom: .75rem; }
+.legend .key .big { width: 3.4rem; height: 1.6rem; flex: none; }
+.legend .big.sw-doc { background: var(--ink); }
+.legend .big.sw-est { border-width: 2.5px; }
+.legend .big.sw-proj { border-width: 2.5px; color: var(--ink); background: repeating-linear-gradient(-45deg, var(--ink) 0 1.3px, var(--paper) 1.3px 7px); }
+.legend .big.sw-open { border-width: 3px; }
+.legend h3 { font-size: 1.35rem; }
+.legend p { margin: 0 0 .6rem; font-size: 1rem; }
+.legend .eg { font-size: .875rem; color: var(--muted); margin: 0; }
+.legend .pair { display: flex; gap: .35rem; }
+.legend .pair .big { width: 1.6rem; }
+
+/* Audiences */
+.audience { padding-bottom: clamp(3.5rem, 7vw, 6rem); }
+.aud-list { list-style: none; margin: 0; padding: 0; border-bottom: var(--rule-m); }
+.aud-list li {
+  display: grid; grid-template-columns: 3.25rem minmax(0, 15rem) minmax(0, 1fr) auto; gap: .5rem 1.5rem; align-items: center;
+  padding: 1.2rem 0; border-top: var(--hair);
+}
+.aud-list li:first-child { border-top: 0; }
+.aud-list .icon { width: 2.75rem; height: 2.75rem; stroke-width: 1.6; }
+.aud-list h3 { font-size: 1.4rem; }
+.aud-list p { margin: 0; max-width: 56ch; }
+.aud-list a { font-weight: 800; white-space: nowrap; display: inline-flex; align-items: center; gap: .35rem; }
+.aud-list a .icon { width: 1.1rem; height: 1.1rem; stroke-width: 2.2; }
+
+/* Why it matters */
+.why { background: var(--yellow); border-top: var(--rule-t); }
+.why .wrap { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 1.5rem 4rem; padding-block: clamp(3rem, 6vw, 5rem); }
+.why .big { font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.4; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 1.25rem; max-width: 40ch; }
+.why p { margin: 0 0 1rem; max-width: 62ch; }
+.why a { color: #12375A; }
+.why :focus-visible { outline-color: var(--ink); }
+
+/* Footer */
+.foot { border-top: var(--rule-t); }
+.foot .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: 1.5rem 2.5rem; }
+.foot p { margin: 0; display: flex; align-items: center; gap: .6rem; }
+.foot .icon { width: 1.4rem; height: 1.4rem; }
+.foot strong { font-weight: 800; }
+
+/* One moment: the label rows fill in */
+@media (prefers-reduced-motion: no-preference) {
+  .label .leader { animation: draw .7s cubic-bezier(.16, 1, .3, 1) both; }
+  .label .val { animation: settle .6s cubic-bezier(.16, 1, .3, 1) both; }
+  .label .row:nth-of-type(1) .leader, .label .row:nth-of-type(1) .val { animation-delay: .25s; }
+  .label .row:nth-of-type(2) .leader, .label .row:nth-of-type(2) .val { animation-delay: .34s; }
+  .label .row:nth-of-type(3) .leader, .label .row:nth-of-type(3) .val { animation-delay: .43s; }
+  .label .row:nth-of-type(4) .leader, .label .row:nth-of-type(4) .val { animation-delay: .52s; }
+  .label .row:nth-of-type(5) .leader, .label .row:nth-of-type(5) .val { animation-delay: .61s; }
+  .label .row:nth-of-type(6) .leader, .label .row:nth-of-type(6) .val { animation-delay: .70s; }
+  .label .row:nth-of-type(7) .leader, .label .row:nth-of-type(7) .val { animation-delay: .79s; }
+  .label .row:nth-of-type(8) .leader, .label .row:nth-of-type(8) .val { animation-delay: .88s; }
+  .label .row:nth-of-type(9) .leader, .label .row:nth-of-type(9) .val { animation-delay: .97s; }
+  @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes settle { from { opacity: 0; filter: blur(3px); transform: translateX(-6px); } to { opacity: 1; filter: none; transform: none; } }
+}
+
+/* Responsive */
+@media (max-width: 1080px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .label { margin-left: 0; }
+  .elec-body, .water-body, .comm-intro, .act { grid-template-columns: 1fr; }
+  .section-head { grid-template-columns: 1fr; }
+  .why .wrap { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+  .strip { grid-template-columns: 1fr; }
+  .flow { padding: 0 0 0 1.5rem; }
+  .flow svg { transform: rotate(90deg); width: 2rem; }
+  .stage { padding-block: .9rem; }
+  .cases { grid-template-columns: 1fr; gap: 2.5rem; }
+  .legend { grid-template-columns: 1fr; }
+  .legend > div + div { padding-left: 0; border-left: 0; border-top: var(--hair); }
+  .aud-list li { grid-template-columns: 3rem 1fr; }
+  .aud-list li p, .aud-list li > a { grid-column: 2; }
+}
+@media (max-width: 560px) {
+  body { font-size: 1.0625rem; }
+  .masthead .wrap { padding-block: .9rem .8rem; }
+  .site-title { font-size: 1rem; }
+  .site-nav ul { gap: .1rem 1rem; }
+  .site-nav a { font-size: .875rem; }
+  .label { padding: 0 .9rem .9rem; }
+  .label-head { margin: 0 -.9rem; padding: .85rem .9rem .8rem; }
+  .label-art { width: 5rem; }
+  .row { padding-left: 1.2rem; }
+  .row dt { max-width: none; flex-basis: 100%; }
+  .row dd { flex-basis: 100%; }
+  .bar { padding: .75rem .85rem; }
+  .bar--rules { padding-inline: 0; }
+  .fig-body { padding-inline: .8rem; }
+  .fig figcaption { margin-inline: .8rem; }
+  .r-lab.cap { left: 50%; }
+  .timeline::before { left: calc(5.75rem - 1px); }
+  .timeline li { grid-template-columns: 4.55rem 1.6rem 1fr; }
+  .timeline .date { font-size: .875rem; }
+  .checklist { padding-inline: .9rem; }
+  .checklist .cl-head { margin-inline: -.9rem; padding-inline: .9rem; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.2 2.8 5.6 13.4h5.6l-1.1 7.8 7.7-10.7h-5.7z"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.2c3.4 4.4 6 7.9 6 11a6 6 0 0 1-12 0c0-3.1 2.6-6.6 6-11z"/><path d="M9.3 14.6a2.8 2.8 0 0 0 2.6 2.7"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="2.2"/><rect x="9.6" y="9.6" width="4.8" height="4.8" rx="1"/><path d="M9.5 3v3.2M14.5 3v3.2M9.5 17.8V21M14.5 17.8V21M3 9.5h3.2M3 14.5h3.2M17.8 9.5H21M17.8 14.5H21"/></symbol>
+    <symbol id="i-community" viewBox="0 0 24 24"><path d="M2.5 20.5h19"/><path d="M4 20.5v-9l5-4 5 4v9"/><path d="M14 13.5l3.5-2.8 3 2.4v7.4"/><path d="M7.5 20.5v-4h3v4"/><path d="M16.5 16h2"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3.5 10.2v3.6a1.2 1.2 0 0 0 1.2 1.2h2.1l8.2 4.2V4.8L6.8 9H4.7a1.2 1.2 0 0 0-1.2 1.2z"/><path d="M6.8 15l1.6 4.6a1 1 0 0 0 .9.7h1.4a.8.8 0 0 0 .8-1l-1.2-3.6"/><path d="M18.6 9.3a3.8 3.8 0 0 1 0 5.4"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5.5h16a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1h-9l-4.5 3.5V17H4a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1z"/><path d="M7.5 10h9M7.5 13h5.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.6C10 5.1 7 4.6 3.5 5.1v13.2c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5.1C17 4.6 14 5.1 12 6.6z"/><path d="M12 6.6v13.2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h14.5M13.5 6.5 19 12l-5.5 5.5"/></symbol>
+    <symbol id="i-student" viewBox="0 0 24 24"><path d="M2.5 9.2 12 5.2l9.5 4-9.5 4z"/><path d="M6.5 11.1v4.4c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.4"/><path d="M21.5 9.2v4.6"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5"/><path d="M3 12.5h18"/><path d="M11 12.5v1.5h2v-1.5"/></symbol>
+    <symbol id="i-capitol" viewBox="0 0 24 24"><path d="M3 20.5h18"/><path d="M4.5 20.5v-2h15v2"/><path d="M6.5 18.5v-5.5M10 18.5v-5.5M14 18.5v-5.5M17.5 18.5v-5.5"/><path d="M5 13h14"/><path d="M7 13a5 5 0 0 1 10 0"/><path d="M12 8V4.5"/><path d="M12 4.5h2.2"/></symbol>
+    <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.7.3-1 .9-1 1.6v.4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14.2v2"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7.5 20h9"/><path d="M5 7.5h14"/><path d="M5 7.5 2.5 13a2.5 2.5 0 0 0 5 0z"/><path d="M19 7.5 16.5 13a2.5 2.5 0 0 0 5 0z"/></symbol>
+    <symbol id="i-fan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 10.4c-.5-2.4.2-4.2 2.3-4.6M13.6 12c2.4-.5 4.2.2 4.6 2.3M12 13.6c.5 2.4-.2 4.2-2.3 4.6M10.4 12c-2.4.5-4.2-.2-4.6-2.3"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.2-5.6-6.2-10.3a6.2 6.2 0 0 1 12.4 0C18.2 15.4 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.2"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="site-title" href="index.html">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <rect x="1.5" y="1.5" width="37" height="37" fill="#FFD60A" stroke="#111" stroke-width="3"/>
+        <path d="M1.5 12h37" stroke="#111" stroke-width="4"/>
+        <path d="M8 19.5h24M8 25.5h24M8 31.5h24" stroke="#111" stroke-width="1.6" stroke-dasharray="1.6 2.6" stroke-linecap="round"/>
+      </svg>
+      <span>AI's Hidden Footprint: Data Centers &amp; the Environment</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="electricity.html">Electricity &amp; Emissions</a></li>
+        <li><a href="water-lifecycle.html">Water &amp; Lifecycle</a></li>
+        <li><a href="communities.html">Communities</a></li>
+        <li><a href="take-action.html">Take Action</a></li>
+        <li><a href="sources.html">Sources</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1 id="hero-title">AI runs on more than code</h1>
+        <p class="lede">AI feels digital, but it depends on physical buildings full of computers that need electricity, cooling, and equipment. As AI grows, so does the demand for these data centers.</p>
+        <p class="argument">Our argument is simple: <strong>data center development should include transparent resource reporting, environmental oversight, and meaningful community participation.</strong></p>
+        <p class="hero-note">We stick to documented evidence, say plainly when a number is an estimate, and turn each concern into a question you can bring to public officials.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#evidence">Explore the evidence <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-secondary" href="take-action.html"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg> Write to an official</a>
+        </div>
+      </div>
+
+      <aside class="label" aria-labelledby="label-title">
+        <div class="label-head">
+          <h2 class="label-title" id="label-title">Data Center Resource Disclosure</h2>
+          <svg class="label-art" viewBox="0 0 120 76" aria-hidden="true" focusable="false" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 70h114"/>
+            <rect x="12" y="30" width="72" height="40" rx="2"/>
+            <rect x="19" y="20" width="22" height="10" rx="2"/>
+            <rect x="47" y="20" width="22" height="10" rx="2"/>
+            <circle cx="30" cy="25" r="2.6"/><circle cx="58" cy="25" r="2.6"/>
+            <rect x="19" y="38" width="12" height="20" rx="1"/>
+            <rect x="35" y="38" width="12" height="20" rx="1"/>
+            <rect x="51" y="38" width="12" height="20" rx="1"/>
+            <path d="M22 43h6M22 48h6M22 53h6M38 43h6M38 48h6M38 53h6M54 43h6M54 48h6M54 53h6"/>
+            <path d="M69 70V54h9v16"/>
+            <path d="M104 70V30M97 37h14M99 30l5-8 5 8"/>
+            <path d="M84 40c7-1 12-2 20-3"/>
+            <path d="M12 64H6.5a2.5 2.5 0 0 0-2.5 2.5V70"/>
+            <path d="M6 51c1.8 2.4 3 4.1 3 5.6a3 3 0 0 1-6 0c0-1.5 1.2-3.2 3-5.6z"/>
+          </svg>
+          <p class="label-note">Example: what we're asking proposals to report. Not a real facility.</p>
+        </div>
+        <div class="label-summary">
+          <p class="k" style="margin:0">Facts shared with the public<span>before a decision is made</span></p>
+          <p class="v num" style="margin:0">0 <small>of 9</small></p>
+        </div>
+        <div class="label-colhead" aria-hidden="true">Status</div>
+        <dl>
+          <div class="group"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>Electricity</div>
+          <div class="row"><dt>Expected electricity demand</dt><dd><span class="leader" aria-hidden="true"></span><span class="val">Not yet disclosed</span></dd></div>
+          <div class="row"><dt>Power sources (renewables / natural gas)</dt><dd><span class="leader" aria-hidden="true"></span><span class="val">Not yet disclosed</span></dd></div>
+          <div class="row"><dt>Demand on the local grid</dt><dd><span class="leader" aria-hidden="true"></span><span class="val">Not yet disclosed</span></dd></div>
+          <div class="group"><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg>Water</div>
+          <div class="row"><dt>Water source</dt><dd><span class="leader" aria-hidden="true"></span><span class="val">Not yet disclosed</span></dd></div>
+          <div class="row"><dt>Expected water consumption</dt><dd><span class="leader" aria-hidden="true"></span><span class="val">Not yet disclosed</span></dd></div>
+          <div class="row"><dt>Plan during water shortages</dt><dd><span class="leader" aria-hidden="true"></span><span class="val">Not yet disclosed</span></dd></div>
+          <div class="group"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg>Oversight</div>
+          <div class="row"><dt>Pollution impacts reviewed?</dt><dd><span class="leader" aria-hidden="true"></span><span class="val">Not yet disclosed</span></dd></div>
+          <div class="row"><dt>Equipment lifecycle (manufacturing, e&#8209;waste)</dt><dd><span class="leader" aria-hidden="true"></span><span class="val">Not yet disclosed</span></dd></div>
+          <div class="row"><dt>Community input before decision?</dt><dd><span class="leader" aria-hidden="true"></span><span class="val">Not yet disclosed</span></dd></div>
+        </dl>
+        <div class="label-foot">
+          <p>Each line comes from what our sources say a credible assessment should cover: power sources and grid demand (<a href="sources.html#iea-2025">IEA, 2025</a>), water source, use, and shortage plans (<a href="sources.html#zewe-2025">Zewe, 2025</a>), and the full equipment lifecycle (<a href="sources.html#unep-2024">UNEP, 2024</a>).</p>
+          <p>Ask for these answers while a proposal is still being considered, when residents can still help shape it.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="evidence" id="evidence" aria-labelledby="evidence-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="evidence-title">Explore the evidence</h2>
+        <p>Four ways into what we found. Each one explains the evidence in plain language, links to its sources, and ends with a question you can ask about a real proposal.</p>
+      </div>
+
+      <!-- Electricity -->
+      <article class="panel" aria-labelledby="p-elec">
+        <div class="bar bar--black">
+          <h3 id="p-elec"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg><a href="electricity.html">Electricity &amp; Emissions</a></h3>
+          <p class="bar-meta" style="margin:0"><span class="chip"><span class="sw sw-est"></span>Estimate</span><span class="chip"><span class="sw sw-proj"></span>Projection</span></p>
+        </div>
+        <div class="elec-body">
+          <div class="prose">
+            <p>Electricity use is the clearest way to see the scale. The International Energy Agency estimates that data centers worldwide used about <span class="num">415</span> terawatt-hours in <span class="num">2024</span>, roughly <span class="num">1.5%</span> of all the electricity used on Earth. Its base case projects about <span class="num">945</span> terawatt-hours by <span class="num">2030</span>, with AI as the most important driver of that growth. <a class="cite" href="sources.html#iea-2025">(IEA, 2025)</a></p>
+            <p>Those numbers cover <em>all</em> data centers, including ones that run other digital services, so they aren't electricity used only by AI.</p>
+            <p>In the United States, Lawrence Berkeley National Laboratory projects data centers could use <span class="num">11.8%</span> of the country's electricity in <span class="num">2030</span> under its reference case, within a wider range of <span class="num">9.5%</span> to <span class="num">15.3%</span>. These are estimates, not guaranteed outcomes. <a class="cite" href="sources.html#smith-2026">(Smith et al., 2026)</a></p>
+            <p>Emissions depend on where the power comes from. The IEA expects both renewable energy and natural gas to help meet the new demand. More fossil-fuel generation can raise greenhouse gas emissions, while cleaner electricity can lower them, so no two data centers have the same footprint.</p>
+            <p class="ask"><svg class="icon" aria-hidden="true"><use href="#i-megaphone"/></svg><span><strong>Ask:</strong> Where will this facility's power come from, and how much new demand will it put on the local grid?</span></p>
+            <a class="more" href="electricity.html">Read Electricity &amp; Emissions <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+
+          <div class="figs">
+            <figure class="fig">
+              <div class="fig-head">Data center electricity use, worldwide<span>Terawatt-hours (TWh) per year</span></div>
+              <div class="fig-body" role="img" aria-label="Bar chart. Data centers worldwide used an estimated 415 terawatt-hours in 2024, about 1.5% of global electricity. The IEA base case projects about 945 terawatt-hours in 2030. Covers all data centers, not only AI.">
+                <div class="tw-row" aria-hidden="true">
+                  <div class="tw-top"><span class="tw-year">2024 <span>estimate</span></span><span class="tw-val num">415 <small>TWh</small></span></div>
+                  <div class="track"><div class="tw-bar tw-bar--est"></div></div>
+                  <p class="tw-share">About <span class="num">1.5%</span> of the world's electricity</p>
+                </div>
+                <div class="tw-row" aria-hidden="true">
+                  <div class="tw-top"><span class="tw-year">2030 <span>projection, IEA base case</span></span><span class="tw-val num">~945 <small>TWh</small></span></div>
+                  <div class="track"><div class="tw-bar tw-bar--proj"></div></div>
+                </div>
+                <div class="axis num" aria-hidden="true"><span style="left:0">0</span><span style="left:25%">250</span><span style="left:50%">500</span><span style="left:75%">750</span><span style="left:100%">1,000</span></div>
+              </div>
+              <figcaption><strong>All data centers worldwide, not only AI.</strong> 2030 is a projection. Source: <a href="sources.html#iea-2025">IEA, 2025</a>.</figcaption>
+            </figure>
+
+            <figure class="fig">
+              <div class="fig-head">US data centers' share of national electricity<span>Projected for 2030</span></div>
+              <div class="fig-body" role="img" aria-label="Range bar on a scale from 0 to 20 percent. Lawrence Berkeley National Laboratory projects US data centers at 11.8% of US electricity in 2030 in its reference case, with a scenario range from 9.5% to 15.3%. This is a projection.">
+                <div class="eg-top" aria-hidden="true">
+                  <div class="eg-big num">11.8%<small>reference case</small></div>
+                  <p class="eg-key" style="margin:0"><span class="sw sw-est" style="vertical-align:-1px"></span> Yellow band: the range across the lab's scenarios. Black marker: its reference case.</p>
+                </div>
+                <div class="range num" aria-hidden="true">
+                  <div class="marker"><b>11.8%</b><svg viewBox="0 0 20 16"><path d="M1 1h18L10 15z" fill="#111"/></svg></div>
+                  <div class="range-track"><div class="range-band"></div></div>
+                  <span class="r-lab s0">0%</span>
+                  <span class="r-lab lo">9.5%</span>
+                  <span class="r-lab hi">15.3%</span>
+                  <span class="r-lab s20">20%</span>
+                  <span class="r-lab cap">scenario range</span>
+                </div>
+              </div>
+              <figcaption><strong>A projection, not a guaranteed outcome.</strong> Source: Smith et al., Lawrence Berkeley National Laboratory, <a href="sources.html#smith-2026">2026</a>.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- Water & Lifecycle -->
+      <article class="panel" aria-labelledby="p-water">
+        <div class="bar bar--yellow">
+          <h3 id="p-water"><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg><a href="water-lifecycle.html">Water &amp; Lifecycle</a></h3>
+          <p class="bar-meta" style="margin:0"><span class="chip"><span class="sw sw-doc"></span>Documented</span><span class="chip"><span class="sw sw-open"></span>Open question</span></p>
+        </div>
+        <div class="water-body">
+          <div class="prose">
+            <p>Cooling the hardware behind generative AI can strain municipal water supplies and affect the surrounding environment. <a class="cite" href="sources.html#zewe-2025">(Zewe, 2025)</a> How much pressure a facility adds depends on its cooling system and on how much water is available locally.</p>
+            <p>That is why a general statement that "data centers use water" can't tell you what a particular project will do. A credible assessment names the water source, the expected use, and how demand would be managed during a shortage.</p>
+            <p class="ask"><svg class="icon" aria-hidden="true"><use href="#i-megaphone"/></svg><span><strong>Ask:</strong> Where will the water come from, how much will be used, and what's the plan during a shortage?</span></p>
+          </div>
+          <div class="depends">
+            <h4>What decides the water impact</h4>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-fan"/></svg><div>The cooling system<span>Different designs put different pressure on water.</span></div></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg><div>Local water availability<span>The same facility weighs more where water is scarce.</span></div></li>
+            </ul>
+            <p>Public disclosure helps residents judge whether a facility fits the resources their community shares.</p>
+          </div>
+        </div>
+
+        <div class="lifecycle">
+          <h4>The footprint starts before a facility opens and continues after</h4>
+          <ol class="strip" aria-label="Lifecycle of computing equipment, from manufacturing to operation to disposal">
+            <li class="stage">
+              <svg class="art" viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 62h60"/>
+                <path d="M10 62V36l12 8v-8l12 8v-8l12 8V22h10v40"/>
+                <path d="M46 22l2-8h6l2 8"/>
+                <rect x="16" y="50" width="6" height="6" rx="1"/><rect x="28" y="50" width="6" height="6" rx="1"/>
+                <rect x="47" y="38" width="7" height="7" rx="1.2" fill="#FFD60A"/>
+                <path d="M49 34.5v3.5M52 34.5v3.5M49 45v3M52 45v3"/>
+                <path d="M51 8c2-2 4-2 6 0" stroke-width="2"/>
+              </svg>
+              <span class="when">Before</span>
+              <h5>Manufacturing</h5>
+              <p>Raw materials and energy go into chips and servers.</p>
+            </li>
+            <li class="flow" aria-hidden="true"><svg viewBox="0 0 48 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h40M35 5l8 7-8 7"/></svg></li>
+            <li class="stage">
+              <svg class="art" viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 62h60"/>
+                <rect x="14" y="14" width="30" height="48" rx="2.5"/>
+                <path d="M14 26h30M14 38h30M14 50h30"/>
+                <path d="M19 20h.01M19 32h.01M19 44h.01M19 56h.01" stroke-width="3.2"/>
+                <path d="M26 20h12M26 32h12M26 44h12M26 56h12" stroke-width="1.6"/>
+                <path d="M58 12 51 23h6l-2 9 8-12h-6z" fill="#FFD60A"/>
+                <path d="M57 40c2.6 3.4 4.4 5.8 4.4 8a4.4 4.4 0 0 1-8.8 0c0-2.2 1.8-4.6 4.4-8z"/>
+              </svg>
+              <span class="when">During</span>
+              <h5>Operation</h5>
+              <p>Electricity to run the computers, and water to cool them.</p>
+            </li>
+            <li class="flow" aria-hidden="true"><svg viewBox="0 0 48 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h40M35 5l8 7-8 7"/></svg></li>
+            <li class="stage">
+              <svg class="art" viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 62h60"/>
+                <path d="M14 26h34"/>
+                <path d="M25 26v-5h12v5"/>
+                <path d="M17 26l3 36h22l3-36"/>
+                <path d="M26 34v20M36 34v20"/>
+                <rect x="50" y="44" width="14" height="14" rx="2" fill="#FFD60A" transform="rotate(-14 57 51)"/>
+                <path d="M53 41l1 3M58 40l.7 3M48 50l3 .5M48 55l3 .4" stroke-width="1.8"/>
+              </svg>
+              <span class="when">After</span>
+              <h5>Disposal &amp; replacement</h5>
+              <p>Old hardware becomes electronic waste.</p>
+            </li>
+          </ol>
+          <div class="gaps">
+            <svg class="icon" aria-hidden="true"><use href="#i-question"/></svg>
+            <p><strong>Measurement gaps.</strong> UNEP says mineral use, emissions, and e-waste must be assessed across AI's full lifecycle, and it also finds gaps in how these impacts are measured and reported. Counting only electricity at the facility can miss the burdens of making and throwing away equipment. <a class="cite" href="sources.html#unep-2024">(UNEP, 2024)</a></p>
+          </div>
+          <a class="more" href="water-lifecycle.html">Read Water &amp; Lifecycle <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+
+      <!-- Communities -->
+      <article class="panel" aria-labelledby="p-comm">
+        <div class="bar bar--rules">
+          <h3 id="p-comm"><svg class="icon" aria-hidden="true"><use href="#i-community"/></svg><a href="communities.html">Communities</a></h3>
+          <p class="bar-meta" style="margin:0">Two case studies: South Memphis and Janesville</p>
+        </div>
+        <div class="comm-intro">
+          <div class="prose">
+            <p>Who gets the benefits of AI, and who carries the burdens of its infrastructure? <em>Environmental racism</em> describes policies and practices that expose communities of color to more environmental harm. It can mean unequal outcomes as well as deliberate discrimination, and it's a useful lens for data centers proposed in places already affected by pollution. <a class="cite" href="sources.html#ihejirika-2023">(Ihejirika, 2023)</a></p>
+          </div>
+          <div class="limit">
+            <h4><svg class="icon" aria-hidden="true"><use href="#i-question"/></svg>What these examples don't show</h4>
+            <p>Individual cases don't establish that most data centers are in low-income communities of color, or that every siting decision is intentionally discriminatory. That would take broader demographic and siting research.</p>
+          </div>
+        </div>
+
+        <div class="cases">
+          <div class="case">
+            <div class="case-head">
+              <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+              <div>
+                <h4>xAI Colossus, South Memphis, Tennessee</h4>
+                <p>As reported by the Southern Environmental Law Center (SELC), which represents groups challenging xAI. SELC is a party to the dispute.</p>
+              </div>
+            </div>
+            <ol class="timeline">
+              <li><span class="date num">Apr 2025</span><span class="dot" aria-hidden="true"></span><p>Thermal imagery shows more than <span class="num">30</span> gas turbines running at the site without air permits.</p></li>
+              <li><span class="date num">Jun 2025</span><span class="dot" aria-hidden="true"></span><p>A notice of intent to sue. Afterward, xAI removes the unpermitted turbines.</p></li>
+              <li><span class="date num">Jul 2025</span><span class="dot" aria-hidden="true"></span><p>Local regulators approve a permit for <span class="num">15</span> turbines.</p></li>
+            </ol>
+            <p class="case-src">Community reporting and independent investigation brought the facility's power supply and oversight into public view. Source: <a href="sources.html#hilt-baars-2026">Hilt &amp; Baars, 2026</a>.</p>
+          </div>
+          <div class="case">
+            <div class="case-head">
+              <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+              <div>
+                <h4>Janesville, Wisconsin</h4>
+                <p>A proposed data center at the former General Motors/JATCO site, under a letter of intent with Viridian Acquisitions.</p>
+              </div>
+            </div>
+            <ol class="timeline">
+              <li><span class="date num">Jun 2026</span><span class="dot" aria-hidden="true"></span><p>The city council votes unanimously to let the letter of intent expire, halting discussions.</p></li>
+              <li><span class="date">Also</span><span class="dot plain" aria-hidden="true"></span><p>Residents join a feedback meeting about other uses for the property.</p></li>
+              <li><span class="date">Next</span><span class="dot plain" aria-hidden="true"></span><p>The city will develop guidelines for data center projects and examine their community impacts.</p></li>
+              <li><span class="date">Still open</span><span class="dot open" aria-hidden="true"></span><p>The vote didn't permanently rule out future data centers here.</p></li>
+            </ol>
+            <p class="case-src">Residents need clear information while proposals are being considered, when they can still help shape decisions. Source: <a href="sources.html#sopyla-2026">Sopyla, 2026</a>.</p>
+          </div>
+        </div>
+        <p class="ask"><svg class="icon" aria-hidden="true"><use href="#i-megaphone"/></svg><span><strong>Ask:</strong> Will residents get the facts, and a real say, while the proposal can still change?</span></p>
+        <a class="more" href="communities.html">Read Communities <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+
+      <!-- Take Action -->
+      <article class="panel" aria-labelledby="p-act" style="margin-bottom:0">
+        <div class="bar bar--black">
+          <h3 id="p-act"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg><a href="take-action.html">Take Action</a></h3>
+        </div>
+        <div class="act">
+          <div class="prose">
+            <p>Use our template to write to a legislator or local official. Name the proposal or concern in your community, say in your own words why it matters to you, and ask for three things.</p>
+            <p>It takes a few minutes, and it keeps your request tied to the evidence on this site.</p>
+            <a class="btn btn-primary" href="take-action.html" style="margin-top:.5rem">Open the message template <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="checklist">
+            <div class="cl-head">
+              <h4>Three things to ask for</h4>
+              <p>Your message, filled in by you</p>
+            </div>
+            <ol>
+              <li>
+                <svg class="box" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="#111" stroke-width="2.6" stroke-linejoin="round"><rect x="4" y="4" width="28" height="28" rx="4"/></svg>
+                <div><b>Public disclosure of expected electricity and water demand</b><span>So residents can see what a facility will draw before it's built.</span></div>
+              </li>
+              <li>
+                <svg class="box" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="#111" stroke-width="2.6" stroke-linejoin="round"><rect x="4" y="4" width="28" height="28" rx="4"/></svg>
+                <div><b>A review of pollution impacts</b><span>Including what the power supply means for the air nearby.</span></div>
+              </li>
+              <li>
+                <svg class="box" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="#111" stroke-width="2.6" stroke-linejoin="round"><rect x="4" y="4" width="28" height="28" rx="4"/></svg>
+                <div><b>Community input before decisions are finalized</b><span>A chance to weigh in while the plan can still change.</span></div>
+              </li>
+            </ol>
+            <div class="cl-foot">
+              <p><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Nothing is sent or stored by this site. You copy it or open it in your own email app.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="method" id="method" aria-labelledby="method-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="method-title">How we handle evidence</h2>
+        <p>Every graphic on this site uses the same three marks, so you can tell at a glance what is known, what is modeled, and what nobody has measured yet.</p>
+      </div>
+      <div class="legend">
+        <div>
+          <div class="key"><span class="big sw-doc" aria-hidden="true"></span></div>
+          <h3>Documented</h3>
+          <p>Reported in a named source we link to. Shown with solid marks.</p>
+          <p class="eg">Example: the Janesville council's unanimous vote in June 2026.</p>
+        </div>
+        <div>
+          <div class="key"><span class="pair" aria-hidden="true"><span class="big sw-est"></span><span class="big sw-proj"></span></span></div>
+          <h3>Estimate or projection</h3>
+          <p>A best figure from a model, or a forecast for a future year. Shown with dashed edges; future years are also hatched.</p>
+          <p class="eg">Example: about 945 TWh worldwide by 2030 (IEA base case).</p>
+        </div>
+        <div>
+          <div class="key"><span class="big sw-open" aria-hidden="true"></span></div>
+          <h3>Open question</h3>
+          <p>Something sources say isn't measured or reported yet. Shown dotted and left blank, like the empty lines on the label above.</p>
+          <p class="eg">Example: gaps in measuring AI's lifecycle impacts (UNEP).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="audience" aria-labelledby="aud-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="aud-title">Who this is for</h2>
+        <p>Anyone who wants to judge a data center proposal on the facts. We wrote it with three groups in mind.</p>
+      </div>
+      <ul class="aud-list">
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="#i-student"/></svg>
+          <h3>College students</h3>
+          <p>The incoming workforce and a powerful voting bloc. Your choices will shape future laws on technology.</p>
+          <a href="take-action.html">Write a message <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </li>
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg>
+          <h3>Working professionals</h3>
+          <p>The adults already experiencing the economic effects of developments like data centers.</p>
+          <a href="communities.html">See the case studies <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </li>
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="#i-capitol"/></svg>
+          <h3>Policymakers</h3>
+          <p>The people who can write new legislation and push for regulation of data centers.</p>
+          <a href="electricity.html">Start with the numbers <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="why" aria-labelledby="why-title">
+    <div class="wrap">
+      <h2 id="why-title">Why it matters</h2>
+      <div>
+        <p class="big">The environmental effects of AI are tied to decisions about infrastructure that most people have little reason to think about while using technology every day.</p>
+        <p>Communities need enough information to weigh the potential benefits of development against its environmental costs, and to ask whether protections are adequate. Our goal is to make that evaluation easier: plain language, documented evidence, honest labels on every estimate, and a question at the end of each section that you can take to a public official.</p>
+        <p><a href="take-action.html"><strong>Ready to ask? Open the message template.</strong></a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>A class project.</strong></p>
+    <p><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>See the <a href="sources.html">full list of sources</a>.</span></p>
+  </div>
+</footer>
+</body>
+</html>

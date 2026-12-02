@@ -1,0 +1,532 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T23:03:48+00:00",
+  "title": "Design System: AI's Hidden Footprint",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Field Ink",
+        "canonical": "#111111",
+        "oklch": "oklch(17.8% 0.000 89.9)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242424",
+          "#404040",
+          "#5D5D5D",
+          "#808080",
+          "#A4A4A4",
+          "#CACACA",
+          "#EEEEEE"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#3D3D3B",
+        "oklch": "oklch(35.9% 0.003 106.6)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242423",
+          "#40403E",
+          "#5E5E5C",
+          "#80807E",
+          "#A5A5A3",
+          "#CACAC9",
+          "#EEEEEE"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#FBFBF9",
+        "oklch": "oklch(98.8% 0.003 106.4)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242423",
+          "#40403F",
+          "#5E5E5C",
+          "#80807F",
+          "#A5A5A3",
+          "#CACAC9",
+          "#EEEEEE"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Label White",
+        "canonical": "#FFFFFF",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242424",
+          "#404040",
+          "#5D5D5D",
+          "#808080",
+          "#A4A4A4",
+          "#CACACA",
+          "#EEEEEE"
+        ]
+      },
+      "sky": {
+        "role": "tertiary",
+        "displayName": "Pale Sky",
+        "canonical": "#CFE6EE",
+        "oklch": "oklch(91.0% 0.027 220.7)",
+        "tonalRamp": [
+          "#080C0D",
+          "#1D2628",
+          "#364246",
+          "#4F6167",
+          "#71848A",
+          "#99A8AD",
+          "#C2CDD0",
+          "#E9F0F2"
+        ],
+        "fieldText": {
+          "fg": "#111111",
+          "fg2": "#1F3A43"
+        }
+      },
+      "ochre": {
+        "role": "secondary",
+        "displayName": "Sun Ochre",
+        "canonical": "#EDBE4F",
+        "oklch": "oklch(82.3% 0.137 85.7)",
+        "tonalRamp": [
+          "#120900",
+          "#322100",
+          "#553B00",
+          "#7C5600",
+          "#A17900",
+          "#BFA05C",
+          "#DEC89A",
+          "#FAEDD3"
+        ],
+        "fieldText": {
+          "fg": "#111111",
+          "fg2": "#3A2A06"
+        }
+      },
+      "river": {
+        "role": "secondary",
+        "displayName": "River Teal",
+        "canonical": "#12555A",
+        "oklch": "oklch(41.2% 0.064 202.5)",
+        "tonalRamp": [
+          "#030D0E",
+          "#10282A",
+          "#21474A",
+          "#33676B",
+          "#558B8F",
+          "#85ADB1",
+          "#B5D1D3",
+          "#E2F2F3"
+        ],
+        "fieldText": {
+          "fg": "#FBFBF9",
+          "fg2": "#CFE7E4"
+        }
+      },
+      "soil": {
+        "role": "secondary",
+        "displayName": "Valley Soil",
+        "canonical": "#6E4630",
+        "oklch": "oklch(43.5% 0.065 49.2)",
+        "tonalRamp": [
+          "#110905",
+          "#302017",
+          "#53392B",
+          "#785441",
+          "#9E7661",
+          "#BD9D8C",
+          "#DCC5B9",
+          "#F9EBE4"
+        ],
+        "fieldText": {
+          "fg": "#FBFBF9",
+          "fg2": "#EBD9C8"
+        }
+      },
+      "meadow": {
+        "role": "secondary",
+        "displayName": "Meadow",
+        "canonical": "#9CC47E",
+        "oklch": "oklch(77.4% 0.104 132.6)",
+        "tonalRamp": [
+          "#070E03",
+          "#1B290F",
+          "#31471F",
+          "#496830",
+          "#6A8C50",
+          "#93AF80",
+          "#BED2B1",
+          "#E7F3E0"
+        ],
+        "fieldText": {
+          "fg": "#111111",
+          "fg2": "#1E3312"
+        }
+      },
+      "hill-sage": {
+        "role": "tertiary",
+        "displayName": "Hill Sage",
+        "canonical": "#B9D3C2",
+        "oklch": "oklch(84.3% 0.036 156.9)",
+        "tonalRamp": [
+          "#080C09",
+          "#1D2721",
+          "#35443B",
+          "#4F6356",
+          "#718678",
+          "#98AA9E",
+          "#C2CEC6",
+          "#E9F1EC"
+        ]
+      },
+      "valley-green": {
+        "role": "tertiary",
+        "displayName": "Valley Green",
+        "canonical": "#8AB673",
+        "oklch": "oklch(72.8% 0.104 135.4)",
+        "tonalRamp": [
+          "#060E03",
+          "#192910",
+          "#2F4821",
+          "#466932",
+          "#678D52",
+          "#91AF82",
+          "#BDD2B2",
+          "#E6F3E0"
+        ]
+      },
+      "pine": {
+        "role": "tertiary",
+        "displayName": "Pine",
+        "canonical": "#4F8253",
+        "oklch": "oklch(55.8% 0.091 146.0)",
+        "tonalRamp": [
+          "#050E05",
+          "#162A17",
+          "#29482C",
+          "#3F6A42",
+          "#5F8E62",
+          "#8CB08D",
+          "#B9D3BA",
+          "#E4F3E5"
+        ]
+      },
+      "slate-blue": {
+        "role": "tertiary",
+        "displayName": "Slate Blue",
+        "canonical": "#2F5D8A",
+        "oklch": "oklch(46.7% 0.089 249.8)",
+        "tonalRamp": [
+          "#040C15",
+          "#132538",
+          "#26425E",
+          "#396188",
+          "#5A84AF",
+          "#87A8CA",
+          "#B6CDE6",
+          "#E3F0FF"
+        ]
+      },
+      "brick": {
+        "role": "tertiary",
+        "displayName": "Brick",
+        "canonical": "#B4553A",
+        "oklch": "oklch(56.2% 0.130 36.7)",
+        "tonalRamp": [
+          "#170602",
+          "#3C170D",
+          "#662C1C",
+          "#92422C",
+          "#BC644B",
+          "#D6917D",
+          "#EFBDAF",
+          "#FFE7DE"
+        ]
+      },
+      "concrete": {
+        "role": "tertiary",
+        "displayName": "Concrete",
+        "canonical": "#E2E3DF",
+        "oklch": "oklch(91.4% 0.005 117.9)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242423",
+          "#3F403E",
+          "#5D5E5B",
+          "#80817D",
+          "#A4A5A2",
+          "#CACBC9",
+          "#EEEEED"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles in the field-colour opener; the home hero runs to 5.5rem."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section heads in the reading column and the questions head."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Figure titles, flow and cycle steps, place names, legends (1.125-1.625rem)."
+      },
+      "stat": {
+        "displayName": "Stat",
+        "purpose": "The value under a chart bar or above a range, tabular lining numerals."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The one sentence under a page title."
+      },
+      "body-reading": {
+        "displayName": "Reading Body",
+        "purpose": "Inner-page reading column, max 68ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "UI text, short paragraphs, buttons."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Keys, caveats, captions, map labels; sentence case."
+      }
+    },
+    "shadows": [
+      {
+        "name": "paper-lift",
+        "value": "0 2px 2px rgba(17, 17, 17, 0.05), 0 22px 44px -26px rgba(17, 17, 17, 0.45)",
+        "purpose": "Only the disclosure label and the letter preview: printed objects resting on paper."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-hover",
+        "value": "160ms ease",
+        "purpose": "Button fills, link arrows (3-4px slide), pin head fill."
+      },
+      {
+        "name": "ease-entrance",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The home valley layers rising 34px over 1500ms (staggered 60/200/340ms) and pins dropping 40px over 900ms from 950ms; the copied-status pop (420ms)."
+      },
+      {
+        "name": "river-shimmer",
+        "value": "14s / 19s linear infinite dash offset with 7-9s glint",
+        "purpose": "Ambient river highlight on the home valley only."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: no-preference",
+        "purpose": "Every animation and smooth scroll is gated behind it."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "1100px"
+      },
+      {
+        "name": "strip-crop",
+        "value": "900px"
+      },
+      {
+        "name": "mobile",
+        "value": "760px"
+      }
+    ],
+    "certaintyMarks": [
+      {
+        "name": "solid",
+        "meaning": "documented or estimated",
+        "css": "background: #111111"
+      },
+      {
+        "name": "hatched",
+        "meaning": "projection",
+        "css": "border: 1.5px solid #111111; background: repeating-linear-gradient(-45deg, #111111 0 2px, transparent 2px 9px)"
+      },
+      {
+        "name": "dashed",
+        "meaning": "open question, unknown, or still to be filled in",
+        "css": "border: 1.5px dashed #111111"
+      }
+    ],
+    "line": {
+      "weight": "1.5px",
+      "color": "#111111",
+      "svg": "vector-effect: non-scaling-stroke",
+      "hairline": "1px rgba(17, 17, 17, 0.35-0.4)"
+    },
+    "fields": {
+      "electricity": "ochre",
+      "water": "river",
+      "lifecycle": "soil",
+      "communities": "meadow",
+      "take-action": "sky",
+      "sources": "ink band",
+      "reading": "paper"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink-filled square action; turns river teal on hover, arrow nudges right.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Explore the evidence <svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4.5 12h15\"/><path d=\"M13.5 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;font-family:'Public Sans','Helvetica Neue',Arial,sans-serif;font-weight:650;font-size:1.0625rem;text-decoration:none;border:1.5px solid #111;border-radius:0;cursor:pointer;transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease;}.ds-btn:focus-visible{outline:3px solid #111;outline-offset:3px;}.ds-icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}.ds-btn-primary{background:#111;color:#FBFBF9;}.ds-btn-primary:hover{background:#12555A;border-color:#12555A;}.ds-btn-primary .ds-icon{transition:transform 160ms ease;}.ds-btn-primary:hover .ds-icon{transform:translateX(3px);}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined ink action; fills ink on hover.",
+      "html": "<a class=\"ds-btn ds-btn-secondary\" href=\"#\">Write to an official</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;font-family:'Public Sans','Helvetica Neue',Arial,sans-serif;font-weight:650;font-size:1.0625rem;text-decoration:none;border:1.5px solid #111;border-radius:0;cursor:pointer;transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease;}.ds-btn:focus-visible{outline:3px solid #111;outline-offset:3px;}.ds-btn-secondary{background:transparent;color:#111;}.ds-btn-secondary:hover{background:#111;color:#FBFBF9;}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "White square field with 1.5px ink border, inset ring on hover, river outline on focus; required/optional chips on the label.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-flabel\">Your town or city <span class=\"ds-req\">Required</span></span><input class=\"ds-input\" placeholder=\"e.g. Janesville\"></label><label class=\"ds-field\"><span class=\"ds-flabel\">Your connection <span class=\"ds-opt\">Optional</span></span><input class=\"ds-input\"></label>",
+      "css": ".ds-field{display:block;margin-bottom:22px;max-width:360px;font-family:'Public Sans',Arial,sans-serif;color:#111;}.ds-flabel{display:flex;align-items:baseline;gap:10px;font-weight:650;}.ds-req,.ds-opt{font-size:.75rem;font-weight:700;letter-spacing:.02em;line-height:1;padding:4px 7px 3px;border:1.5px solid #111;}.ds-req{background:#111;color:#FBFBF9;}.ds-opt{border-style:dashed;}.ds-input{display:block;width:100%;margin-top:8px;padding:11px 14px;min-height:50px;font:inherit;font-size:1rem;color:#111;background:#fff;border:1.5px solid #111;border-radius:0;transition:box-shadow 160ms ease;}.ds-input:hover{box-shadow:inset 0 0 0 1px #111;}.ds-input:focus-visible{outline:3px solid #12555A;outline-offset:2px;box-shadow:inset 0 0 0 1px #111;}.ds-input::placeholder{color:#5E5E5B;}"
+    },
+    {
+      "name": "Title Band",
+      "kind": "nav",
+      "refersTo": "title-band",
+      "description": "Black band with condensed Archivo site title and white nav; current page underlined in white.",
+      "html": "<header class=\"ds-band\"><a class=\"ds-title\" href=\"#\"><span class=\"ds-t1\">AI's Hidden Footprint</span><span class=\"ds-t2\">Data Centers &amp; the Environment</span></a><nav><a href=\"#\">Home</a><a href=\"#\" aria-current=\"page\">Electricity &amp; Emissions</a><a href=\"#\">Water &amp; Lifecycle</a><a href=\"#\">Take Action</a></nav></header>",
+      "css": ".ds-band{background:#111;color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 48px;padding:16px 40px;font-family:'Public Sans',Arial,sans-serif;}.ds-title{color:#fff;text-decoration:none;line-height:1;}.ds-t1{display:block;font-family:Archivo,'Archivo Narrow',Arial,sans-serif;font-weight:820;font-stretch:82%;font-size:1.75rem;letter-spacing:-.01em;line-height:.95;}.ds-t2{display:block;margin-top:5px;font-family:Archivo,Arial,sans-serif;font-weight:500;font-size:.9375rem;color:#D9D9D6;}.ds-band nav{display:flex;flex-wrap:wrap;gap:4px 26px;}.ds-band nav a{color:#fff;text-decoration:none;font-size:.9375rem;font-weight:500;padding:6px 0;border-bottom:2px solid transparent;}.ds-band nav a:hover{border-bottom-color:#8E8E8B;}.ds-band nav a[aria-current=page]{border-bottom-color:#fff;font-weight:650;}.ds-band a:focus-visible{outline:3px solid #fff;outline-offset:3px;}"
+    },
+    {
+      "name": "Map Pin",
+      "kind": "custom",
+      "refersTo": "pin",
+      "description": "The one pin: ink teardrop with an HTML number; inverts on dark fields; the destination variant carries a dot.",
+      "html": "<div class=\"ds-pins\"><span class=\"ds-pin\"><svg class=\"ds-pin-badge\" viewBox=\"-18 -50 36 52\" aria-hidden=\"true\"><path d=\"M0 0C-4 -10-16 -17-16 -31A16 16 0 1 1 16 -31C16 -17 4 -10 0 0Z\"/></svg><span class=\"ds-pin-n\">1</span></span><span class=\"ds-pin\"><svg class=\"ds-pin-badge\" viewBox=\"-18 -50 36 52\" aria-hidden=\"true\"><path d=\"M0 0C-4 -10-16 -17-16 -31A16 16 0 1 1 16 -31C16 -17 4 -10 0 0Z\"/></svg><span class=\"ds-pin-n\">4</span></span><span class=\"ds-dark\"><span class=\"ds-pin\"><svg class=\"ds-pin-badge\" viewBox=\"-18 -50 36 52\" aria-hidden=\"true\"><path d=\"M0 0C-4 -10-16 -17-16 -31A16 16 0 1 1 16 -31C16 -17 4 -10 0 0Z\"/></svg><span class=\"ds-pin-n\">2</span></span></span><span class=\"ds-pin ds-pin-dest\"><svg class=\"ds-pin-badge\" viewBox=\"-18 -50 36 52\" aria-hidden=\"true\"><path d=\"M0 0C-4 -10-16 -17-16 -31A16 16 0 1 1 16 -31C16 -17 4 -10 0 0Z\"/></svg><span class=\"ds-pin-n\"></span></span></div>",
+      "css": ".ds-pins{display:flex;gap:24px;align-items:flex-end;}.ds-dark{background:#12555A;padding:10px 14px;}.ds-pin{--pw:38px;position:relative;display:block;width:var(--pw);height:calc(var(--pw)*52/36);color:#FBFBF9;}.ds-pin-badge{display:block;width:100%;height:100%;overflow:visible;}.ds-pin-badge path{fill:#111;stroke:#FBFBF9;stroke-width:2;}.ds-dark .ds-pin-badge path{fill:#FBFBF9;stroke:#111;}.ds-pin-n{position:absolute;left:0;right:0;top:36.5%;transform:translateY(-50%);text-align:center;font-family:Archivo,Arial,sans-serif;font-weight:800;line-height:1;font-size:calc(var(--pw)*.46);color:#FBFBF9;}.ds-dark .ds-pin-n{color:#111;}.ds-pin-dest .ds-pin-n{left:50%;right:auto;width:calc(var(--pw)*.34);height:calc(var(--pw)*.34);border-radius:50%;background:currentColor;transform:translate(-50%,-50%);}"
+    },
+    {
+      "name": "Certainty Key",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "The three certainty marks: solid = documented or estimated, hatched = projection, dashed = open question.",
+      "html": "<div class=\"ds-key\"><span><i class=\"ds-sw ds-solid\"></i>Solid: documented or estimated</span><span><i class=\"ds-sw ds-hatch\"></i>Hatched: projection</span><span><i class=\"ds-sw ds-dash\"></i>Dashed: open question</span></div>",
+      "css": ".ds-key{display:flex;flex-wrap:wrap;gap:8px 26px;padding-top:14px;border-top:1.5px solid #111;font-family:'Public Sans',Arial,sans-serif;font-size:.875rem;font-weight:600;color:#111;}.ds-key span{display:inline-flex;align-items:center;gap:9px;}.ds-sw{display:block;width:28px;height:14px;border:1.5px solid #111;}.ds-solid{background:#111;}.ds-hatch{background:repeating-linear-gradient(-45deg,#111 0 2px,transparent 2px 9px);}.ds-dash{border-style:dashed;}"
+    },
+    {
+      "name": "Bar Chart Row",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Horizontal bars: solid for estimates, hatched for projections, value below in the stat style; no full-height zero rule.",
+      "html": "<div class=\"ds-plot\"><div class=\"ds-row\"><b class=\"ds-yr\">2024</b><div class=\"ds-bar ds-solid-bar\" style=\"width:42%\"></div><p class=\"ds-val\"><b>415 TWh</b><span>estimate</span></p></div><div class=\"ds-row\"><b class=\"ds-yr\">2030</b><div class=\"ds-bar ds-hatch-bar\" style=\"width:95%\"></div><p class=\"ds-val\"><b>about 945 TWh</b><span>projection</span></p></div></div>",
+      "css": ".ds-plot{position:relative;padding-left:68px;font-family:'Public Sans',Arial,sans-serif;color:#111;background:linear-gradient(90deg,transparent calc(68px + 25% - 1px),rgba(17,17,17,.22) 0 calc(68px + 25%),transparent 0);}.ds-row{position:relative;padding-bottom:24px;}.ds-yr{position:absolute;left:-68px;top:0;height:56px;display:flex;align-items:center;font-family:Archivo,Arial,sans-serif;font-weight:760;font-size:1.125rem;}.ds-bar{height:56px;}.ds-solid-bar{background:#111;}.ds-hatch-bar{border:1.5px solid #111;background:repeating-linear-gradient(-45deg,#111 0 2px,transparent 2px 9px);}.ds-val{margin:10px 0 0;display:flex;gap:14px;align-items:baseline;}.ds-val b{font-family:Archivo,Arial,sans-serif;font-weight:820;font-stretch:88%;font-size:2rem;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums lining-nums;}.ds-val span{font-size:1rem;color:#3D3D3B;}"
+    },
+    {
+      "name": "Questions List",
+      "kind": "custom",
+      "refersTo": "question-row",
+      "description": "Questions to ask about a proposal: hairline rows led by the dashed open-question square.",
+      "html": "<ul class=\"ds-q\"><li>Where will the facility's electricity come from?</li><li>Will the developer publicly report its water use?</li></ul>",
+      "css": ".ds-q{list-style:none;margin:0;padding:0;max-width:72ch;border-top:1.5px solid #111;font-family:'Public Sans',Arial,sans-serif;color:#111;}.ds-q li{position:relative;padding:16px 0 16px 32px;border-bottom:1px solid rgba(17,17,17,.35);font-size:1.125rem;line-height:1.5;}.ds-q li::before{content:'';position:absolute;left:0;top:calc(16px + .75em - 7px);width:12px;height:12px;border:1.5px dashed #111;}"
+    },
+    {
+      "name": "Next-Stop Band",
+      "kind": "custom",
+      "refersTo": "next-band",
+      "description": "Closer in the next stop's field: its pin and an underlined Archivo link with a sliding arrow.",
+      "html": "<div class=\"ds-next-band\"><a class=\"ds-next\" href=\"#\"><span class=\"ds-pin\"><svg class=\"ds-pin-badge\" viewBox=\"-18 -50 36 52\" aria-hidden=\"true\"><path d=\"M0 0C-4 -10-16 -17-16 -31A16 16 0 1 1 16 -31C16 -17 4 -10 0 0Z\"/></svg><span class=\"ds-pin-n\">2</span></span><span class=\"ds-next-t\">Next stop: Water &amp; equipment lifecycle</span><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4.5 12h15\"/><path d=\"M13.5 6l6 6-6 6\"/></svg></a></div>",
+      "css": ".ds-icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}.ds-next-band{background:#12555A;color:#FBFBF9;padding:44px 40px 56px;}.ds-next{display:inline-flex;align-items:flex-end;gap:18px;color:#FBFBF9;text-decoration:none;}.ds-next-t{font-family:Archivo,Arial,sans-serif;font-weight:820;font-stretch:86%;font-size:2.25rem;line-height:1;letter-spacing:-.01em;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.16em;}.ds-next:hover .ds-next-t{text-decoration-thickness:3px;}.ds-next .ds-icon{width:30px;height:30px;margin-bottom:2px;transition:transform 160ms ease;}.ds-next:hover .ds-icon{transform:translateX(4px);}.ds-next:focus-visible{outline:3px solid #FBFBF9;outline-offset:6px;}.ds-pin{--pw:38px;position:relative;display:block;width:var(--pw);height:calc(var(--pw)*52/36);}.ds-pin-badge{display:block;width:100%;height:100%;overflow:visible;}.ds-pin-badge path{fill:#FBFBF9;stroke:#111;stroke-width:2;}.ds-pin-n{position:absolute;left:0;right:0;top:36.5%;transform:translateY(-50%);text-align:center;font-family:Archivo,Arial,sans-serif;font-weight:800;line-height:1;font-size:calc(var(--pw)*.46);color:#111;}"
+    },
+    {
+      "name": "Disclosure Label",
+      "kind": "card",
+      "refersTo": "disclosure-label",
+      "description": "Nutrition-label quotation with heavy rules, dotted leaders and empty answers; one of two objects with the Paper Lift shadow.",
+      "html": "<div class=\"ds-label\"><div class=\"ds-lh\"><p class=\"ds-lt\">Data Center Disclosure</p><p class=\"ds-ln\">What residents are often not told</p></div><dl><div class=\"ds-lr\"><dt>Electricity use</dt><dd><i class=\"ds-lead\"></i><span>not disclosed</span></dd></div><div class=\"ds-lr\"><dt>Water use</dt><dd><i class=\"ds-lead\"></i><span>not disclosed</span></dd></div></dl></div>",
+      "css": ".ds-label{max-width:460px;border:3px solid #111;background:#fff;padding:0 22px 6px;box-shadow:0 2px 2px rgba(17,17,17,.05),0 22px 44px -26px rgba(17,17,17,.45);font-family:'Public Sans',Arial,sans-serif;color:#111;}.ds-lh{margin:0 -22px;padding:20px 22px 14px;border-bottom:10px solid #111;}.ds-lt{margin:0;font-family:Archivo,Arial,sans-serif;font-weight:900;font-stretch:80%;font-size:2.25rem;line-height:.94;letter-spacing:-.025em;}.ds-ln{margin:10px 0 0;font-size:.875rem;font-weight:600;}.ds-label dl{margin:0;}.ds-lr{display:flex;align-items:baseline;gap:12px;padding:13px 0;border-bottom:1px solid #111;}.ds-lr:last-child{border-bottom:0;}.ds-lr dt{font-weight:650;}.ds-lr dd{flex:1;display:flex;align-items:baseline;gap:10px;margin:0;}.ds-lead{flex:1;border-bottom:2.5px dotted #111;}.ds-lr span{font-style:italic;font-size:.9375rem;color:#3D3D3B;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Field Guide in Colour",
+    "overview": "**Creative North Star: \"Field Guide in Colour\"**\n\nThe site is a printed public field guide you walk through. One flat-colour illustrated valley holds the power plant, the river, the data center and the town, and every page is a stop in that valley, marked by a numbered black map pin. Each topic owns a full-width colour field (electricity ochre, water river-teal, lifecycle soil, communities meadow), and fields meet along wavy hill-contour edges traced with the world's 1.5px ink line. A black title band and black footer frame the walk.\n\nDensity is low on purpose. Each stop carries one graphic, a short explanation and its caveat; the inner pages then settle into one calm paper reading column. Information hierarchy is carried by heavy, slightly condensed Archivo against plain Public Sans, and by the ink line, not by boxes or cards.\n\nThe world's single most important device is the certainty mark. Every number on the site is drawn as solid (documented or estimated), hatched (projection) or dashed (open question), and the same three marks recur in charts, keys, callouts, list bullets and chips. The site refuses both the default green-NGO explainer (leaf icons, card grids) and the alarmist activist poster.",
+    "keyCharacteristics": [
+      "Flat colour fields joined by wavy contour edges, framed by a black title band and footer.",
+      "One 1.5px ink line for illustration, rules, borders and chart outlines, held at every crop and zoom.",
+      "Square corners everywhere; circles only for flow nodes and the pin head.",
+      "Numbered black map pins as the wayfinding system.",
+      "Solid / hatched / dashed certainty marks on every quantity.",
+      "One orchestrated motion moment (the home valley rising and pins dropping), all of it gated by reduced-motion."
+    ],
+    "rules": [
+      {
+        "name": "The One Field Per Stop Rule",
+        "body": "A topic owns exactly one field colour, and it is used for that stop's opener on its own page, its section on Home, and the next-stop band that leads to it. Never reassign a field to another topic.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flip Rule",
+        "body": "River and soil are dark fields (`f-dark`): text, pins and selection invert to paper-on-colour. Ochre, meadow, sky and paper keep ink text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Archivo is for headings, numbers, pins and the title band only; everything a visitor reads in sentences is Public Sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Numbers Stand Up Rule",
+        "body": "Every displayed quantity uses tabular lining numerals (`.num`, `font-variant-numeric: tabular-nums lining-nums`).",
+        "section": "typography"
+      },
+      {
+        "name": "The One Column Rule",
+        "body": "After the opener, inner pages read in one column. Figures may widen to 880px; prose never exceeds about 75ch.",
+        "section": "layout"
+      },
+      {
+        "name": "The Printed Object Rule",
+        "body": "A shadow means \"this is a document you could hold\". Panels, callouts, buttons and inputs stay flat.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Certainty Mark Rule",
+        "body": "Solid means documented or estimated. Hatched (−45°, 2px ink stripes every 9px, inside a 1.5px ink outline) means projection. Dashed (1.5px ink dash) means open question, not yet known, or still to be filled in. Every quantity carries one of these, every chart has a key that names the ones it uses, and no mark is used decoratively. The same dashed square leads each question in the questions list, rings the key step in the water flow, outlines the \"Limits\" box, the empty disclosure answer boxes, the \"optional\" chip and the \"link to be verified\" chip.",
+        "section": "shapes"
+      },
+      {
+        "name": "The One Line Rule",
+        "body": "The world draws with a single 1.5px ink stroke; in scaled SVG it is held with `vector-effect: non-scaling-stroke`.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do mark every quantity solid, hatched or dashed, and put a key under every chart naming the marks it uses.",
+      "Do give each inner stop page its field-colour opener with the cropped valley strip and its pin, then one paper reading column of about 65–75ch.",
+      "Do end each stop page with the questions list and the next-stop band in the next topic's field.",
+      "Do draw illustration, rules and outlines with the one 1.5px ink line, and keep it from scaling in SVG.",
+      "Do use the single pin component (ink teardrop, HTML number) for every pin, and the dot variant for the destination.",
+      "Do flip text, pins and selection to paper on the river and soil fields.",
+      "Do gate all motion behind `prefers-reduced-motion: no-preference`, with 160ms ease for hover and cubic-bezier(0.16, 1, 0.3, 1) for entrances."
+    ],
+    "donts": [
+      "Don't use hatching or dashing as decoration; they are claims about certainty.",
+      "Don't draw a full-height zero rule on a bar chart.",
+      "Don't round corners on buttons, inputs, callouts or cards; circles are only for nodes and the pin head.",
+      "Don't add shadows to anything but the printed objects (the disclosure label and the letter).",
+      "Don't use leaf icons, card grids, or the green-NGO explainer look, and don't use alarm red, countdowns or poster type.",
+      "Don't reassign a field colour to a different topic, or use the illustration colours (slate blue, brick, pine) as page backgrounds.",
+      "Don't set text in uppercase or add small labels above headings."
+    ]
+  }
+}

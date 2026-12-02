@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-12-02T20:32:23.108Z",
         "reason": "Claude: remaining side border in style.css is the vertical line of the .timeline list (dots sit on it), a literal timeline, not a card accent; .callout side-tab was fixed"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "mockups/*"
+        ],
+        "createdAt": "2026-12-02T23:04:13.132Z",
+        "reason": "Claude: mockups/ are the spent direction-round exploration files (A–E), each deliberately in its own font; not shipped and excluded from deploy"
       }
     ]
   }

@@ -4,81 +4,338 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Water &amp; Lifecycle — AI's Hidden Footprint</title>
-  <meta name="description" content="Water used to cool data centers, and the environmental costs of making and disposing of computing equipment.">
+  <meta name="description" content="Water used to cool data centers, what a proposal should disclose about it, and the environmental costs of making and disposing of computing equipment.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Public+Sans:ital,wght@0,400..800;1,400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="inner">
-      <a class="site-title" href="index.html">AI's Hidden Footprint: Data Centers &amp; the Environment</a>
-      <nav class="site-nav" aria-label="Main">
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="electricity.html">Electricity &amp; Emissions</a></li>
-          <li><a href="water-lifecycle.html" aria-current="page">Water &amp; Lifecycle</a></li>
-          <li><a href="communities.html">Communities</a></li>
-          <li><a href="take-action.html">Take Action</a></li>
-          <li><a href="sources.html">Sources</a></li>
-        </ul>
+<body class="p-water">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2.75 5.5 13.25h6l-1 8 8-10.5h-6z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c3.6 4.3 6 7.7 6 10.8a6 6 0 0 1-12 0C6 10.7 8.4 7.3 12 3z"/><path d="M9.2 14.2a2.9 2.9 0 0 0 2.4 2.6"/></symbol>
+  <symbol id="i-cycle" viewBox="0 0 24 24"><path d="M19.6 13.4a7.8 7.8 0 0 1-13.1 4.1"/><path d="M4.4 10.6a7.8 7.8 0 0 1 13.1-4.1"/><path d="M17.8 3.3v3.4h-3.4"/><path d="M6.2 20.7v-3.4h3.4"/><rect x="9.5" y="9.5" width="5" height="5" rx=".6"/></symbol>
+  <symbol id="i-community" viewBox="0 0 24 24"><path d="M2.5 20.5h19"/><path d="M3.5 20.5v-8l4.5-4 4.5 4v8"/><path d="M12.5 20.5v-5.5l4-3.5 4 3.5v5.5"/><path d="M6.5 20.5v-4h3v4"/><path d="M15.3 20.5v-2.8h2.4v2.8"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3.5 10v4h3l8 4.5v-13l-8 4.5z"/><path d="M6.5 14l1.6 5.5h2.6l-1.4-4.6"/><path d="M18 9.5a3.4 3.4 0 0 1 0 5"/><path d="M20.3 7.2a6.6 6.6 0 0 1 0 9.6"/></symbol>
+  <symbol id="i-sources" viewBox="0 0 24 24"><path d="M12 6.6C10 5.1 7 4.6 3.5 5v13.3c3.5-.4 6.5.1 8.5 1.6 2-1.5 5-2 8.5-1.6V5C17 4.6 14 5.1 12 6.6z"/><path d="M12 6.6v13.3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15"/><path d="M13.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.75"/><path d="M12 11v5.5"/><path d="M12 7.6v.05"/></symbol>
+  <symbol id="i-review" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/><path d="M8 12.5c.6-1.6 1.4-1.6 2-.8s1.4.8 2-.8"/></symbol>
+  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M2.5 20.5h19"/><path d="M3.5 20.5V11l5 3v-3l5 3v-3l5 3V4h2.5v16.5"/><path d="M7 17.5h2"/><path d="M12 17.5h2"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="11" height="17" rx=".8"/><path d="M4.5 9.2h11M4.5 14.8h11"/><path d="M7 6.4h.01M7 12h.01M7 17.6h.01"/><path d="M19.5 3.5 17 8h2.6l-1.1 4"/><path d="M19.6 15.2c1.1 1.4 1.8 2.4 1.8 3.3a1.8 1.8 0 0 1-3.6 0c0-.9.7-1.9 1.8-3.3z"/></symbol>
+  <symbol id="i-ewaste" viewBox="0 0 24 24"><path d="M4.5 7h15"/><path d="M9.5 7V4.5h5V7"/><path d="M6 7l1.2 13.5h9.6L18 7"/><rect x="10" y="11" width="4" height="4" rx=".5"/><path d="M11 11V9.8M13 11V9.8M11 15v1.2M13 15v1.2"/></symbol>
+  <symbol id="i-swipe" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/></symbol>
+  <symbol id="g-turbine" viewBox="0 0 16 22"><path d="M1 21V9.5h14V21Z"/><path d="M9.5 9.5V2.5h3.5v7Z"/></symbol>
+  <symbol id="i-river" viewBox="0 0 24 24"><path d="M3 8.5c1.5-1.2 3-1.2 4.5 0s3 1.2 4.5 0 3-1.2 4.5 0 3 1.2 4.5 0"/><path d="M3 13c1.5-1.2 3-1.2 4.5 0s3 1.2 4.5 0 3-1.2 4.5 0 3 1.2 4.5 0"/><path d="M3 17.5c1.5-1.2 3-1.2 4.5 0s3 1.2 4.5 0 3-1.2 4.5 0 3 1.2 4.5 0"/></symbol>
+  <symbol id="i-intake" viewBox="0 0 24 24"><path d="M3.5 10.5 9 6l5.5 4.5"/><path d="M5 9.5v6.5h8V9.5"/><path d="M13 12.5h5V4.5"/><path d="M9 16v2.5"/><path d="M2.5 20.5c1.6-1 3.2-1 4.8 0s3.2 1 4.8 0 3.2-1 4.8 0 2.4.8 3.6 0"/></symbol>
+  <symbol id="i-fan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.3"/><path d="M12 10.7c-.4-2.4.4-4.6 2.5-5 1.6-.3 2.4 1.4 1.3 2.8L13 11"/><path d="M12 10.7c-.4-2.4.4-4.6 2.5-5 1.6-.3 2.4 1.4 1.3 2.8L13 11" transform="rotate(120 12 12)"/><path d="M12 10.7c-.4-2.4.4-4.6 2.5-5 1.6-.3 2.4 1.4 1.3 2.8L13 11" transform="rotate(240 12 12)"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M12 17l3.6-4.6"/><path d="M3.5 20h17"/><path d="M6.4 11.4l1.1 1M12 9v1.5M17.6 11.4l-1.1 1"/></symbol>
+  <symbol id="i-shortage" viewBox="0 0 24 24"><path d="M4 6v14h16V6"/><path d="M4 16c2.7-1 5.3 1 8 0s5.3-1 8 0"/><path d="M12 3.5v7.5"/><path d="M9.5 8.5 12 11l2.5-2.5"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="index.html"><span class="t1">AI's Hidden Footprint<span class="vh">:</span></span> <span class="t2">Data Centers &amp; the Environment</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="electricity.html">Electricity &amp; Emissions</a></li>
+        <li><a href="water-lifecycle.html" aria-current="page">Water &amp; Lifecycle</a></li>
+        <li><a href="communities.html">Communities</a></li>
+        <li><a href="take-action.html">Take Action</a></li>
+        <li><a href="sources.html">Sources</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- opener: stop 2 on the river field -->
+  <section class="field f-water f-dark opener" aria-labelledby="page-title">
+    <div class="wrap op-text">
+      <div class="stop-head">
+        <span class="pin-wrap" aria-hidden="true"><svg class="pin-badge" viewBox="-18 -50 36 52" aria-hidden="true" focusable="false"><path d="M0 0C-4 -10-16 -17-16 -31A16 16 0 1 1 16 -31C16 -17 4 -10 0 0Z"/></svg><span class="pin-n">2</span></span>
+        <h1 id="page-title">Water &amp; equipment lifecycle</h1>
+      </div>
+      <p class="op-lede">A data center’s footprint goes beyond electricity. Cooling can draw on local water, and the equipment inside has environmental costs before it is switched on and after it is thrown away.</p>
+      <nav class="wl-jump" aria-label="On this page">
+        <a href="#water"><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg>Water for cooling</a>
+        <a href="#lifecycle"><svg class="icon" aria-hidden="true"><use href="#i-cycle"/></svg>The equipment lifecycle</a>
       </nav>
     </div>
-  </header>
+    <figure class="op-scene" style="--vx:130;--vy:400;--vw:1152;--vh:412;--keep:310;--m-w:806px;--m-x:-357px;--m-h:270px">
+      <div class="op-crop">
+        <div class="op-stage">
+<svg class="op-svg" viewBox="130 400 1152 412" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A section of the illustrated valley. A river runs past a small pump house, the intake, which pipes water up to a long, low data center with cooling units on its roof. A water tower and the first house of the town stand beside the campus. Pin 2 marks the river intake.">
+  <defs>
+    <g id="rotor">
+      <path d="M0 0C3 -8 4 -30 1 -50L-1 -50C-3 -32 -3 -10 0 0Z"/>
+      <path d="M0 0C3 -8 4 -30 1 -50L-1 -50C-3 -32 -3 -10 0 0Z" transform="rotate(120)"/>
+      <path d="M0 0C3 -8 4 -30 1 -50L-1 -50C-3 -32 -3 -10 0 0Z" transform="rotate(240)"/>
+      <circle r="3.2"/>
+    </g>
+    <pattern id="louver" patternUnits="userSpaceOnUse" width="7" height="10">
+      <rect width="7" height="10" fill="#E2E3DF"/>
+      <rect width="1" height="10" fill="#111111" opacity=".55"/>
+    </pattern>
+    <g id="pylon" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M-15 0-3.5-118M15 0 3.5-118"/>
+      <path d="M-3.5-118 0-128 3.5-118"/>
+      <path d="M-24-108H24M-19-88H19"/>
+      <path d="M-12.6-18 9.5-40-8.2-60 6-80-4.5-100M12.6-18-9.5-40 8.2-60-6-80 4.5-100"/>
+      <path d="M-14.6-6H14.6"/>
+      <path d="M-24-108v7M24-108v7M-19-88v7M19-88v7"/>
+    </g>
+  </defs>
+  <!-- far hills -->
+  <g>
+    <path d="M-20 526C10 523 86.7 508.3 160 508C233.3 507.7 346.7 520.3 420 524C493.3 527.7 540 534 600 530C660 526 720 510 780 500C840 490 903.3 479.7 960 470C1016.7 460.3 1063.3 450.3 1120 442C1176.7 433.7 1243.3 424.7 1300 420C1356.7 415.3 1433.3 415 1460 414V900H-20Z" fill="#B9D3C2"/><path d="M-20 526C10 523 86.7 508.3 160 508C233.3 507.7 346.7 520.3 420 524C493.3 527.7 540 534 600 530C660 526 720 510 780 500C840 490 903.3 479.7 960 470C1016.7 460.3 1063.3 450.3 1120 442C1176.7 433.7 1243.3 424.7 1300 420C1356.7 415.3 1433.3 415 1460 414" fill="none" stroke="#111111" stroke-width="1.5"/>
+    <g fill="#93B79F"><path d="M520 518.3L524.8 534.3H515.2Z"/><path d="M533 512.8L539.6 534.8H526.4Z"/><path d="M546 507.2L554.4 535.2H537.6Z"/><path d="M559 516.6L564.7 535.6H553.3Z"/><path d="M572 511.1L579.5 536.1H564.5Z"/><path d="M585 520.5L589.8 536.5H580.2Z"/><path d="M598 514.9L604.6 536.9H591.4Z"/><path d="M611 507.2L619.4 535.2H602.6Z"/><path d="M624 514L629.7 533H618.3Z"/><path d="M637 505.8L644.5 530.8H629.5Z"/><path d="M650 512.7L654.8 528.7H645.2Z"/><path d="M663 504.5L669.6 526.5H656.4Z"/><path d="M676 496.3L684.4 524.3H667.6Z"/><path d="M689 503.2L694.7 522.2H683.3Z"/><path d="M702 495L709.5 520H694.5Z"/><path d="M715 501.8L719.8 517.8H710.2Z"/><path d="M728 493.7L734.6 515.7H721.4Z"/><path d="M741 485.5L749.4 513.5H732.6Z"/><path d="M754 492.3L759.7 511.3H748.3Z"/><path d="M767 484.2L774.5 509.2H759.5Z"/><path d="M780 491L784.8 507H775.2Z"/><path d="M793 482.8L799.6 504.8H786.4Z"/><path d="M806 474.7L814.4 502.7H797.6Z"/><path d="M819 481.5L824.7 500.5H813.3Z"/><path d="M832 473.3L839.5 498.3H824.5Z"/><path d="M845 480.2L849.8 496.2H840.2Z"/><path d="M858 472L864.6 494H851.4Z"/><path d="M871 463.8L879.4 491.8H862.6Z"/><path d="M884 470.7L889.7 489.7H878.3Z"/><path d="M897 462.5L904.5 487.5H889.5Z"/><path d="M910 469.3L914.8 485.3H905.2Z"/><path d="M923 461.2L929.6 483.2H916.4Z"/><path d="M936 453L944.4 481H927.6Z"/><path d="M949 459.8L954.7 478.8H943.3Z"/><path d="M962 451.6L969.5 476.6H954.5Z"/><path d="M975 458.4L979.8 474.4H970.2Z"/><path d="M988 450.1L994.6 472.1H981.4Z"/><path d="M1001 441.8L1009.4 469.8H992.6Z"/></g>
+    <path d="M-20 526C10 523 86.7 508.3 160 508C233.3 507.7 346.7 520.3 420 524C493.3 527.7 540 534 600 530C660 526 720 510 780 500C840 490 903.3 479.7 960 470C1016.7 460.3 1063.3 450.3 1120 442C1176.7 433.7 1243.3 424.7 1300 420C1356.7 415.3 1433.3 415 1460 414" fill="none" stroke="#111" stroke-width="1.5"/>
+  </g>
+  <!-- middle valley -->
+  <g>
+    <path d="M-20 598C3.3 595.3 56.7 584 120 582C183.3 580 286.7 582.7 360 586C433.3 589.3 503.3 599.7 560 602C616.7 604.3 650 601.7 700 600C750 598.3 803.3 597.7 860 592C916.7 586.3 983.3 573.7 1040 566C1096.7 558.3 1156.7 551.7 1200 546C1243.3 540.3 1256.7 533.7 1300 532C1343.3 530.3 1433.3 535.3 1460 536V900H-20Z" fill="#8AB673"/><path d="M-20 598C3.3 595.3 56.7 584 120 582C183.3 580 286.7 582.7 360 586C433.3 589.3 503.3 599.7 560 602C616.7 604.3 650 601.7 700 600C750 598.3 803.3 597.7 860 592C916.7 586.3 983.3 573.7 1040 566C1096.7 558.3 1156.7 551.7 1200 546C1243.3 540.3 1256.7 533.7 1300 532C1343.3 530.3 1433.3 535.3 1460 536" fill="none" stroke="#111111" stroke-width="1.5"/>
+    <g stroke="#111" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M640 676v-16.8" fill="none"/><circle cx="640" cy="654" r="13" fill="#5E8F55"/>
+      <path d="M1112 616v-18" fill="none"/><circle cx="1112" cy="592" r="15" fill="#5E8F55"/>
+      <path d="M1272 620v-16.8" fill="none"/><circle cx="1272" cy="598" r="13" fill="#4F8253"/>
+      <path d="M1418 624v-18.6" fill="none"/><circle cx="1418" cy="599" r="16" fill="#5E8F55"/>
+      <path d="M1036 664v-15.2" fill="none"/><circle cx="1036" cy="644" r="12" fill="#4F8253"/>
+    </g>
 
-  <main id="main">
-    <h1>Water &amp; equipment lifecycle</h1>
-    <p class="lede">A data center's footprint goes beyond electricity. Cooling can draw on local water, and the equipment inside has environmental costs before it is switched on and after it is thrown away.</p>
+    <!-- data center campus -->
+    <g stroke="#111" stroke-width="1.5" stroke-linejoin="round">
+      <g fill="#FBFBF9"><rect x="732" y="582" width="22" height="14"/><rect x="762" y="582" width="22" height="14"/><rect x="792" y="582" width="22" height="14"/><rect x="822" y="582" width="22" height="14"/><rect x="852" y="582" width="22" height="14"/><rect x="882" y="582" width="22" height="14"/><rect x="912" y="582" width="22" height="14"/><rect x="942" y="582" width="22" height="14"/></g><g fill="#2F5D8A"><ellipse cx="743" cy="582" rx="7.9" ry="2.2"/><ellipse cx="773" cy="582" rx="7.9" ry="2.2"/><ellipse cx="803" cy="582" rx="7.9" ry="2.2"/><ellipse cx="833" cy="582" rx="7.9" ry="2.2"/><ellipse cx="863" cy="582" rx="7.9" ry="2.2"/><ellipse cx="893" cy="582" rx="7.9" ry="2.2"/><ellipse cx="923" cy="582" rx="7.9" ry="2.2"/><ellipse cx="953" cy="582" rx="7.9" ry="2.2"/></g>
+      <rect x="720" y="596" width="270" height="54" fill="#E2E3DF"/>
+      <path d="M720 603H990" fill="none"/>
+      <rect x="732" y="612" width="76" height="24" fill="url(#louver)"/>
+      <rect x="820" y="612" width="76" height="24" fill="url(#louver)"/>
+      <rect x="908" y="612" width="40" height="24" fill="url(#louver)"/>
+      <rect x="958" y="620" width="24" height="30" fill="#FBFBF9"/>
+      <path d="M958 628h24M958 636h24M958 644h24" stroke-width="1" fill="none"/>
+      <rect x="990" y="614" width="36" height="36" fill="#E2E3DF"/>
+      <rect x="998" y="624" width="9" height="9" fill="#2F5D8A"/>
+      <rect x="1011" y="624" width="9" height="9" fill="#2F5D8A"/>
+    </g>
 
-    <h2>Water for cooling</h2>
-    <p>The hardware used for generative AI runs hot and has to be cooled. That cooling can <strong>strain municipal water supplies</strong> and affect the surrounding environment (<a href="sources.html#zewe-2025">Zewe, 2025</a>).</p>
-    <p>How much pressure a facility puts on water depends on two things:</p>
-    <ul>
-      <li>the facility's <strong>cooling system</strong>, and</li>
-      <li>how much <strong>water is available locally</strong>.</li>
-    </ul>
-    <p>Saying "data centers use water" doesn't tell you the likely impact of a particular project. A credible assessment should name the <strong>water source</strong>, the <strong>expected consumption</strong>, and <strong>how demand would be managed during shortages</strong>. When that information is public, residents can judge whether a proposed facility fits the resources their community shares.</p>
+    <!-- water tower -->
+    <g stroke="#111" stroke-width="1.5" stroke-linejoin="round" fill="none">
+      <path d="M1066 648 1072 570M1094 648 1088 570M1080 648V570"/>
+      <path d="M1068.6 624H1091.4M1070.6 600H1089.4"/>
+      <path d="M1068.6 624 1089.4 600M1091.4 624 1070.6 600"/>
+      <path d="M1058 540H1102V566Q1080 576 1058 566Z" fill="#2A8C8C"/>
+      <path d="M1056 540 1080 524 1104 540Z" fill="#2A8C8C"/>
+      <path d="M1080 524v-6"/>
+    </g>
 
-    <h2>Before and after: the equipment lifecycle</h2>
-    <p>Environmental impacts also happen before and after a data center runs. Making computing equipment requires <strong>raw materials and energy</strong>. Replacing old hardware produces <strong>electronic waste</strong>. The United Nations Environment Programme lists <strong>mineral consumption, emissions, and electronic waste</strong> among the impacts that need to be assessed across AI's full lifecycle (<a href="sources.html#unep-2024">UNEP, 2024</a>).</p>
+    <!-- town -->
+    <g stroke="#111" stroke-width="1.5" stroke-linejoin="round">
+      <rect x="1124" y="590" width="38" height="30" fill="#FBFBF9"/>
+      <path d="M1120 590 1143 570 1166 590Z" fill="#B4553A"/>
+      <rect x="1137" y="604" width="10" height="16" fill="#2F5D8A"/>
+      <rect x="1151" y="598" width="7" height="7" fill="#FBFBF9"/>
+      <rect x="1174" y="584" width="40" height="36" fill="#FBFBF9"/>
+      <path d="M1170 584 1194 562 1218 584Z" fill="#B4553A"/>
+      <rect x="1180" y="592" width="8" height="8" fill="#FBFBF9"/>
+      <rect x="1199" y="592" width="8" height="8" fill="#FBFBF9"/>
+      <rect x="1188" y="604" width="10" height="16" fill="#2F5D8A"/>
+      <rect x="1226" y="598" width="36" height="24" fill="#FBFBF9"/>
+      <path d="M1222 598 1244 580 1266 598Z" fill="#B4553A"/>
+      <rect x="1248" y="608" width="8" height="14" fill="#2F5D8A"/>
+      <rect x="1290" y="578" width="96" height="44" fill="#FBFBF9"/>
+      <path d="M1284 578 1338 556 1392 578Z" fill="#B4553A"/>
+      <path d="M1284 578H1392M1304 582v36M1320 582v36M1356 582v36M1372 582v36" fill="none"/>
+      <rect x="1332" y="598" width="12" height="20" fill="#2F5D8A"/>
+      <path d="M1288 618H1388M1284 622H1392" fill="none"/>
+      <rect x="1330" y="540" width="16" height="16" fill="#FBFBF9"/>
+      <path d="M1328 540Q1338 526 1348 540Z" fill="#B4553A"/>
+      <path d="M1338 530V510" fill="none"/>
+      <path d="M1338 511H1354L1350 516.5 1354 522H1338Z" fill="#B4553A"/>
+    </g>
 
-    <figure class="figure">
-      <span class="fig-title">Where environmental impacts occur across a data center's equipment lifecycle</span>
-      <ol class="lifecycle">
-        <li><strong>1. Manufacturing</strong><span>Raw materials and minerals</span><span>Energy and emissions</span></li>
-        <li><strong>2. Operation</strong><span>Electricity</span><span>Water for cooling</span></li>
-        <li><strong>3. Disposal</strong><span>Hardware replaced</span><span>Electronic waste</span></li>
-      </ol>
-      <figcaption>Based on the lifecycle impacts identified by <a href="sources.html#unep-2024">UNEP (2024)</a>. An assessment that looks only at stage 2 can miss the burdens of stages 1 and 3.</figcaption>
+    <!-- river -->
+    <path d="M-20 717C6.7 718.3 81.7 728.2 140 725C198.3 721.8 266.7 706.5 330 698C393.3 689.5 458.3 676.7 520 674C581.7 671.3 640 676.7 700 682C760 687.3 816.7 703.8 880 706C943.3 708.2 1016.7 699.3 1080 695C1143.3 690.7 1196.7 681 1260 680C1323.3 679 1426.7 687.5 1460 689L1460 723C1426.7 721.8 1323.3 714.3 1260 716C1196.7 717.7 1143.3 728 1080 733C1016.7 738 943.3 748.5 880 746C816.7 743.5 760 724.7 700 718C640 711.3 581.7 704.7 520 706C458.3 707.3 393.3 719.2 330 726C266.7 732.8 198.3 745.5 140 747C81.7 748.5 6.7 737 -20 735Z" fill="#2A8C8C" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+    <path class="shimmer s1" d="M-20 723.8C6.7 725.3 81.7 735.8 140 733.2C198.3 730.7 266.7 716.4 330 708.5C393.3 700.6 458.3 688.2 520 686C581.7 683.8 640 689.7 700 695.5C760 701.3 816.7 718.7 880 721C943.3 723.3 1016.7 713.8 1080 709.2C1143.3 704.7 1196.7 694.8 1260 693.5C1323.3 692.2 1426.7 700.4 1460 701.8" fill="none" stroke="#DDF1EC" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="12 54"/>
+    <path class="shimmer s2" d="M-20 729.6C6.7 731.4 81.7 742.4 140 740.4C198.3 738.4 266.7 724.9 330 717.6C393.3 710.3 458.3 698.1 520 696.4C581.7 694.7 640 700.9 700 707.2C760 713.5 816.7 731.6 880 734C943.3 736.4 1016.7 726.4 1080 721.6C1143.3 716.8 1196.7 706.7 1260 705.2C1323.3 703.7 1426.7 711.5 1460 712.8" fill="none" stroke="#DDF1EC" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="22 70" stroke-dashoffset="30"/>
+
+    <!-- intake -->
+    <g stroke="#111" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M786 674H800V650" fill="none" stroke-width="5"/>
+      <path d="M786 674H800V650" fill="none" stroke="#7FC4BC" stroke-width="2"/>
+      <rect x="758" y="666" width="28" height="18" fill="#E2E3DF"/>
+      <path d="M755 667 772 656 789 667Z" fill="#2F5D8A"/>
+      <path d="M766 684v18" fill="none" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- near bank and the page's own field -->
+  <g>
+    <path d="M-20 755C6.7 756.3 81.7 763.8 140 763C198.3 762.2 266.7 753.8 330 750C393.3 746.2 458.3 741.3 520 740C581.7 738.7 640 738.3 700 742C760 745.7 816.7 760.2 880 762C943.3 763.8 1016.7 756 1080 753C1143.3 750 1196.7 745 1260 744C1323.3 743 1426.7 746.5 1460 747V900H-20Z" fill="#9CC47E"/><path d="M-20 755C6.7 756.3 81.7 763.8 140 763C198.3 762.2 266.7 753.8 330 750C393.3 746.2 458.3 741.3 520 740C581.7 738.7 640 738.3 700 742C760 745.7 816.7 760.2 880 762C943.3 763.8 1016.7 756 1080 753C1143.3 750 1196.7 745 1260 744C1323.3 743 1426.7 746.5 1460 747" fill="none" stroke="#111111" stroke-width="1.5"/>
+    <g stroke="#111" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M1404 772v-25.2" fill="none"/><circle cx="1404" cy="738" r="22" fill="#4F8253"/>
+      <path d="M584 760v-15.2" fill="none"/><circle cx="584" cy="740" r="12" fill="#5E8F55"/>
+    </g>
+    <path d="M-20 790C16.7 789 120 783 200 784C280 785 366.7 795.7 460 796C553.3 796.3 663.3 785.7 760 786C856.7 786.3 950 798.7 1040 798C1130 797.3 1230 783.3 1300 782C1370 780.7 1433.3 788.7 1460 790V900H-20Z" fill="#12555A"/><path d="M-20 790C16.7 789 120 783 200 784C280 785 366.7 795.7 460 796C553.3 796.3 663.3 785.7 760 786C856.7 786.3 950 798.7 1040 798C1130 797.3 1230 783.3 1300 782C1370 780.7 1433.3 788.7 1460 790" fill="none" stroke="#111111" stroke-width="1.5"/>
+    <path d="M-20 803C16.7 802 120 796 200 797C280 798 366.7 808.7 460 809C553.3 809.3 663.3 798.7 760 799C856.7 799.3 950 811.7 1040 811C1130 810.3 1230 796.3 1300 795C1370 793.7 1433.3 801.7 1460 803" fill="none" stroke="#2C6E72" stroke-width="1.5"/>
+    <path d="M-20 816C16.7 815 120 809 200 810C280 811 366.7 821.7 460 822C553.3 822.3 663.3 811.7 760 812C856.7 812.3 950 824.7 1040 824C1130 823.3 1230 809.3 1300 808C1370 806.7 1433.3 814.7 1460 816" fill="none" stroke="#2C6E72" stroke-width="1.5"/>
+    <g stroke="#111" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M56 800v-29.6" fill="none"/><circle cx="56" cy="760" r="26" fill="#3E6F47"/>
+    </g>
+  </g>
+</svg>
+          <div class="op-lbls" aria-hidden="true">
+            <span class="op-lbl" style="--x:748;--y:662;--ax:100%">Intake</span>
+            <span class="op-lbl" style="--x:872;--y:664">Data center</span>
+            <span class="op-lbl" style="--x:1080;--y:662">Water tower</span>
+            <span class="op-lbl" style="--x:1000;--y:720">River</span>
+            <span class="pin-wrap" style="--x:772;--y:656" aria-hidden="true"><svg class="pin-badge" viewBox="-18 -50 36 52" aria-hidden="true" focusable="false"><path d="M0 0C-4 -10-16 -17-16 -31A16 16 0 1 1 16 -31C16 -17 4 -10 0 0Z"/></svg><span class="pin-n">2</span></span>
+          </div>
+        </div>
+      </div>
     </figure>
+  </section>
 
-    <p>This wider view matters. An assessment limited to electricity use at the facility can overlook the burdens of manufacturing and disposing of equipment.</p>
+  <!-- part 1: water -->
+  <section class="field f-paper wl-body" id="water" aria-label="Water for cooling">
+    <svg class="edge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 58C300 20 600 18 840 42S1260 68 1440 32V80H0Z" fill="#FBFBF9"/><path d="M0 58C300 20 600 18 840 42S1260 68 1440 32" fill="none" stroke="#111" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+    <div class="wrap">
+      <div class="wl-sec">
+        <h2>Water for cooling</h2>
+        <div class="wl-text">
+          <p>The hardware used for generative AI runs hot and has to be cooled. That cooling can <strong>strain municipal water supplies</strong> and affect the surrounding environment (<a href="sources.html#zewe-2025">Zewe, 2025</a>).</p>
+          <p>How much pressure a facility puts on water depends on two things: the facility’s <strong>cooling system</strong>, and how much <strong>water is available locally</strong>.</p>
+        </div>
+        <figure class="wl-flowfig">
+          <ol class="wl-flow" aria-label="The path water takes to a data center">
+            <li class="is-key">
+              <span class="wl-node" style="--c:#CFE6EE" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-river"/></svg></span>
+              <b>River or supply</b>
+              <span class="wl-sub">How much water is available locally</span>
+            </li>
+            <li>
+              <span class="wl-node" style="--c:#E2E3DF" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-intake"/></svg></span>
+              <b>Intake</b>
+              <span class="wl-sub">Water is drawn in</span>
+            </li>
+            <li class="is-key">
+              <span class="wl-node" style="--c:#7FC4BC" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-fan"/></svg></span>
+              <b>Cooling</b>
+              <span class="wl-sub">The facility’s cooling system</span>
+            </li>
+            <li>
+              <span class="wl-node" style="--c:#EDBE4F" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg></span>
+              <b>The data center</b>
+              <span class="wl-sub">Hardware that runs hot and has to be cooled</span>
+            </li>
+          </ol>
+          <figcaption class="key">
+            <span class="k"><svg class="wl-ringkey" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/></svg>Dashed ring: one of the two things that decide the pressure on water</span>
+          </figcaption>
+        </figure>
+        <p class="caveat"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg><span>Water impact is specific to each facility. It depends on the cooling system and the local water supply.</span></p>
+      </div>
 
-    <div class="callout">
-      <h2>Known vs. estimated</h2>
-      <ul>
-        <li>Water impact is <strong>specific to each facility</strong>. It depends on the cooling system and the local water supply.</li>
-        <li>UNEP identifies <strong>gaps in measurement and reporting</strong> of AI's environmental impacts. It is important to separate documented impacts from estimates and open questions.</li>
-      </ul>
+      <div class="wl-sec">
+        <h2>What a credible assessment should disclose</h2>
+        <div class="wl-text">
+          <p>Saying “data centers use water” doesn’t tell you the likely impact of a particular project. A credible assessment should name:</p>
+          <ul class="wl-ask">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg><span>The water source</span><span class="leader" aria-hidden="true"></span><span class="wl-blank" aria-hidden="true"></span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-gauge"/></svg><span>The expected consumption</span><span class="leader" aria-hidden="true"></span><span class="wl-blank" aria-hidden="true"></span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-shortage"/></svg><span>How demand would be managed during shortages</span><span class="leader" aria-hidden="true"></span><span class="wl-blank" aria-hidden="true"></span></li>
+          </ul>
+          <p>When that information is public, residents can judge whether a proposed facility fits the resources their community shares.</p>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <h2>Questions to ask about a proposal</h2>
-    <ol class="questions">
-      <li>What is the facility's water source?</li>
-      <li>How much water is it expected to consume?</li>
-      <li>What kind of cooling system will it use?</li>
-      <li>How will water demand be managed during droughts or shortages?</li>
-      <li>How will the operator handle hardware replacement and electronic waste?</li>
-    </ol>
-
-    <p><a href="communities.html">Next: Communities →</a></p>
-  </main>
-
-  <footer class="site-footer">
-    <div class="inner">
-      <p>A class project. See the <a href="sources.html">full list of sources</a>.</p>
+  <!-- part 2: stop 3 on the soil field -->
+  <section class="field f-soil f-dark" id="lifecycle" aria-labelledby="life-title">
+    <svg class="edge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 38C180 62 300 22 520 42S860 64 1040 36 1300 48 1440 30V80H0Z" fill="#6E4630"/><path d="M0 38C180 62 300 22 520 42S860 64 1040 36 1300 48 1440 30" fill="none" stroke="#111" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+    <div class="wrap stop stop-life">
+      <div class="stop-text">
+        <div class="stop-head">
+          <span class="pin-wrap" aria-hidden="true"><svg class="pin-badge" viewBox="-18 -50 36 52" aria-hidden="true" focusable="false"><path d="M0 0C-4 -10-16 -17-16 -31A16 16 0 1 1 16 -31C16 -17 4 -10 0 0Z"/></svg><span class="pin-n">3</span></span>
+          <h2 id="life-title">Before and after: the equipment lifecycle</h2>
+        </div>
+        <p>Environmental impacts also happen before and after a data center runs. Making computing equipment requires <strong>raw materials and energy</strong>. Replacing old hardware produces <strong>electronic waste</strong> (<a href="sources.html#unep-2024">UNEP, 2024</a>).</p>
+      </div>
+      <figure class="cycle-fig">
+        <ol class="cycle" aria-label="Where environmental impacts occur across a data center's equipment lifecycle">
+          <li>
+            <svg class="node" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="92" class="ring"/><circle cx="100" cy="100" r="74" fill="#EDBE4F" stroke="#111" stroke-width="1.5"/><use href="#i-factory" x="52" y="52" width="96" height="96" class="ico"/></svg>
+            <h3>Manufacturing</h3><p>Raw materials and minerals,<br>energy and emissions</p>
+          </li>
+          <li>
+            <svg class="node" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="92" class="ring"/><circle cx="100" cy="100" r="74" fill="#CFE6EE" stroke="#111" stroke-width="1.5"/><use href="#i-server" x="52" y="52" width="96" height="96" class="ico"/></svg>
+            <h3>Operation</h3><p>Electricity and<br>water for cooling</p>
+          </li>
+          <li>
+            <svg class="node" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="92" class="ring"/><circle cx="100" cy="100" r="74" fill="#D9A27A" stroke="#111" stroke-width="1.5"/><use href="#i-ewaste" x="52" y="52" width="96" height="96" class="ico"/></svg>
+            <h3>Disposal &amp; replacement</h3><p>Hardware replaced,<br>electronic waste</p>
+          </li>
+        </ol>
+        <svg class="return" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M833 4C833 48 800 58 700 58H300C200 58 167 48 167 10" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <p class="return-label" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-cycle"/></svg>Replacement starts the cycle again</p>
+        <figcaption class="wl-cyclecap">Based on the lifecycle impacts identified by <a href="sources.html#unep-2024">UNEP (2024)</a>. An assessment that looks only at operation can miss the burdens of manufacturing and disposal.</figcaption>
+      </figure>
+      <div class="stop-foot">
+        <p class="caveat"><svg class="wl-qkey" viewBox="0 0 28 14" aria-hidden="true"><rect x="0.75" y="0.75" width="26.5" height="12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/></svg><span><b>Open question.</b> UNEP identifies gaps in how AI’s environmental impacts are measured and reported. That is why documented impacts need to be kept separate from estimates and open questions.</span></p>
+      </div>
     </div>
-  </footer>
+  </section>
+
+  <!-- why it matters, questions, next stop -->
+  <section class="field f-paper wl-body" aria-label="Why the lifecycle matters, and questions to ask">
+    <svg class="edge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 44C120 30 240 30 360 44S600 60 720 44 960 28 1080 44 1320 60 1440 42V80H0Z" fill="#FBFBF9"/><path d="M0 44C120 30 240 30 360 44S600 60 720 44 960 28 1080 44 1320 60 1440 42" fill="none" stroke="#111" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+    <div class="wrap">
+      <div class="wl-sec">
+        <h2>Why the whole lifecycle matters</h2>
+        <div class="wl-text">
+          <p>The United Nations Environment Programme lists <strong>mineral consumption, emissions, and electronic waste</strong> among the impacts that need to be assessed across AI’s full lifecycle (<a href="sources.html#unep-2024">UNEP, 2024</a>).</p>
+          <p>This wider view matters. An assessment limited to electricity use at the facility can overlook the burdens of manufacturing and disposing of equipment.</p>
+        </div>
+      </div>
+
+      <section class="wl-sec ask" aria-labelledby="questions-title">
+        <div class="ask-head"><svg class="icon" aria-hidden="true"><use href="#i-review"/></svg><h2 id="questions-title">Questions to ask about a proposal</h2></div>
+        <ol class="q-list">
+          <li>What is the facility’s water source?</li>
+          <li>How much water is it expected to consume?</li>
+          <li>What kind of cooling system will it use?</li>
+          <li>How will water demand be managed during droughts or shortages?</li>
+          <li>How will the operator handle hardware replacement and electronic waste?</li>
+        </ol>
+        <p class="wl-write"><a class="more" href="take-action.html"><svg class="icon" aria-hidden="true"><use href="#i-megaphone"/></svg>Write to an official</a></p>
+      </section>
+    </div>
+  </section>
+
+  <nav class="field f-meadow next-band" aria-label="Next stop">
+    <svg class="edge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 40C160 18 340 20 520 44S860 66 1040 44 1300 22 1440 36V80H0Z" fill="#9CC47E"/><path d="M0 40C160 18 340 20 520 44S860 66 1040 44 1300 22 1440 36" fill="none" stroke="#111" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+    <div class="wrap">
+      <a class="next" href="communities.html">
+        <span class="pin-wrap" aria-hidden="true"><svg class="pin-badge" viewBox="-18 -50 36 52" aria-hidden="true" focusable="false"><path d="M0 0C-4 -10-16 -17-16 -31A16 16 0 1 1 16 -31C16 -17 4 -10 0 0Z"/></svg><span class="pin-n">4</span></span>
+        <span class="next-t">Next stop: Communities</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+    </div>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="ft">AI’s Hidden Footprint</span>
+    <p><svg class="icon" aria-hidden="true"><use href="#i-sources"/></svg><span>A class project. See the <a href="sources.html">full list of sources</a>.</span></p>
+  </div>
+</footer>
 </body>
 </html>

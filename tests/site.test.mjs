@@ -39,7 +39,10 @@ for (const page of PAGES) {
     assert.ok(html.includes('window.va = window.va ||'), 'analytics queue snippet');
     assert.ok(html.includes('<link rel="stylesheet" href="style.css">'), 'stylesheet');
     assert.match(html, /<title>[^<]+ — AI's Hidden Footprint<\/title>/, 'title suffix');
-    assert.ok(html.includes("AI's Hidden Footprint: Data Centers &amp; the Environment"), 'site title in header');
+    const header = html.match(/<header class="site-header">[\s\S]*?<\/header>/);
+    assert.ok(header, 'site header');
+    const headerText = header[0].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
+    assert.ok(headerText.includes("AI's Hidden Footprint: Data Centers &amp; the Environment"), 'site title in header');
 
     const nav = html.match(/<nav class="site-nav"[\s\S]*?<\/nav>/);
     assert.ok(nav, 'site nav');
@@ -55,6 +58,7 @@ for (const page of PAGES) {
 
     for (const img of html.match(/<img\b[^>]*>/g) || []) assert.match(img, /\balt="/, `img alt: ${img}`);
     for (const svg of html.match(/<svg\b[^>]*>/g) || []) {
+      if (/aria-hidden="true"/.test(svg)) continue; // decorative: icons, edges, keys
       assert.match(svg, /role="img"/, `svg role: ${svg}`);
       assert.match(svg, /aria-label(ledby)?="/, `svg label: ${svg}`);
     }
