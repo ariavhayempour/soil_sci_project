@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "style.css"
+        ],
+        "createdAt": "2026-12-02T20:32:23.108Z",
+        "reason": "Claude: remaining side border in style.css is the vertical line of the .timeline list (dots sit on it), a literal timeline, not a card accent; .callout side-tab was fixed"
+      }
+    ]
+  }
+}

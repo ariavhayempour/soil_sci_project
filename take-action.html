@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Take Action — AI's Hidden Footprint</title>
+  <meta name="description" content="A customizable message template for asking a legislator or local official for transparency on data center development.">
+  <link rel="stylesheet" href="style.css">
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="template.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="index.html">AI's Hidden Footprint: Data Centers &amp; the Environment</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="electricity.html">Electricity &amp; Emissions</a></li>
+          <li><a href="water-lifecycle.html">Water &amp; Lifecycle</a></li>
+          <li><a href="communities.html">Communities</a></li>
+          <li><a href="take-action.html" aria-current="page">Take Action</a></li>
+          <li><a href="sources.html">Sources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1>Take action: write to an official</h1>
+    <p class="lede">Use this template to ask a legislator or local official for transparency before a data center is approved in your community.</p>
+
+    <p>The message asks for three things, each tied to the evidence on this site:</p>
+    <ol>
+      <li><strong>Public disclosure</strong> of expected electricity and water demand (<a href="electricity.html">Electricity</a>, <a href="water-lifecycle.html">Water</a>).</li>
+      <li><strong>Review of pollution impacts</strong> (<a href="communities.html">Communities</a>).</li>
+      <li><strong>Opportunities for community input</strong> before development decisions are finalized.</li>
+    </ol>
+    <p>Fill in the proposal or concern in your community and why it matters to you. Your message updates as you type. Edit it freely before you send it.</p>
+
+    <div class="template-grid">
+      <form id="template-form" aria-label="Message details" onsubmit="return false;">
+        <div class="field">
+          <label for="f-proposal">The proposal or concern in your community <span class="hint">For example: "the data center proposed at the former industrial site on Main Street"</span></label>
+          <textarea id="f-proposal" rows="2" required></textarea>
+        </div>
+        <div class="field">
+          <label for="f-why">Why it matters to you <span class="hint">For example: "our town already has water restrictions in dry summers"</span></label>
+          <textarea id="f-why" rows="3" required></textarea>
+        </div>
+        <div class="field">
+          <label for="f-official">Official's name and title <span class="hint">Optional. For example: "Council Member Jordan" or "Senator Smith"</span></label>
+          <input type="text" id="f-official" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f-role">I am a… <span class="hint">Optional</span></label>
+          <select id="f-role">
+            <option value="">Prefer not to say</option>
+            <option value="student">Student</option>
+            <option value="professional">Working professional</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-town">Your city or town <span class="hint">Optional</span></label>
+          <input type="text" id="f-town" autocomplete="address-level2">
+        </div>
+        <div class="field">
+          <label for="f-name">Your name <span class="hint">Optional</span></label>
+          <input type="text" id="f-name" autocomplete="name">
+        </div>
+      </form>
+
+      <section aria-labelledby="preview-heading">
+        <h2 id="preview-heading" style="margin-top:0">Your message</h2>
+        <label for="message-preview" class="hint">Preview. You can also edit the text after copying it.</label>
+        <textarea id="message-preview" readonly></textarea>
+        <div class="actions">
+          <button type="button" id="copy-btn" class="button">Copy message</button>
+          <a id="email-link" class="button secondary" href="mailto:">Open in email</a>
+          <span id="copy-status" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+    </div>
+
+    <div class="callout">
+      <h2>Your privacy</h2>
+      <p>Nothing you type is sent or stored by this site. The message is built in your browser. Copy it, or open it in your own email app, and send it yourself.</p>
+    </div>
+
+    <h2>Finding the right official</h2>
+    <ul>
+      <li><strong>A local proposal:</strong> look up your city council or county board members on your city or county government website.</li>
+      <li><strong>State laws and regulation:</strong> look up your state legislators on your state legislature's website.</li>
+      <li>Most officials list an email address or a contact form. If you use a contact form, paste your copied message into it.</li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>A class project. See the <a href="sources.html">full list of sources</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
